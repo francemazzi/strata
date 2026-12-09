@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="it" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NDVI con QGIS su due scene Landsat Collection 2 Level-2 a Brescia: dati USGS, prompt, e due controlli per capire se il risultato torna.">
+  <meta property="og:title" content="NDVI con QGIS: confrontare due immagini Landsat a Brescia">
+  <meta property="og:url" content="https://getstrata.org/blog/ndvi-qgis-brescia.html">
+  <title>NDVI con QGIS: confrontare due immagini Landsat a Brescia</title>
+  <script>(function(){var t='dark';try{var m=document.cookie.match(/(?:^|; )strata-theme=([^;]*)/);if(m)t=decodeURIComponent(m[1]);else t=localStorage.getItem('strata-theme')||'dark';}catch(e){}t=t==='light'?'light':'dark';var r=document.documentElement;r.classList.remove('light','dark');r.classList.add(t);r.style.colorScheme=t;})();</script>
+  <link rel="stylesheet" href="../css/style.css?v=20261209a">
+  <link rel="icon" href="../assets/app-icon.png" type="image/png">
+</head>
+<body>
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="container navbar-inner">
+      <a href="../" class="nav-brand" aria-label="Strata">
+        <img src="../assets/app-icon.png" alt="" width="28" height="28" aria-hidden="true">
+        <span class="nav-brand-wordmark">Strata</span>
+      </a>
+      <div class="nav-actions">
+        <a href="../prima-prova.html" class="nav-login-link" data-i18n="nav.guide">Guida</a>
+        <a href="./" class="nav-login-link" data-i18n="nav.blog">Blog</a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" data-lang="it" aria-pressed="true">IT</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Passa al tema chiaro"></button>
+        <a href="../scarica.html?from=blog" class="nav-login-link" data-download-follow-platform data-download-from="blog" data-i18n="nav.download">Download</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-main">
+    <div class="container">
+      <article class="prose" data-lang-block="it">
+        <p class="page-kicker">QGIS · NDVI</p>
+        <h1>NDVI con QGIS: confrontare due immagini Landsat a Brescia</h1>
+        <p>La mappa che chiude il caso è la differenza di NDVI tra due date, sul comune di Brescia. Ogni data ha il suo NDVI, calcolato dopo la scala ufficiale Landsat. La differenza è data recente meno data precedente: il verde che aumenta sta sopra zero, quello che cala sta sotto.</p>
+        <p><code>NDVI = (NIR − RED) / (NIR + RED)</code></p>
+        <p>Per Landsat 8/9 Collection 2 Level-2, RED è <code>SR_B4</code> e NIR è <code>SR_B5</code>. Prima della formula la riflettanza va portata in valori fisici: <code>SR = DN × 0.0000275 − 0.2</code>. Sono i fattori USGS già usati nel metodo verificato del progetto.</p>
+
+        <h2>Dati pubblici</h2>
+        <p>Servono due scene Landsat Collection 2 Level-2 della stessa tile, due date diverse, che coprano Brescia. Si scaricano da <a href="https://earthexplorer.usgs.gov/" target="_blank" rel="noopener noreferrer">USGS EarthExplorer</a>. Il prodotto è la surface reflectance Level-2, con le bande <code>SR_B4</code>, <code>SR_B5</code> e la banda QA.</p>
+        <p>La scala e la QA sono quelle documentate da USGS: <a href="https://www.usgs.gov/faqs/how-do-i-use-a-scale-factor-landsat-level-2-science-products" target="_blank" rel="noopener noreferrer">fattori di scala Level-2</a> e <a href="https://www.usgs.gov/landsat-missions/landsat-collection-2-quality-assessment-bands" target="_blank" rel="noopener noreferrer">bande di quality assessment</a>. Questo pezzo non assegna un identificativo di scena: usi le due scene che scarichi tu, della stessa tile.</p>
+
+        <h2>Progetto</h2>
+        <p>Apri un progetto QGIS vuoto. Carica, per ciascuna data, il rosso, il vicino infrarosso e la QA. Tieni il nome scena nel layer, così si vede quale data è quale. Poi incolla il prompt nell'assistente.</p>
+
+        <h2>Prompt</h2>
+        <pre class="prompt" id="ndvi-prompt-it">Nel progetto ci sono due scene Landsat Collection 2 Level-2 della stessa tile, due date diverse, che coprono Brescia. Per Landsat 8/9 il rosso è SR_B4 e il vicino infrarosso è SR_B5.
+
+Prima dell'NDVI:
+1. Leggi il nome della scena e, se c'è, il file MTL. Conferma sensore, Collection 2 e Level-2. Non dedurlo solo dalla presenza di una banda.
+2. Porta la riflettanza superficiale ai valori fisici con i fattori USGS: SR = DN × 0.0000275 − 0.2.
+3. Escludi riempimento, nube, ombra di nube e pixel saturi con la banda QA. Il DN 0 non è un'osservazione valida.
+
+Calcola NDVI = (NIR − RED) / (NIR + RED) per ciascuna data, poi un raster differenza (data più recente meno data precedente).
+
+Fermati e non consegnare se l'NDVI valido di una delle due date esce da [-1, 1]. Non mascherare l'errore con un clamp: di solito sono scala, banda o NoData sbagliati.
+
+Lascia nel progetto i layer intermedi con un nome esplicito (riflettanza scalata, maschera QA, NDVI di ciascuna data, differenza) e scrivi minimo, massimo e media dell'NDVI valido di ciascuna data.</pre>
+        <p><button type="button" class="btn btn-secondary" data-copy-prompt="ndvi-prompt-it" data-copied-label="Copiato" data-copy-failed="Copia il testo a mano">Copia il prompt</button></p>
+
+        <h2>Due controlli</h2>
+        <ol>
+          <li>L'NDVI valido di ciascuna data sta in [-1, 1]. Minimo, massimo e media nella risposta sono questo controllo. Se un valore esce dall'intervallo, fermati e correggi scala, banda o NoData. Un clamp che forza l'intervallo è un controllo fallito. La differenza può uscire da [-1, 1]: è la sottrazione di due indici, e il suo intervallo possibile è [-2, 2].</li>
+          <li>Scegli qualche pixel con NDVI alto e qualcuno con NDVI basso e confrontali con un'ortofoto, o con un'altra vista indipendente dello stesso posto. La vegetazione sta in alto, l'acqua e il suolo nudo non devono sembrare una chioma densa. Una rampa di colore credibile non è questo controllo.</li>
+        </ol>
+        <p>Lo stesso progetto, con lo stesso prompt, è il confronto tra Strata e uno script esterno: <a href="./strata-o-claude-code.html">Strata o Claude Code per QGIS?</a></p>
+      </article>
+
+      <article class="prose" data-lang-block="en" hidden>
+        <p class="page-kicker">QGIS · NDVI</p>
+        <h1>NDVI with QGIS: compare two Landsat images over Brescia</h1>
+        <p>The map that closes the case is the NDVI difference between two dates, over the municipality of Brescia. Each date has its own NDVI, computed after the official Landsat scale. The difference is the later date minus the earlier one: vegetation that increases sits above zero, vegetation that drops sits below.</p>
+        <p><code>NDVI = (NIR − RED) / (NIR + RED)</code></p>
+        <p>For Landsat 8/9 Collection 2 Level-2, RED is <code>SR_B4</code> and NIR is <code>SR_B5</code>. Before the formula, reflectance has to be converted to physical values: <code>SR = DN × 0.0000275 − 0.2</code>. Those are the USGS factors already used in the project's checked method.</p>
+
+        <h2>Public data</h2>
+        <p>You need two Landsat Collection 2 Level-2 scenes from the same tile, two different dates, covering Brescia. Download them from <a href="https://earthexplorer.usgs.gov/" target="_blank" rel="noopener noreferrer">USGS EarthExplorer</a>. The product is Level-2 surface reflectance, with bands <code>SR_B4</code>, <code>SR_B5</code>, and the QA band.</p>
+        <p>Scale and QA are the ones USGS documents: <a href="https://www.usgs.gov/faqs/how-do-i-use-a-scale-factor-landsat-level-2-science-products" target="_blank" rel="noopener noreferrer">Level-2 scale factors</a> and <a href="https://www.usgs.gov/landsat-missions/landsat-collection-2-quality-assessment-bands" target="_blank" rel="noopener noreferrer">quality assessment bands</a>. This piece does not assign a scene id: you use the two scenes you download, from the same tile.</p>
+
+        <h2>Project</h2>
+        <p>Open an empty QGIS project. For each date, load red, near infrared, and QA. Keep the scene name on the layer, so you can see which date is which. Then paste the prompt into the assistant.</p>
+
+        <h2>Prompt</h2>
+        <pre class="prompt" id="ndvi-prompt-en">The project has two Landsat Collection 2 Level-2 scenes from the same tile, two different dates, covering Brescia. For Landsat 8/9, red is SR_B4 and near infrared is SR_B5.
+
+Before NDVI:
+1. Read the scene name and, if it is there, the MTL file. Confirm the sensor, Collection 2, and Level-2. Do not infer that from a band name alone.
+2. Convert surface reflectance to physical values with the USGS factors: SR = DN × 0.0000275 − 0.2.
+3. Exclude fill, cloud, cloud shadow, and saturated pixels with the QA band. DN 0 is not a valid observation.
+
+Compute NDVI = (NIR − RED) / (NIR + RED) for each date, then a difference raster (later date minus earlier date).
+
+Stop and do not deliver a result if the valid NDVI of either date leaves [-1, 1]. Do not hide that with a clamp: it usually means the scale, the band, or NoData is wrong.
+
+Keep the intermediate layers in the project under explicit names (scaled reflectance, QA mask, NDVI for each date, difference) and report the minimum, maximum, and mean of the valid NDVI for each date.</pre>
+        <p><button type="button" class="btn btn-secondary" data-copy-prompt="ndvi-prompt-en" data-copied-label="Copied" data-copy-failed="Copy the text by hand">Copy the prompt</button></p>
+
+        <h2>Two checks</h2>
+        <ol>
+          <li>Valid NDVI for each date stays inside [-1, 1]. The minimum, maximum, and mean in the reply are this check. If a value leaves the interval, stop and fix the scale, the band, or NoData. A clamp that forces the interval is a failed check. The difference may leave [-1, 1]: it is the subtraction of two indices, and its possible interval is [-2, 2].</li>
+          <li>Pick a few high-NDVI pixels and a few low ones and compare them with an orthophoto, or with another independent view of the same place. Vegetation sits high. Water and bare soil should not look like a dense canopy. A believable color ramp is not this check.</li>
+        </ol>
+        <p>The same project, with the same prompt, is the comparison between Strata and an external script: <a href="./strata-o-claude-code.html">Strata or Claude Code for QGIS?</a></p>
+      </article>
+
+      <aside class="guide-cta">
+        <h2 data-i18n="guide.cta.title">Installa Strata e fai la prima prova</h2>
+        <p data-i18n="guide.cta.body">Installazione, scelta del modello e la prima mappa NDVI su Brescia.</p>
+        <a class="btn btn-primary" href="../prima-prova.html" data-i18n="guide.cta.action">Apri la guida</a>
+      </aside>
+    </div>
+  </main>
+  <script src="../js/theme.js?v=20260915c"></script>
+  <script src="../js/i18n.js?v=20261209a"></script>
+  <script src="../js/lang-blocks.js?v=20261209b"></script>
+  <script src="../js/copy-prompt.js?v=20261209a"></script>
+</body>
+</html>

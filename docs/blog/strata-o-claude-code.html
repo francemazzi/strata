@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="it" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lo stesso NDVI Landsat a Brescia, in Strata e con uno script esterno. Dove si controllano gli output intermedi, e quando conviene lo script.">
+  <meta property="og:title" content="Strata o Claude Code per QGIS? Lo stesso lavoro, due approcci">
+  <meta property="og:url" content="https://getstrata.org/blog/strata-o-claude-code.html">
+  <title>Strata o Claude Code per QGIS? Lo stesso lavoro, due approcci</title>
+  <script>(function(){var t='dark';try{var m=document.cookie.match(/(?:^|; )strata-theme=([^;]*)/);if(m)t=decodeURIComponent(m[1]);else t=localStorage.getItem('strata-theme')||'dark';}catch(e){}t=t==='light'?'light':'dark';var r=document.documentElement;r.classList.remove('light','dark');r.classList.add(t);r.style.colorScheme=t;})();</script>
+  <link rel="stylesheet" href="../css/style.css?v=20261209a">
+  <link rel="icon" href="../assets/app-icon.png" type="image/png">
+</head>
+<body>
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="container navbar-inner">
+      <a href="../" class="nav-brand" aria-label="Strata">
+        <img src="../assets/app-icon.png" alt="" width="28" height="28" aria-hidden="true">
+        <span class="nav-brand-wordmark">Strata</span>
+      </a>
+      <div class="nav-actions">
+        <a href="../prima-prova.html" class="nav-login-link" data-i18n="nav.guide">Guida</a>
+        <a href="./" class="nav-login-link" data-i18n="nav.blog">Blog</a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" data-lang="it" aria-pressed="true">IT</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Passa al tema chiaro"></button>
+        <a href="../scarica.html?from=blog" class="nav-login-link" data-download-follow-platform data-download-from="blog" data-i18n="nav.download">Download</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-main">
+    <div class="container">
+      <article class="prose" data-lang-block="it">
+        <p class="page-kicker">QGIS</p>
+        <h1>Strata o Claude Code per QGIS? Lo stesso lavoro, due approcci</h1>
+        <p>La domanda è pratica: lo stesso NDVI su due scene Landsat a Brescia, una volta nella chat di Strata e una volta con uno script che lanci fuori. Il progetto e il prompt sono quelli dell'articolo <a href="./ndvi-qgis-brescia.html">NDVI con QGIS a Brescia</a>. Il valore è vedere la differenza tra i due modi di lavorare.</p>
+
+        <h2>Dove guardi gli output intermedi</h2>
+        <p>In Strata i passaggi restano layer del progetto, con un nome esplicito: riflettanza scalata, maschera QA, NDVI di ciascuna data, differenza. Li accendi uno alla volta, prima della mappa finale. In Plan mode Strata scrive il piano e aspetta Accept prima di modificare il progetto: è il punto in cui fermi una banda sbagliata o una scala mancante.</p>
+        <p>Con Claude Code il lavoro è uno script, di solito PyQGIS, che gira fuori dalla sessione di QGIS. Gli output intermedi sono file che riapri nel progetto. Il controllo c'è, ed è tuo: apri il raster di scala, poi la maschera, poi l'NDVI, e solo dopo la differenza. Se lo script consegna solo la mappa finale, quel controllo non l'hai avuto.</p>
+
+        <h2>Quando preferire uno script esterno</h2>
+        <ul>
+          <li>Il passaggio è lungo e lo vuoi rilanciare uguale, fuori dalla chat.</li>
+          <li>Il passaggio chiede uno strumento che la chat non ha. Il bacino idrografico in una live chiedeva GRASS: per quel lavoro lo script esterno è la strada, e per questo la prima prova di Strata parte dall'NDVI, che resta nel calcolatore raster.</li>
+          <li>Vuoi un file che un collega esegue senza aprire l'assistente.</li>
+        </ul>
+        <p>Per questo NDVI, Strata basta quando vuoi vedere e fermare i layer intermedi dentro il progetto. Lo script esterno conviene quando il metodo è già chiuso e vuoi ripeterlo. Sono due posti diversi in cui tenere lo stesso controllo, sui due indici in [-1, 1] e sul campione confrontato con un'ortofoto.</p>
+      </article>
+
+      <article class="prose" data-lang-block="en" hidden>
+        <p class="page-kicker">QGIS</p>
+        <h1>Strata or Claude Code for QGIS? The same job, two approaches</h1>
+        <p>The question is practical: the same NDVI on two Landsat scenes over Brescia, once in the Strata chat and once with a script you run outside it. The project and the prompt are the ones in <a href="./ndvi-qgis-brescia.html">NDVI with QGIS over Brescia</a>. The point is to see the difference between the two ways of working.</p>
+
+        <h2>Where you look at intermediate outputs</h2>
+        <p>In Strata the steps stay as project layers, with explicit names: scaled reflectance, QA mask, NDVI for each date, difference. You turn them on one at a time, before the final map. In Plan mode Strata writes the plan and waits for Accept before it changes the project: that is where you stop a wrong band or a missing scale.</p>
+        <p>With Claude Code the work is a script, usually PyQGIS, that runs outside the QGIS session. Intermediate outputs are files you reopen in the project. The check is still yours: open the scaled raster, then the mask, then the NDVI, and only then the difference. If the script delivers only the final map, you did not have that check.</p>
+
+        <h2>When to prefer an external script</h2>
+        <ul>
+          <li>The step is long and you want to run it again, the same way, outside the chat.</li>
+          <li>The step needs a tool the chat does not have. A watershed in one live session needed GRASS: for that job the external script is the path, which is why Strata's first trial starts from NDVI and stays in the raster calculator.</li>
+          <li>You want a file a colleague can run without opening the assistant.</li>
+        </ul>
+        <p>For this NDVI, Strata is enough when you want to see and stop the intermediate layers inside the project. An external script is the better path when the method is already settled and you want to repeat it. They are two places to keep the same check: both indices inside [-1, 1], and a sample compared with an orthophoto.</p>
+      </article>
+
+      <aside class="guide-cta">
+        <h2 data-i18n="guide.cta.title">Installa Strata e fai la prima prova</h2>
+        <p data-i18n="guide.cta.body">Installazione, scelta del modello e la prima mappa NDVI su Brescia.</p>
+        <a class="btn btn-primary" href="../prima-prova.html" data-i18n="guide.cta.action">Apri la guida</a>
+      </aside>
+    </div>
+  </main>
+  <script src="../js/theme.js?v=20260915c"></script>
+  <script src="../js/i18n.js?v=20261209a"></script>
+  <script src="../js/lang-blocks.js?v=20261209b"></script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="it" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Installa Strata, scegli il tuo modello e ottieni la prima mappa NDVI su due scene Landsat a Brescia.">
+  <meta property="og:title" content="Installa Strata e fai la prima prova">
+  <meta property="og:url" content="https://getstrata.org/prima-prova.html">
+  <title>Installa Strata e fai la prima prova</title>
+  <script>(function(){var t='dark';try{var m=document.cookie.match(/(?:^|; )strata-theme=([^;]*)/);if(m)t=decodeURIComponent(m[1]);else t=localStorage.getItem('strata-theme')||'dark';}catch(e){}t=t==='light'?'light':'dark';var r=document.documentElement;r.classList.remove('light','dark');r.classList.add(t);r.style.colorScheme=t;})();</script>
+  <link rel="stylesheet" href="./css/style.css?v=20261209a">
+  <link rel="icon" href="./assets/app-icon.png" type="image/png">
+</head>
+<body>
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="container navbar-inner">
+      <a href="./" class="nav-brand" aria-label="Strata">
+        <img src="./assets/app-icon.png" alt="" width="28" height="28" aria-hidden="true">
+        <span class="nav-brand-wordmark">Strata</span>
+      </a>
+      <div class="nav-actions">
+        <a href="./prima-prova.html" class="nav-login-link" data-i18n="nav.guide" aria-current="page">Guida</a>
+        <a href="./blog/" class="nav-login-link" data-i18n="nav.blog">Blog</a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" data-lang="it" aria-pressed="true">IT</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Passa al tema chiaro"></button>
+        <a href="./scarica.html?from=guide" class="nav-login-link" data-download-follow-platform data-download-from="guide" data-i18n="nav.download">Download</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-main">
+    <div class="container">
+      <div class="prose" data-lang-block="it">
+        <p class="page-kicker">Guida</p>
+        <h1>Installa Strata e fai la prima prova</h1>
+        <p>Open source: usi il tuo modello. Questa guida arriva a una mappa NDVI su Brescia, con due scene Landsat Collection 2 Level-2. Il caso del bacino, che in live chiedeva GRASS, resta fuori: qui il calcolo è l'NDVI nel calcolatore raster.</p>
+
+        <h2>1. Installa</h2>
+        <ul>
+          <li><strong>macOS.</strong> Apri il <code>.dmg</code>, firma e notarizzazione già sulla build universale, e trascina Strata in Applicazioni.</li>
+          <li><strong>Windows.</strong> Lancia l'installer <code>-win64.exe</code>, firmato Authenticode. Su Windows 11, SmartScreen può ancora mostrare un avviso di reputazione.</li>
+          <li><strong>Linux.</strong> <code>chmod +x Strata-*.AppImage</code> e avvia il file. Serve glibc 2.35 o successivo, e FUSE. Va su Ubuntu 22.04+, Fedora 38+, Debian 12+ e Arch.</li>
+        </ul>
+
+        <h2>2. Scegli il tuo modello</h2>
+        <ol>
+          <li>Apri Strata. Menu <strong>View → Panels → Strata Assistant</strong>, poi l'ingranaggio in alto a destra nel pannello.</li>
+          <li>Per un modello locale, avvia tu Ollama. Strata non lo installa, non lo avvia e non scarica modelli. Con il server acceso, il menu del modello mostra <strong>Ollama (local)</strong> e i modelli che supportano il tool calling. Scegli il più capace che la macchina regge. I modelli locali sono più lenti e meno affidabili, nel tool calling, di quelli remoti.</li>
+          <li>Se hai già una chiave, configurala lì: OpenAI, OpenRouter, Anthropic, oppure l'accesso Codex/ChatGPT.</li>
+          <li>Strata Cloud, con account e crediti, è l'alternativa quando non vuoi gestire una chiave.</li>
+        </ol>
+
+        <h2>3. La prima mappa: NDVI a Brescia</h2>
+        <p>La mappa è la differenza di NDVI tra due date. <code>NDVI = (NIR − RED) / (NIR + RED)</code>. Per Landsat 8/9, RED è <code>SR_B4</code> e NIR è <code>SR_B5</code>, dopo <code>SR = DN × 0.0000275 − 0.2</code>.</p>
+        <p>Scarica due scene Collection 2 Level-2 della stessa tile, due date, area di Brescia, da <a href="https://earthexplorer.usgs.gov/" target="_blank" rel="noopener noreferrer">USGS EarthExplorer</a>. Tieni <code>SR_B4</code>, <code>SR_B5</code> e la QA. Scala e maschera sono quelle USGS: <a href="https://www.usgs.gov/faqs/how-do-i-use-a-scale-factor-landsat-level-2-science-products" target="_blank" rel="noopener noreferrer">fattori Level-2</a>, <a href="https://www.usgs.gov/landsat-missions/landsat-collection-2-quality-assessment-bands" target="_blank" rel="noopener noreferrer">bande QA</a>. Apri un progetto vuoto, carica le bande, incolla il prompt.</p>
+        <pre class="prompt" id="ndvi-prompt-it">Nel progetto ci sono due scene Landsat Collection 2 Level-2 della stessa tile, due date diverse, che coprono Brescia. Per Landsat 8/9 il rosso è SR_B4 e il vicino infrarosso è SR_B5.
+
+Prima dell'NDVI:
+1. Leggi il nome della scena e, se c'è, il file MTL. Conferma sensore, Collection 2 e Level-2. Non dedurlo solo dalla presenza di una banda.
+2. Porta la riflettanza superficiale ai valori fisici con i fattori USGS: SR = DN × 0.0000275 − 0.2.
+3. Escludi riempimento, nube, ombra di nube e pixel saturi con la banda QA. Il DN 0 non è un'osservazione valida.
+
+Calcola NDVI = (NIR − RED) / (NIR + RED) per ciascuna data, poi un raster differenza (data più recente meno data precedente).
+
+Fermati e non consegnare se l'NDVI valido di una delle due date esce da [-1, 1]. Non mascherare l'errore con un clamp: di solito sono scala, banda o NoData sbagliati.
+
+Lascia nel progetto i layer intermedi con un nome esplicito (riflettanza scalata, maschera QA, NDVI di ciascuna data, differenza) e scrivi minimo, massimo e media dell'NDVI valido di ciascuna data.</pre>
+        <p><button type="button" class="btn btn-secondary" data-copy-prompt="ndvi-prompt-it" data-copied-label="Copiato" data-copy-failed="Copia il testo a mano">Copia il prompt</button></p>
+        <p>Il caso per intero, con i due controlli spiegati, è nell'articolo <a href="./blog/ndvi-qgis-brescia.html">NDVI con QGIS a Brescia</a>.</p>
+        <ol>
+          <li>L'NDVI valido di ciascuna data sta in [-1, 1]. Se esce, fermati. La differenza può stare in [-2, 2].</li>
+          <li>Confronta qualche pixel alto e qualche pixel basso con un'ortofoto dello stesso posto.</li>
+        </ol>
+      </div>
+
+      <div class="prose" data-lang-block="en" hidden>
+        <p class="page-kicker">Guide</p>
+        <h1>Install Strata and run the first trial</h1>
+        <p>Open source: you use your own model. This guide ends on an NDVI map over Brescia, from two Landsat Collection 2 Level-2 scenes. The watershed case from the live session needed GRASS, so it stays out: here the calculation is NDVI in the raster calculator.</p>
+
+        <h2>1. Install</h2>
+        <ul>
+          <li><strong>macOS.</strong> Open the <code>.dmg</code>. The universal build is signed and notarized. Drag Strata to Applications.</li>
+          <li><strong>Windows.</strong> Run the <code>-win64.exe</code> installer. It is Authenticode-signed. On Windows 11, SmartScreen can still show a reputation warning.</li>
+          <li><strong>Linux.</strong> <code>chmod +x Strata-*.AppImage</code>, then start the file. You need glibc 2.35 or newer, and FUSE. It runs on Ubuntu 22.04+, Fedora 38+, Debian 12+, and Arch.</li>
+        </ul>
+
+        <h2>2. Choose your model</h2>
+        <ol>
+          <li>Open Strata. Menu <strong>View → Panels → Strata Assistant</strong>, then the gear at the top right of the panel.</li>
+          <li>For a local model, start Ollama yourself. Strata does not install it, start it, or download models. While the server is running, the model menu shows <strong>Ollama (local)</strong> and the models that support tool calling. Pick the most capable one the machine can run. Local models are slower and less reliable at tool calling than remote ones.</li>
+          <li>If you already have a key, set it there: OpenAI, OpenRouter, Anthropic, or Codex/ChatGPT sign-in.</li>
+          <li>Strata Cloud, with an account and credits, is the alternative when you do not want to handle a key.</li>
+        </ol>
+
+        <h2>3. The first map: NDVI over Brescia</h2>
+        <p>The map is the NDVI difference between two dates. <code>NDVI = (NIR − RED) / (NIR + RED)</code>. For Landsat 8/9, RED is <code>SR_B4</code> and NIR is <code>SR_B5</code>, after <code>SR = DN × 0.0000275 − 0.2</code>.</p>
+        <p>Download two Collection 2 Level-2 scenes from the same tile, two dates, covering Brescia, from <a href="https://earthexplorer.usgs.gov/" target="_blank" rel="noopener noreferrer">USGS EarthExplorer</a>. Keep <code>SR_B4</code>, <code>SR_B5</code>, and the QA band. Scale and mask are the USGS ones: <a href="https://www.usgs.gov/faqs/how-do-i-use-a-scale-factor-landsat-level-2-science-products" target="_blank" rel="noopener noreferrer">Level-2 factors</a>, <a href="https://www.usgs.gov/landsat-missions/landsat-collection-2-quality-assessment-bands" target="_blank" rel="noopener noreferrer">QA bands</a>. Open an empty project, load the bands, paste the prompt.</p>
+        <pre class="prompt" id="ndvi-prompt-en">The project has two Landsat Collection 2 Level-2 scenes from the same tile, two different dates, covering Brescia. For Landsat 8/9, red is SR_B4 and near infrared is SR_B5.
+
+Before NDVI:
+1. Read the scene name and, if it is there, the MTL file. Confirm the sensor, Collection 2, and Level-2. Do not infer that from a band name alone.
+2. Convert surface reflectance to physical values with the USGS factors: SR = DN × 0.0000275 − 0.2.
+3. Exclude fill, cloud, cloud shadow, and saturated pixels with the QA band. DN 0 is not a valid observation.
+
+Compute NDVI = (NIR − RED) / (NIR + RED) for each date, then a difference raster (later date minus earlier date).
+
+Stop and do not deliver a result if the valid NDVI of either date leaves [-1, 1]. Do not hide that with a clamp: it usually means the scale, the band, or NoData is wrong.
+
+Keep the intermediate layers in the project under explicit names (scaled reflectance, QA mask, NDVI for each date, difference) and report the minimum, maximum, and mean of the valid NDVI for each date.</pre>
+        <p><button type="button" class="btn btn-secondary" data-copy-prompt="ndvi-prompt-en" data-copied-label="Copied" data-copy-failed="Copy the text by hand">Copy the prompt</button></p>
+        <p>The full case, with the two checks written out, is in <a href="./blog/ndvi-qgis-brescia.html">NDVI with QGIS over Brescia</a>.</p>
+        <ol>
+          <li>Valid NDVI for each date stays inside [-1, 1]. If it leaves that interval, stop. The difference may sit in [-2, 2].</li>
+          <li>Compare a few high pixels and a few low pixels with an orthophoto of the same place.</li>
+        </ol>
+      </div>
+
+      <section class="prose" aria-labelledby="guide-download">
+        <h2 id="guide-download" data-i18n="download.title">Scarica Strata</h2>
+        <div class="hero-cta">
+          <a href="./scarica.html?from=guide" class="btn btn-primary btn-lg" data-hero-download data-download-from="guide" data-i18n="hero.ctaPrimary">Scarica per macOS</a>
+        </div>
+        <ul>
+          <li><a href="./scarica.html?from=guide&amp;os=macos" data-download-asset="macos" data-download-from="guide">macOS</a></li>
+          <li><a href="./scarica.html?from=guide&amp;os=windows" data-download-asset="windows" data-download-from="guide">Windows</a></li>
+          <li><a href="./scarica.html?from=guide&amp;os=linux" data-download-asset="linux" data-download-from="guide">Linux</a></li>
+        </ul>
+      </section>
+
+      <section class="trial-feedback" id="feedback">
+        <h2 data-i18n="trial.feedback.title">Prima prova</h2>
+        <p class="scrivici-lead" data-lang-block="it">Scrivi com'è andata la prima mappa. Il messaggio arriva a chi costruisce Strata. L'app desktop non invia telemetria.</p>
+        <p class="scrivici-lead" data-lang-block="en" hidden>Write how the first map went. The message goes to the people building Strata. The desktop app does not send telemetry.</p>
+        <p class="scrivici-success" data-feedback-success hidden data-i18n="scrivici.success">Messaggio inviato. Grazie.</p>
+        <form class="scrivici-form" data-feedback-form data-feedback-source="first-trial" novalidate>
+          <label>
+            <span data-i18n="scrivici.email">Email</span>
+            <input type="email" name="email" required autocomplete="email">
+          </label>
+          <label>
+            <span data-i18n="scrivici.title">Titolo</span>
+            <input type="text" name="title" required minlength="3" maxlength="120" data-i18n-value="trial.feedback.title" value="Prima prova">
+          </label>
+          <label>
+            <span data-i18n="scrivici.message">Messaggio</span>
+            <textarea name="description" required minlength="10" maxlength="4000" rows="5" data-i18n-placeholder="trial.feedback.placeholder" placeholder="Com'è andata la prima mappa?"></textarea>
+          </label>
+          <div class="scrivici-honeypot" aria-hidden="true">
+            <label>
+              <span data-i18n="scrivici.website">Sito web</span>
+              <input type="text" name="website" tabindex="-1" autocomplete="off">
+            </label>
+          </div>
+          <p class="scrivici-error" data-feedback-error hidden></p>
+          <div class="scrivici-actions">
+            <button type="submit" class="scrivici-submit" data-i18n="scrivici.send">Invia</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-minimal">
+      <nav class="footer-links" aria-label="Footer">
+        <a href="./blog/" data-i18n="nav.blog">Blog</a>
+        <a href="./" >Strata</a>
+      </nav>
+      <p class="footer-disclaimer" data-i18n="footer.disclaimer">Strata is an independent commercial service based on QGIS. It is not endorsed by or affiliated with QGIS.ORG or the QGIS project.</p>
+    </div>
+  </footer>
+  <script src="./js/theme.js?v=20260915c"></script>
+  <script src="./js/i18n.js?v=20261209a"></script>
+  <script src="./js/lang-blocks.js?v=20261209b"></script>
+  <script src="./js/copy-prompt.js?v=20261209a"></script>
+  <script src="./js/scrivici.js?v=20261209a"></script>
+</body>
+</html>

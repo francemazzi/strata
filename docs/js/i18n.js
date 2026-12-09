@@ -13,9 +13,11 @@
     it: {
       "meta.title": "Strata — GIS con AI nativa",
       "meta.description":
-        "Strata: il GIS con AI nativa. Scarica gratis per macOS, Windows e Linux.",
+        "Strata è open source: usa il tuo modello. Scarica gratis per macOS, Windows e Linux e fai la prima prova.",
 
       "nav.download": "Download",
+      "nav.guide": "Guida",
+      "nav.blog": "Blog",
       "nav.gallery": "Skill gallery",
       "nav.login": "Accedi",
       "nav.scrivici": "Scrivici",
@@ -24,11 +26,12 @@
 
       "hero.title": "L'agente AI nativo per il GIS.",
       "hero.subtitle":
-        "Scarica, apri il progetto, chiedi cosa ti serve. Cloud gestito o on-premise.",
+        "Open source: usa il tuo modello, in locale o con una chiave tua. Poi apri il progetto e chiedi.",
       "hero.ctaPrimary.macos": "Scarica per macOS",
       "hero.ctaPrimary.windows": "Scarica per Windows",
       "hero.ctaPrimary.linux": "Scarica per Linux",
       "hero.ctaPrimary.fallback": "Scarica Strata",
+      "hero.ctaTrial": "Fai la prima prova",
       "hero.linkEnterprise": "Enterprise",
       "hero.linkDemo": "Vedi demo",
       "hero.linkCloud": "Strata Cloud",
@@ -109,8 +112,8 @@
 
       "privacy.label": "Sicurezza e privacy",
       "privacy.title": "I tuoi dati, le tue regole",
-      "privacy.1.title": "AI 100% offline",
-      "privacy.1.desc": "LLM locali per analisi sul territorio, senza internet.",
+      "privacy.1.title": "Il modello è tuo",
+      "privacy.1.desc": "Open source: un modello locale oppure una chiave che hai già. Il cloud resta un'alternativa.",
       "privacy.2.title": "Isolamento dei dati",
       "privacy.2.desc": "Layer e documenti indicizzati su database cifrati interni.",
       "privacy.3.title": "Enterprise on-premise",
@@ -119,6 +122,9 @@
 
       "plans.label": "Piani",
       "plans.title": "Scegli come adottare Strata",
+      "plans.open.badge": "OS",
+      "plans.open.title": "Open source, il tuo modello",
+      "plans.open.desc": "Scarichi Strata e usi un modello locale o una chiave tua. L'account cloud non serve per la prima prova.",
       "plans.credits.title": "Crediti Strata Cloud",
       "plans.credits.desc": "Strata Desktop è gratuito. Prova l’AI Cloud con 1.000 crediti alla registrazione. Ricarica 20.000 crediti per 20 €, con pagamento una tantum e senza rinnovo automatico.",
       "plans.credits.cta": "Ricarica crediti →",
@@ -136,6 +142,12 @@
       "team.valerio.role": "Co-founder, esperto GeoAI",
       "team.massimo.role": "Co-founder, esperto GIS",
       "team.demo": "Prenota una demo",
+
+      "guide.cta.title": "Installa Strata e fai la prima prova",
+      "guide.cta.body": "Installazione, scelta del modello e la prima mappa NDVI su Brescia.",
+      "guide.cta.action": "Apri la guida",
+      "trial.feedback.title": "Prima prova",
+      "trial.feedback.placeholder": "Com'è andata la prima mappa?",
 
       "closing.title": "Prova Strata oggi.",
       "closing.demo": "Prenota una demo",
@@ -159,9 +171,11 @@
     en: {
       "meta.title": "Strata — The AI-native GIS",
       "meta.description":
-        "Strata: the AI-native GIS. Download free for macOS, Windows, and Linux.",
+        "Strata is open source: use your own model. Download free for macOS, Windows, and Linux, then run the first trial.",
 
       "nav.download": "Download",
+      "nav.guide": "Guide",
+      "nav.blog": "Blog",
       "nav.gallery": "Skill gallery",
       "nav.login": "Sign in",
       "nav.scrivici": "Write to us",
@@ -170,11 +184,12 @@
 
       "hero.title": "The native AI agent for GIS.",
       "hero.subtitle":
-        "Download, open your project, ask for what you need. Managed cloud or on-premise.",
+        "Open source: use your own model, locally or with your own key. Then open the project and ask.",
       "hero.ctaPrimary.macos": "Download for macOS",
       "hero.ctaPrimary.windows": "Download for Windows",
       "hero.ctaPrimary.linux": "Download for Linux",
       "hero.ctaPrimary.fallback": "Download Strata",
+      "hero.ctaTrial": "Run the first trial",
       "hero.linkEnterprise": "Enterprise",
       "hero.linkDemo": "See demo",
       "hero.linkCloud": "Strata Cloud",
@@ -255,8 +270,8 @@
 
       "privacy.label": "Security & privacy",
       "privacy.title": "Your data, your rules",
-      "privacy.1.title": "100% offline AI",
-      "privacy.1.desc": "Local LLMs for territorial analysis, no internet required.",
+      "privacy.1.title": "The model is yours",
+      "privacy.1.desc": "Open source: a local model, or a key you already have. Cloud stays an alternative.",
       "privacy.2.title": "Data isolation",
       "privacy.2.desc": "Layers and documents indexed on encrypted internal databases.",
       "privacy.3.title": "Enterprise on-premise",
@@ -265,6 +280,9 @@
 
       "plans.label": "Plans",
       "plans.title": "Choose how to adopt Strata",
+      "plans.open.badge": "OS",
+      "plans.open.title": "Open source, your model",
+      "plans.open.desc": "Download Strata and use a local model or your own key. A cloud account is not required for the first trial.",
       "plans.credits.title": "Strata Cloud credits",
       "plans.credits.desc": "Strata Desktop is free. Try Cloud AI with 1,000 credits when you sign up. Top up 20,000 credits for €20 as a one-time payment with no automatic renewal.",
       "plans.credits.cta": "Top up credits →",
@@ -282,6 +300,12 @@
       "team.valerio.role": "Co-founder, GeoAI specialist",
       "team.massimo.role": "Co-founder, GIS expert",
       "team.demo": "Book a demo",
+
+      "guide.cta.title": "Install Strata and run the first trial",
+      "guide.cta.body": "Installation, choosing a model, and the first NDVI map over Brescia.",
+      "guide.cta.action": "Open the guide",
+      "trial.feedback.title": "First trial",
+      "trial.feedback.placeholder": "How did the first map go?",
 
       "closing.title": "Try Strata today.",
       "closing.demo": "Book a demo",
@@ -396,15 +420,28 @@
   function updateHeroDownloadButtons() {
     const platform = currentPlatform;
     const label = heroDownloadLabel(platform);
-    const releaseUrl = latestCompleteRelease?.html_url || RELEASES_URL;
-    const asset = platform ? latestCompleteRelease?.requiredAssets?.[platform] : null;
 
     document.querySelectorAll("[data-hero-download]").forEach((link) => {
       link.textContent = label;
-      link.setAttribute("href", asset?.browser_download_url || releaseUrl);
-      if (platform) {
-        link.setAttribute("data-download-asset", platform);
-      }
+      if (platform) link.setAttribute("data-download-asset", platform);
+      else link.removeAttribute("data-download-asset");
+    });
+
+    document.querySelectorAll("[data-download-follow-platform]").forEach((link) => {
+      if (platform) link.setAttribute("data-download-asset", platform);
+      else link.removeAttribute("data-download-asset");
+    });
+  }
+
+  function pointDownloadLinksAtGate() {
+    document.querySelectorAll("a[data-download-asset]").forEach((link) => {
+      const platform = link.getAttribute("data-download-asset");
+      const from = link.getAttribute("data-download-from") || "home";
+      const url = new URL(link.getAttribute("href") || "./scarica.html", window.location.href);
+      url.searchParams.set("from", from);
+      if (platform) url.searchParams.set("os", platform);
+      else url.searchParams.delete("os");
+      link.href = url.href;
     });
   }
 
@@ -413,14 +450,6 @@
 
     document.querySelectorAll("[data-release-link]").forEach((link) => {
       link.setAttribute("href", releaseUrl);
-    });
-
-    document.querySelectorAll("[data-download-asset]").forEach((link) => {
-      const platform = link.getAttribute("data-download-asset");
-      const asset = latestCompleteRelease?.requiredAssets?.[platform];
-      if (!link.hasAttribute("data-hero-download") || platform === currentPlatform) {
-        link.setAttribute("href", asset?.browser_download_url || releaseUrl);
-      }
     });
 
     document.querySelectorAll("[data-download-file]").forEach((el) => {
@@ -438,6 +467,7 @@
     });
 
     updateHeroDownloadButtons();
+    pointDownloadLinksAtGate();
   }
 
   async function initDownloadReleaseLinks() {
@@ -487,6 +517,19 @@
       }
     });
 
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-placeholder");
+      if (dict[key] !== undefined) {
+        el.setAttribute("placeholder", dict[key]);
+      }
+    });
+
+    document.querySelectorAll("[data-i18n-value]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-value");
+      if (dict[key] === undefined || el.dataset.edited === "true") return;
+      if ("value" in el) el.value = dict[key];
+    });
+
     const titleEl = document.querySelector("title[data-i18n]");
     if (titleEl && dict["meta.title"]) {
       titleEl.textContent = dict["meta.title"];
@@ -520,6 +563,12 @@
 
     document.querySelectorAll("[data-lang]").forEach((btn) => {
       btn.addEventListener("click", () => setLanguage(btn.getAttribute("data-lang")));
+    });
+
+    document.querySelectorAll("[data-i18n-value]").forEach((el) => {
+      el.addEventListener("input", () => {
+        el.dataset.edited = "true";
+      });
     });
 
     document.querySelectorAll('a[href^="#"]').forEach((anchor) => {

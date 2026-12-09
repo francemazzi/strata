@@ -145,7 +145,13 @@
         const response = await fetch(FEEDBACK_URL, {
           method: "POST",
           headers: { "content-type": "application/json" },
-          body: JSON.stringify({ email, title, description, website }),
+          body: JSON.stringify({
+            email,
+            title,
+            description,
+            website,
+            source: form.dataset.feedbackSource === "first-trial" ? "first-trial" : "scrivici",
+          }),
         });
         if (!response.ok && response.status !== 204) {
           throw new Error(String(response.status));
@@ -170,14 +176,81 @@
     });
   }
 
+  function bindInlineForms() {
+    document.querySelectorAll("form[data-feedback-form]").forEach((form) => {
+      const submit = form.querySelector(".scrivici-submit");
+      const error = form.querySelector("[data-feedback-error]");
+      form.addEventListener("input", () => {
+        if (!submit) return;
+        const data = new FormData(form);
+        submit.disabled = !isValid(
+          String(data.get("email") || ""),
+          String(data.get("title") || ""),
+          String(data.get("description") || ""),
+        ) || submit.dataset.sending === "true";
+      });
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const data = new FormData(form);
+        const email = String(data.get("email") || "").trim();
+        const title = String(data.get("title") || "").trim();
+        const description = String(data.get("description") || "").trim();
+        const website = String(data.get("website") || "");
+        if (!isValid(email, title, description) || submit?.dataset.sending === "true") return;
+        if (submit) {
+          submit.dataset.sending = "true";
+          submit.disabled = true;
+          submit.textContent = t("scrivici.sending");
+        }
+        if (error) {
+          error.hidden = true;
+          error.textContent = "";
+        }
+        try {
+          const response = await fetch(FEEDBACK_URL, {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({
+              email,
+              title,
+              description,
+              website,
+              source: form.getAttribute("data-feedback-source") === "first-trial" ? "first-trial" : "scrivici",
+            }),
+          });
+          if (!response.ok && response.status !== 204) throw new Error(String(response.status));
+          form.hidden = true;
+          const success = form.parentElement?.querySelector("[data-feedback-success]");
+          if (success) success.hidden = false;
+        } catch (_caught) {
+          if (error) {
+            error.textContent = t("scrivici.error");
+            error.hidden = false;
+          }
+          if (submit) {
+            submit.dataset.sending = "false";
+            submit.textContent = t("scrivici.send");
+            form.dispatchEvent(new Event("input"));
+          }
+        }
+      });
+      form.dispatchEvent(new Event("input"));
+    });
+  }
+
   function init() {
     const root = ensureDialog();
     document.querySelectorAll("[data-open-scrivici]").forEach((button) => {
       button.addEventListener("click", () => {
         resetForm(root);
+        const form = root.querySelector("form");
+        if (form) {
+          form.dataset.feedbackSource = button.getAttribute("data-feedback-source") === "first-trial" ? "first-trial" : "scrivici";
+        }
         setOpen(root, true);
       });
     });
+    bindInlineForms();
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && !root.hidden) {
         setOpen(root, false);

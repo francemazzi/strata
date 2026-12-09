@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Strata: il GIS con AI nativa. Scarica gratis per macOS, Windows e Linux.">
+  <meta name="description" content="Strata è open source: usa il tuo modello. Scarica gratis per macOS, Windows e Linux e fai la prima prova.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://getstrata.org/">
   <meta property="og:title" content="Strata — GIS con AI nativa">
-  <meta property="og:description" content="Strata: il GIS con AI nativa. Scarica gratis per macOS, Windows e Linux.">
+  <meta property="og:description" content="Strata è open source: usa il tuo modello. Scarica gratis per macOS, Windows e Linux e fai la prima prova.">
   <meta property="og:image" content="https://getstrata.org/assets/og-share.jpg?v=20260713">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="it_IT">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Strata — GIS con AI nativa">
-  <meta name="twitter:description" content="Strata: il GIS con AI nativa. Scarica gratis per macOS, Windows e Linux.">
+  <meta name="twitter:description" content="Strata è open source: usa il tuo modello. Scarica gratis per macOS, Windows e Linux e fai la prima prova.">
   <meta name="twitter:image" content="https://getstrata.org/assets/og-share.jpg?v=20260713">
   <title data-i18n="meta.title">Strata — GIS con AI nativa</title>
   <script>(function(){var t='dark';try{var m=document.cookie.match(/(?:^|; )strata-theme=([^;]*)/);if(m)t=decodeURIComponent(m[1]);else t=localStorage.getItem('strata-theme')||'dark';}catch(e){}t=t==='light'?'light':'dark';var r=document.documentElement;r.classList.remove('light','dark');r.classList.add(t);r.style.colorScheme=t;})();</script>
@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.2.5/600.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.2.5/700.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-mono@5.2.5/400.css">
-  <link rel="stylesheet" href="./css/style.css?v=20260915e">
+  <link rel="stylesheet" href="./css/style.css?v=20261209a">
   <link rel="icon" href="./assets/app-icon.png" type="image/png">
   <link rel="preload" href="./assets/demo-hero-poster.webp?v=20260713b" as="image" type="image/webp">
 </head>
@@ -38,6 +38,8 @@
       </a>
 
       <div class="nav-actions">
+        <a href="./prima-prova.html" class="nav-login-link" data-i18n="nav.guide">Guida</a>
+        <a href="./blog/" class="nav-login-link" data-i18n="nav.blog">Blog</a>
         <div class="lang-toggle" role="group" aria-label="Language">
           <button type="button" data-lang="it" aria-pressed="true">IT</button>
           <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -54,16 +56,17 @@
       <div class="hero-content">
         <h1 data-i18n="hero.title">L'agente AI nativo per il GIS.</h1>
         <p class="hero-subtitle" data-i18n="hero.subtitle">
-          Scarica, apri il progetto, chiedi cosa ti serve. Cloud gestito o on-premise.
+          Open source: usa il tuo modello, in locale o con una chiave tua. Poi apri il progetto e chiedi.
         </p>
         <div class="hero-cta">
           <a
-            href="https://github.com/francemazzi/strata/releases"
+            href="./scarica.html?from=home"
             class="btn btn-primary btn-lg"
             data-hero-download
-            data-download-asset="macos"
+            data-download-from="home"
             data-i18n="hero.ctaPrimary"
           >Scarica per macOS</a>
+          <a href="./prima-prova.html" class="btn btn-secondary btn-lg" data-i18n="hero.ctaTrial">Fai la prima prova</a>
         </div>
         <p class="download-status hero-release-status" data-release-status data-i18n="download.status.fallback">Releases GitHub</p>
         <div class="hero-links">
@@ -105,22 +108,25 @@
         <article class="download-card download-card-compact">
           <h3 data-i18n="download.macos.title">macOS</h3>
           <p class="download-file" data-download-file="macos" data-i18n="download.macos.file">File .dmg</p>
-          <a href="https://github.com/francemazzi/strata/releases" class="text-link text-link-accent" data-download-asset="macos" data-i18n="download.action">Scarica</a>
+          <a href="./scarica.html?from=home&os=macos" class="text-link text-link-accent" data-download-asset="macos" data-download-from="home" data-i18n="download.action">Scarica</a>
         </article>
 
         <article class="download-card download-card-compact">
           <h3 data-i18n="download.windows.title">Windows</h3>
           <p class="download-file" data-download-file="windows" data-i18n="download.windows.file">File -win64.exe</p>
-          <a href="https://github.com/francemazzi/strata/releases" class="text-link text-link-accent" data-download-asset="windows" data-i18n="download.action">Scarica</a>
+          <a href="./scarica.html?from=home&os=windows" class="text-link text-link-accent" data-download-asset="windows" data-download-from="home" data-i18n="download.action">Scarica</a>
         </article>
 
         <article class="download-card download-card-compact">
           <h3 data-i18n="download.linux.title">Linux</h3>
           <p class="download-file" data-download-file="linux" data-i18n="download.linux.file">File .AppImage</p>
-          <a href="https://github.com/francemazzi/strata/releases" class="text-link text-link-accent" data-download-asset="linux" data-i18n="download.action">Scarica</a>
+          <a href="./scarica.html?from=home&os=linux" class="text-link text-link-accent" data-download-asset="linux" data-download-from="home" data-i18n="download.action">Scarica</a>
         </article>
       </div>
 
+      <p class="download-guide">
+        <a href="./prima-prova.html" class="btn btn-secondary" data-i18n="hero.ctaTrial">Fai la prima prova</a>
+      </p>
       <p class="download-all">
         <a href="https://github.com/francemazzi/strata/releases" class="text-link" data-release-link data-i18n="download.allReleases">Tutte le release su GitHub →</a>
       </p>
@@ -234,8 +240,8 @@
       <h2 class="vibe-section-title" data-i18n="privacy.title">I tuoi dati, le tue regole</h2>
       <div class="vibe-steps">
         <article class="vibe-step">
-          <h3 data-i18n="privacy.1.title">AI 100% offline</h3>
-          <p data-i18n="privacy.1.desc">LLM locali per analisi sul territorio, senza internet.</p>
+          <h3 data-i18n="privacy.1.title">Il modello è tuo</h3>
+          <p data-i18n="privacy.1.desc">Open source: un modello locale oppure una chiave che hai già. Il cloud resta un'alternativa.</p>
         </article>
         <article class="vibe-step">
           <h3 data-i18n="privacy.2.title">Isolamento dei dati</h3>
@@ -302,6 +308,12 @@
 
       <div class="features-grid plans-grid">
         <article class="feature-card">
+          <div class="feature-number" data-i18n="plans.open.badge">OS</div>
+          <h3 data-i18n="plans.open.title">Open source, il tuo modello</h3>
+          <p data-i18n="plans.open.desc">Scarichi Strata e usi un modello locale o una chiave tua. L'account cloud non serve per la prima prova.</p>
+        </article>
+
+        <article class="feature-card">
           <h3 data-i18n="plans.credits.title">Crediti Strata Cloud</h3>
           <p data-i18n="plans.credits.desc">Strata Desktop è gratuito. Prova l’AI Cloud con 1.000 crediti alla registrazione. Ricarica 20.000 crediti per 20 €, con pagamento una tantum e senza rinnovo automatico.</p>
           <a href="https://app.getstrata.org/account/crediti?checkout=1" class="text-link text-link-accent" data-i18n="plans.credits.cta">Ricarica crediti →</a>
@@ -326,13 +338,16 @@
   <section class="section section-closing">
     <div class="container closing-inner">
       <h2 class="section-title section-title-center" data-i18n="closing.title">Prova Strata oggi.</h2>
-      <a
-        href="https://github.com/francemazzi/strata/releases"
-        class="btn btn-primary btn-lg"
-        data-hero-download
-        data-download-asset="macos"
-        data-i18n="hero.ctaPrimary"
-      >Scarica per macOS</a>
+      <div class="hero-cta">
+        <a
+          href="./scarica.html?from=home"
+          class="btn btn-primary btn-lg"
+          data-hero-download
+          data-download-from="home"
+          data-i18n="hero.ctaPrimary"
+        >Scarica per macOS</a>
+        <a href="./prima-prova.html" class="btn btn-secondary btn-lg" data-i18n="hero.ctaTrial">Fai la prima prova</a>
+      </div>
       <p class="closing-links">
         <a href="https://app.getstrata.org" class="text-link" data-i18n="nav.login">Accedi</a>
         <span aria-hidden="true">·</span>
@@ -344,9 +359,11 @@
   <footer class="footer">
     <div class="container footer-minimal">
       <nav class="footer-links" aria-label="Footer">
+        <a href="./prima-prova.html" data-i18n="nav.guide">Guida</a>
+        <a href="./blog/" data-i18n="nav.blog">Blog</a>
         <a href="./skills.html" data-i18n="nav.gallery">Skill gallery</a>
         <a href="https://github.com/francemazzi/strata" data-i18n="footer.github">GitHub</a>
-        <a href="https://github.com/francemazzi/strata/releases" data-release-link data-i18n="nav.download">Download</a>
+        <a href="./scarica.html?from=home" data-download-follow-platform data-download-from="home" data-i18n="nav.download">Download</a>
         <button type="button" data-open-scrivici data-i18n="nav.scrivici">Scrivici</button>
         <a href="https://app.getstrata.org" data-i18n="nav.login">Accedi</a>
       </nav>
@@ -355,9 +372,9 @@
   </footer>
 
   <script src="./js/theme.js?v=20260915c"></script>
-  <script src="./js/i18n.js?v=20261112"></script>
+  <script src="./js/i18n.js?v=20261209a"></script>
   <script src="./js/hero-video.js?v=20260713b"></script>
   <script src="./js/agent-theater.js?v=20260915e"></script>
-  <script src="./js/scrivici.js?v=20260915"></script>
+  <script src="./js/scrivici.js?v=20261209a"></script>
 </body>
 </html>
