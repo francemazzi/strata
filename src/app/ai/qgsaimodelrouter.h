@@ -178,8 +178,8 @@ class APP_EXPORT QgsAiModelRouter : public QObject
 
     /**
      * Resolves the Plan chat endpoint for this process: \c STRATA_PLAN_ENDPOINT when set
-     * (dev launchers), otherwise production unless \a persistedEndpoint is a non-empty
-     * non-local URL saved explicitly by the user.
+     * (dev launchers), otherwise a saved URL, including localhost and 127.0.0.1.
+     * An empty value or example.invalid falls back to production.
      */
     static QString resolvedPlanEndpoint( const QString &persistedEndpoint );
 

@@ -1552,7 +1552,8 @@ void TestQgsAiModelRouter::resolvedPlanEndpointDefaultsToProduction()
   } );
 
   QCOMPARE( QgsAiModelRouter::resolvedPlanEndpoint( QString() ), prod );
-  QCOMPARE( QgsAiModelRouter::resolvedPlanEndpoint( u"http://localhost:3001/ai/messages"_s ), prod );
+  QCOMPARE( QgsAiModelRouter::resolvedPlanEndpoint( u"http://localhost:3001/ai/messages"_s ), u"http://localhost:3001/ai/messages"_s );
+  QCOMPARE( QgsAiModelRouter::resolvedPlanEndpoint( u"http://127.0.0.1:3001/ai/messages"_s ), u"http://127.0.0.1:3001/ai/messages"_s );
   QCOMPARE( QgsAiModelRouter::resolvedPlanEndpoint( u"https://example.invalid/ai/messages"_s ), prod );
   QCOMPARE( QgsAiModelRouter::resolvedPlanEndpoint( u"https://strata-be-372580174147.europe-west1.run.app/ai/messages"_s ), prod );
   QCOMPARE( QgsAiModelRouter::resolvedPlanEndpoint( u"https://strata-be-bobznhj7xa-ew.a.run.app/ai/messages"_s ), prod );

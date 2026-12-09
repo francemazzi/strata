@@ -1522,9 +1522,9 @@ void QgsAiModelRouter::loadPersistedProviderSettings()
       const QString persistedEndpoint = providerSettings.endpoint;
       providerSettings.endpoint = resolvedPlanEndpoint( persistedEndpoint );
 
-      // Dev launchers pin the backend for this process via STRATA_PLAN_ENDPOINT.
-      // Release builds always land on production; scrub stale localhost/example.invalid
-      // from QSettings so the next session does not inherit a dead dev endpoint.
+      // STRATA_PLAN_ENDPOINT pins the backend for this process.
+      // A saved localhost or 127.0.0.1 URL is a self-hosted server and is kept.
+      // Empty placeholders and retired Cloud Run hosts are rewritten to production.
       const QString envEndpoint = QString::fromUtf8( qgetenv( "STRATA_PLAN_ENDPOINT" ) ).trimmed();
       if ( envEndpoint.isEmpty() && providerSettings.endpoint != persistedEndpoint )
         settings.setValue( endpointSettingKey( provider ), providerSettings.endpoint );
@@ -3206,11 +3206,11 @@ QString QgsAiModelRouter::resolvedPlanEndpoint( const QString &persistedEndpoint
     return envEndpoint;
 
   const QString trimmed = persistedEndpoint.trimmed();
-  if ( trimmed.isEmpty() || trimmed.contains( u"example.invalid"_s, Qt::CaseInsensitive ) || trimmed.contains( u"localhost"_s, Qt::CaseInsensitive ) || trimmed.contains( u"127.0.0.1"_s ) )
+  if ( trimmed.isEmpty() || trimmed.contains( u"example.invalid"_s, Qt::CaseInsensitive ) )
     return defaultPlanEndpoint();
 
   // Upgrade saved production profiles when the retired Cloud Run endpoint is present.
-  // Custom backends and explicit environment overrides retain their configured URL.
+  // Custom backends, including a loopback self-host URL, retain their configured URL.
   const QUrl endpoint( trimmed );
   const bool retiredProductionHost = endpoint.host() == u"strata-be-372580174147.europe-west1.run.app"_s
                                      || endpoint.host() == u"strata-be-bobznhj7xa-ew.a.run.app"_s;
