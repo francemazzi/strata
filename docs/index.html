@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.2.5/600.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.2.5/700.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-mono@5.2.5/400.css">
-  <link rel="stylesheet" href="./css/style.css?v=20261209a">
+  <link rel="stylesheet" href="./css/style.css?v=20261210a">
   <link rel="icon" href="./assets/app-icon.png" type="image/png">
   <link rel="preload" href="./assets/demo-hero-poster.webp?v=20260713b" as="image" type="image/webp">
 </head>
@@ -66,7 +66,6 @@
             data-download-from="home"
             data-i18n="hero.ctaPrimary"
           >Scarica per macOS</a>
-          <a href="./prima-prova.html" class="btn btn-secondary btn-lg" data-i18n="hero.ctaTrial">Fai la prima prova</a>
         </div>
         <p class="download-status hero-release-status" data-release-status data-i18n="download.status.fallback">Releases GitHub</p>
         <div class="hero-links">
@@ -105,28 +104,34 @@
       </p>
 
       <div class="download-grid download-grid-compact">
-        <article class="download-card download-card-compact">
+        <a class="download-card download-card-compact" href="./scarica.html?from=home&os=macos" data-download-asset="macos" data-download-from="home">
+          <svg class="os-mark" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M16.37 12.65c.03 2.86 2.5 3.81 2.53 3.83-.02.07-.4 1.36-1.31 2.69-.79 1.15-1.61 2.3-2.9 2.32-1.27.03-1.68-.75-3.13-.75s-1.91.73-3.11.78c-1.25.05-2.2-1.24-3-2.38-1.63-2.35-2.88-6.64-1.2-9.54.83-1.44 2.32-2.35 3.93-2.38 1.23-.02 2.39.83 3.13.83.74 0 2.12-1.02 3.57-.87.61.03 2.32.25 3.42 1.85-.09.05-2.04 1.19-2.02 3.62zM14.7 6.4c.66-.8 1.1-1.91.98-3.02-1 .04-2.2.66-2.91 1.5-.64.74-1.2 1.92-1.05 3.05 1.11.09 2.25-.56 2.98-1.53z"/>
+          </svg>
           <h3 data-i18n="download.macos.title">macOS</h3>
           <p class="download-file" data-download-file="macos" data-i18n="download.macos.file">File .dmg</p>
-          <a href="./scarica.html?from=home&os=macos" class="text-link text-link-accent" data-download-asset="macos" data-download-from="home" data-i18n="download.action">Scarica</a>
-        </article>
+        </a>
 
-        <article class="download-card download-card-compact">
+        <a class="download-card download-card-compact" href="./scarica.html?from=home&os=windows" data-download-asset="windows" data-download-from="home">
+          <svg class="os-mark" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M3 5.1 10.2 4.1v7.2H3V5.1zm8-.1L21 3.4v7.9h-10V5zm-8 7.6h7.2v7.4L3 18.8v-6.2zm8 .1H21V21l-10-1.5v-6.8z"/>
+          </svg>
           <h3 data-i18n="download.windows.title">Windows</h3>
           <p class="download-file" data-download-file="windows" data-i18n="download.windows.file">File -win64.exe</p>
-          <a href="./scarica.html?from=home&os=windows" class="text-link text-link-accent" data-download-asset="windows" data-download-from="home" data-i18n="download.action">Scarica</a>
-        </article>
+        </a>
 
-        <article class="download-card download-card-compact">
+        <a class="download-card download-card-compact" href="./scarica.html?from=home&os=linux" data-download-asset="linux" data-download-from="home">
+          <svg class="os-mark" viewBox="0 0 48 48" aria-hidden="true">
+            <path fill="currentColor" d="M24 4.5c-6.8 4.8-11 12.4-11 20.2 0 2.1.3 4.1 1 6C9.8 32.8 7.5 36.2 7.5 40c0 4.6 4.3 7.5 9.6 7.5h13.8c5.3 0 9.6-2.9 9.6-7.5 0-3.8-2.3-7.2-6.5-9.3.7-1.9 1-3.9 1-6 0-7.8-4.2-15.4-11-20.2z"/>
+            <path fill="var(--bg-card)" d="M24 23.5c-4 3-6 6.2-6 9.8 0 3 2.4 5 6 5s6-2 6-5c0-3.6-2-6.8-6-9.8z"/>
+            <circle fill="var(--bg-card)" cx="19.2" cy="18.2" r="1.7"/>
+            <circle fill="var(--bg-card)" cx="28.8" cy="18.2" r="1.7"/>
+            <path fill="currentColor" d="M21.2 7.2c.6-2.2 2.6-3.4 2.8-3.5.2.1 2.2 1.3 2.8 3.5.3 1.1-.4 1.6-1.2 1.3-.6-.2-1.1-.8-1.6-.8s-1 .6-1.6.8c-.8.3-1.5-.2-1.2-1.3z"/>
+          </svg>
           <h3 data-i18n="download.linux.title">Linux</h3>
           <p class="download-file" data-download-file="linux" data-i18n="download.linux.file">File .AppImage</p>
-          <a href="./scarica.html?from=home&os=linux" class="text-link text-link-accent" data-download-asset="linux" data-download-from="home" data-i18n="download.action">Scarica</a>
-        </article>
+        </a>
       </div>
-
-      <p class="download-guide">
-        <a href="./prima-prova.html" class="btn btn-secondary" data-i18n="hero.ctaTrial">Fai la prima prova</a>
-      </p>
       <p class="download-all">
         <a href="https://github.com/francemazzi/strata/releases" class="text-link" data-release-link data-i18n="download.allReleases">Tutte le release su GitHub →</a>
       </p>
@@ -344,9 +349,8 @@
           class="btn btn-primary btn-lg"
           data-hero-download
           data-download-from="home"
-          data-i18n="hero.ctaPrimary"
+            data-i18n="hero.ctaPrimary"
         >Scarica per macOS</a>
-        <a href="./prima-prova.html" class="btn btn-secondary btn-lg" data-i18n="hero.ctaTrial">Fai la prima prova</a>
       </div>
       <p class="closing-links">
         <a href="https://app.getstrata.org" class="text-link" data-i18n="nav.login">Accedi</a>

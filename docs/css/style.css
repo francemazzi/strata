@@ -429,6 +429,20 @@ button.nav-login-link,
   border-radius: var(--radius);
   padding: 24px;
   transition: border-color var(--transition);
+  color: inherit;
+  text-decoration: none;
+}
+
+.os-mark {
+  display: block;
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 14px;
+  color: var(--text);
+}
+
+.download-card:hover .os-mark {
+  color: var(--accent);
 }
 
 .download-card:hover {
@@ -437,6 +451,10 @@ button.nav-login-link,
 
 .download-card-compact {
   text-align: center;
+}
+
+.download-card-compact .download-file {
+  margin-bottom: 0;
 }
 
 .download-card h3 {
