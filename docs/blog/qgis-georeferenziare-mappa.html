@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="it" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Scegli i punti di controllo, stima gli errori locali e salva un GeoTIFF riproducibile.">
+  <meta property="og:title" content="Georeferenziare una mappa storica in QGIS">
+  <meta property="og:url" content="https://getstrata.org/blog/qgis-georeferenziare-mappa.html">
+  <link rel="canonical" href="https://getstrata.org/blog/qgis-georeferenziare-mappa.html">
+  <title>Georeferenziare una mappa storica in QGIS | Strata</title>
+  <script>(function(){var t='dark';try{var m=document.cookie.match(/(?:^|; )strata-theme=([^;]*)/);if(m)t=decodeURIComponent(m[1]);else t=localStorage.getItem('strata-theme')||'dark';}catch(e){}t=t==='light'?'light':'dark';var r=document.documentElement;r.classList.remove('light','dark');r.classList.add(t);r.style.colorScheme=t;})();</script>
+  <link rel="stylesheet" href="../css/style.css?v=20261209a">
+  <link rel="icon" href="../assets/app-icon.png" type="image/png">
+  <link rel="stylesheet" href="../css/analytics.css">
+</head>
+<body>
+  <nav class="navbar" aria-label="Navigazione principale">
+    <div class="container navbar-inner">
+      <a href="../" class="nav-brand" aria-label="Strata">
+        <img src="../assets/app-icon.png" alt="" width="28" height="28" aria-hidden="true">
+        <span class="nav-brand-wordmark">Strata</span>
+      </a>
+      <div class="nav-actions">
+        <a href="../prima-prova.html" class="nav-login-link" data-i18n="nav.guide">Guida</a>
+        <a href="./" class="nav-login-link" data-i18n="nav.blog">Blog</a>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Passa al tema chiaro"></button>
+        <a href="../scarica.html?from=blog" class="nav-login-link" data-download-follow-platform data-download-from="blog" data-i18n="nav.download">Download</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-main">
+    <article class="container prose">
+      <p class="page-kicker"><a href="./">Blog</a> · Cartografia e reti</p>
+      <h1>Georeferenziare una mappa storica in QGIS</h1>
+      <p>Hai una scansione di una mappa storica e vuoi sovrapporla a un riferimento moderno. L’alveo del fiume è cambiato, perciò ponti e incroci riconoscibili sono riferimenti migliori solo quando la posizione è rimasta stabile.</p>
+
+      <h2>Procedura</h2>
+      <ol>
+          <li>Carica la scansione nel Georeferenziatore e identifica punti stabili distribuiti sull’estensione. Tieni alcuni punti separati per la verifica finale.</li>
+          <li>Scegli una trasformazione coerente con il supporto. Per un foglio relativamente stabile, prova prima un modello semplice e ispeziona gli errori punto per punto.</li>
+          <li>Esporta in GeoTIFF, conserva i punti di controllo e confronta anche le aree lontane dagli ancoraggi. Documenta risoluzione e CRS del file prodotto.</li>
+      </ol>
+
+      <h2>Come verificare il risultato</h2>
+      <p>Il residuo medio sui punti usati può essere basso mentre un angolo resta spostato. Misura lo scostamento su punti esclusi dalla calibrazione e riferiscilo in metri.</p>
+      <p><a href="https://docs.qgis.org/latest/en/docs/user_manual/managing_data_source/georeferencer.html">Manuale QGIS del Georeferenziatore</a></p>
+
+      <aside class="guide-cta">
+        <h2>Da leggere anche</h2>
+        <p><a href="./crs-qgis-riproiettare.html">CRS in QGIS: quando assegnare EPSG e quando riproiettare</a></p>
+      </aside>
+    </article>
+  </main>
+  <script src="../js/theme.js?v=20260915c"></script>
+  <script defer src="../js/analytics.js"></script>
+</body>
+</html>

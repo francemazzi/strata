@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="it" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Controlla NoData, maschere e statistiche per evitare che i pixel mancanti alterino il risultato.">
+  <meta property="og:title" content="NoData nei raster QGIS: distinguere assenza di dato e zero">
+  <meta property="og:url" content="https://getstrata.org/blog/qgis-nodata-raster.html">
+  <link rel="canonical" href="https://getstrata.org/blog/qgis-nodata-raster.html">
+  <title>NoData nei raster QGIS: distinguere assenza di dato e zero | Strata</title>
+  <script>(function(){var t='dark';try{var m=document.cookie.match(/(?:^|; )strata-theme=([^;]*)/);if(m)t=decodeURIComponent(m[1]);else t=localStorage.getItem('strata-theme')||'dark';}catch(e){}t=t==='light'?'light':'dark';var r=document.documentElement;r.classList.remove('light','dark');r.classList.add(t);r.style.colorScheme=t;})();</script>
+  <link rel="stylesheet" href="../css/style.css?v=20261209a">
+  <link rel="icon" href="../assets/app-icon.png" type="image/png">
+  <link rel="stylesheet" href="../css/analytics.css">
+</head>
+<body>
+  <nav class="navbar" aria-label="Navigazione principale">
+    <div class="container navbar-inner">
+      <a href="../" class="nav-brand" aria-label="Strata">
+        <img src="../assets/app-icon.png" alt="" width="28" height="28" aria-hidden="true">
+        <span class="nav-brand-wordmark">Strata</span>
+      </a>
+      <div class="nav-actions">
+        <a href="../prima-prova.html" class="nav-login-link" data-i18n="nav.guide">Guida</a>
+        <a href="./" class="nav-login-link" data-i18n="nav.blog">Blog</a>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Passa al tema chiaro"></button>
+        <a href="../scarica.html?from=blog" class="nav-login-link" data-download-follow-platform data-download-from="blog" data-i18n="nav.download">Download</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-main">
+    <article class="container prose">
+      <p class="page-kicker"><a href="./">Blog</a> · Raster e telerilevamento</p>
+      <h1>NoData nei raster QGIS: distinguere assenza di dato e zero</h1>
+      <p>In un raster di precipitazione, 0 mm segnala una misura valida. Le zone senza copertura devono invece restare escluse dalla media: confonderle cambierebbe il risultato, soprattutto vicino ai bordi.</p>
+
+      <h2>Procedura</h2>
+      <ol>
+          <li>Con lo strumento Identifica, confronta un pixel asciutto, uno piovoso e uno esterno alla copertura. Leggi anche il valore NoData dichiarato nelle proprietà.</li>
+          <li>Scegli una maschera o un valore NoData che non confligga con valori legittimi. Durante il ritaglio o la riproiezione controlla come viene trasferito all’output.</li>
+          <li>In una zona campione calcola il numero di celle valide e la media. Conserva la maschera utilizzata per facilitare verifiche successive.</li>
+      </ol>
+
+      <h2>Come verificare il risultato</h2>
+      <p>Per le celle valide 0, 5 e 10 mm più una mancante, il conteggio è 3 e la media 5 mm. Se la media risulta 3,75 mm, il pixel mancante è stato contato come zero.</p>
+      <p><a href="https://gdal.org/en/stable/programs/gdalwarp.html">Documentazione GDAL sulla riproiezione e sul ricampionamento</a></p>
+
+      <aside class="guide-cta">
+        <h2>Da leggere anche</h2>
+        <p><a href="./statistiche-zonali-qgis.html">Statistiche zonali in QGIS: media raster per poligono</a></p>
+      </aside>
+    </article>
+  </main>
+  <script src="../js/theme.js?v=20260915c"></script>
+  <script defer src="../js/analytics.js"></script>
+</body>
+</html>

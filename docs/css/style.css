@@ -1407,7 +1407,8 @@ html.light .feature-cursor__tag {
   background: var(--bg-card);
 }
 
-.blog-card h2 {
+.blog-card h2,
+.blog-card h3 {
   font-size: 1.25rem;
   letter-spacing: -0.02em;
   margin-bottom: 8px;

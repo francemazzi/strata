@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="it" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Definisci una query spaziale con unità chiare, controlla l’indice e prova i punti ai limiti della soglia.">
+  <meta property="og:title" content="PostGIS e AI: verificare una ricerca di prossimità con ST_DWithin">
+  <meta property="og:url" content="https://getstrata.org/blog/postgis-ricerca-prossimita.html">
+  <link rel="canonical" href="https://getstrata.org/blog/postgis-ricerca-prossimita.html">
+  <title>PostGIS e AI: verificare una ricerca di prossimità con ST_DWithin | Strata</title>
+  <script>(function(){var t='dark';try{var m=document.cookie.match(/(?:^|; )strata-theme=([^;]*)/);if(m)t=decodeURIComponent(m[1]);else t=localStorage.getItem('strata-theme')||'dark';}catch(e){}t=t==='light'?'light':'dark';var r=document.documentElement;r.classList.remove('light','dark');r.classList.add(t);r.style.colorScheme=t;})();</script>
+  <link rel="stylesheet" href="../css/style.css?v=20261209a">
+  <link rel="icon" href="../assets/app-icon.png" type="image/png">
+  <link rel="stylesheet" href="../css/analytics.css">
+</head>
+<body>
+  <nav class="navbar" aria-label="Navigazione principale">
+    <div class="container navbar-inner">
+      <a href="../" class="nav-brand" aria-label="Strata">
+        <img src="../assets/app-icon.png" alt="" width="28" height="28" aria-hidden="true">
+        <span class="nav-brand-wordmark">Strata</span>
+      </a>
+      <div class="nav-actions">
+        <a href="../prima-prova.html" class="nav-login-link" data-i18n="nav.guide">Guida</a>
+        <a href="./" class="nav-login-link" data-i18n="nav.blog">Blog</a>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Passa al tema chiaro"></button>
+        <a href="../scarica.html?from=blog" class="nav-login-link" data-download-follow-platform data-download-from="blog" data-i18n="nav.download">Download</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-main">
+    <article class="container prose">
+      <p class="page-kicker"><a href="./">Blog</a> · AI e automazione</p>
+      <h1>PostGIS e AI: verificare una ricerca di prossimità con ST_DWithin</h1>
+      <p>Vuoi contare le fermate entro 500 m da ogni scuola. Prima di usare una query proposta da un assistente, fissa come trattare le scuole senza fermate e le fermate duplicate.</p>
+
+      <h2>Procedura</h2>
+      <ol>
+          <li>Con geometry in un CRS metrico comune, usa ST_DWithin(s.geom, f.geom, 500) come condizione di join. Mantieni una riga per scuola anche dove il conteggio è zero con un LEFT JOIN.</li>
+          <li>Conta una chiave non nulla delle fermate e raggruppa per id scuola. Controlla l’unicità di quell’id e valuta COUNT(DISTINCT ...) se le duplicazioni dipendono dal modello dati.</li>
+          <li>Su una copia, verifica il piano con EXPLAIN e controlla l’indice spaziale pertinente. Se le geometrie sono in longitudine e latitudine, definisci esplicitamente come ottenere distanze in metri.</li>
+      </ol>
+
+      <h2>Come verificare il risultato</h2>
+      <p>Costruisci due fermate campione a 499 m e 501 m e una scuola senza fermate. I conteggi attesi sono rispettivamente 1 per la scuola di prova e 0 per quella isolata.</p>
+      <p><a href="https://postgis.net/docs/ST_DWithin.html">Documentazione PostGIS di ST_DWithin</a></p>
+
+      <aside class="guide-cta">
+        <h2>Da leggere anche</h2>
+        <p><a href="./join-spaziale-qgis.html">Join spaziale in QGIS: assegnare punti ai poligoni</a></p>
+      </aside>
+    </article>
+  </main>
+  <script src="../js/theme.js?v=20260915c"></script>
+  <script defer src="../js/analytics.js"></script>
+</body>
+</html>

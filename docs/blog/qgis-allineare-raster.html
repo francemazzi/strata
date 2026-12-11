@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="it" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Metti due raster sulla stessa griglia e scegli il ricampionamento secondo il tipo di dato.">
+  <meta property="og:title" content="Allineare raster in QGIS prima di confrontare due mappe">
+  <meta property="og:url" content="https://getstrata.org/blog/qgis-allineare-raster.html">
+  <link rel="canonical" href="https://getstrata.org/blog/qgis-allineare-raster.html">
+  <title>Allineare raster in QGIS prima di confrontare due mappe | Strata</title>
+  <script>(function(){var t='dark';try{var m=document.cookie.match(/(?:^|; )strata-theme=([^;]*)/);if(m)t=decodeURIComponent(m[1]);else t=localStorage.getItem('strata-theme')||'dark';}catch(e){}t=t==='light'?'light':'dark';var r=document.documentElement;r.classList.remove('light','dark');r.classList.add(t);r.style.colorScheme=t;})();</script>
+  <link rel="stylesheet" href="../css/style.css?v=20261209a">
+  <link rel="icon" href="../assets/app-icon.png" type="image/png">
+  <link rel="stylesheet" href="../css/analytics.css">
+</head>
+<body>
+  <nav class="navbar" aria-label="Navigazione principale">
+    <div class="container navbar-inner">
+      <a href="../" class="nav-brand" aria-label="Strata">
+        <img src="../assets/app-icon.png" alt="" width="28" height="28" aria-hidden="true">
+        <span class="nav-brand-wordmark">Strata</span>
+      </a>
+      <div class="nav-actions">
+        <a href="../prima-prova.html" class="nav-login-link" data-i18n="nav.guide">Guida</a>
+        <a href="./" class="nav-login-link" data-i18n="nav.blog">Blog</a>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Passa al tema chiaro"></button>
+        <a href="../scarica.html?from=blog" class="nav-login-link" data-download-follow-platform data-download-from="blog" data-i18n="nav.download">Download</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-main">
+    <article class="container prose">
+      <p class="page-kicker"><a href="./">Blog</a> · Raster e telerilevamento</p>
+      <h1>Allineare raster in QGIS prima di confrontare due mappe</h1>
+      <p>Due mappe classificano la copertura del suolo in anni diversi. Hanno la stessa risoluzione dichiarata, ma l’origine delle griglie differisce e i bordi cambiano anche dove il suolo è stabile.</p>
+
+      <h2>Procedura</h2>
+      <ol>
+          <li>Scegli un raster di riferimento. Annota CRS, origine, dimensione del pixel, dimensioni ed estensione della griglia.</li>
+          <li>Ricampiona il raster da confrontare sulla griglia scelta. Usa il vicino più prossimo per codici di classe e valuta il bilineare per variabili continue.</li>
+          <li>Definisci il NoData in modo coerente e confronta i pixel solo dove entrambe le immagini sono valide. Conserva l’output allineato per poter ripetere il confronto.</li>
+      </ol>
+
+      <h2>Come verificare il risultato</h2>
+      <p>Verifica che non siano comparsi codici di classe nuovi. Su due celle insieme valide, controlla manualmente gli indici riga/colonna e i valori prima e dopo l’allineamento.</p>
+      <p><a href="https://gdal.org/en/stable/programs/gdalwarp.html">Documentazione GDAL sulla riproiezione e sul ricampionamento</a></p>
+
+      <aside class="guide-cta">
+        <h2>Da leggere anche</h2>
+        <p><a href="./qgis-nodata-raster.html">NoData nei raster QGIS: distinguere assenza di dato e zero</a></p>
+      </aside>
+    </article>
+  </main>
+  <script src="../js/theme.js?v=20260915c"></script>
+  <script defer src="../js/analytics.js"></script>
+</body>
+</html>

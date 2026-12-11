@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="it" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ricava una mappa della pendenza e distingui gradi, percentuale e unità del modello altimetrico.">
+  <meta property="og:title" content="Calcolare la pendenza in QGIS da un DEM">
+  <meta property="og:url" content="https://getstrata.org/blog/qgis-dem-pendenza.html">
+  <link rel="canonical" href="https://getstrata.org/blog/qgis-dem-pendenza.html">
+  <title>Calcolare la pendenza in QGIS da un DEM | Strata</title>
+  <script>(function(){var t='dark';try{var m=document.cookie.match(/(?:^|; )strata-theme=([^;]*)/);if(m)t=decodeURIComponent(m[1]);else t=localStorage.getItem('strata-theme')||'dark';}catch(e){}t=t==='light'?'light':'dark';var r=document.documentElement;r.classList.remove('light','dark');r.classList.add(t);r.style.colorScheme=t;})();</script>
+  <link rel="stylesheet" href="../css/style.css?v=20261209a">
+  <link rel="icon" href="../assets/app-icon.png" type="image/png">
+  <link rel="stylesheet" href="../css/analytics.css">
+</head>
+<body>
+  <nav class="navbar" aria-label="Navigazione principale">
+    <div class="container navbar-inner">
+      <a href="../" class="nav-brand" aria-label="Strata">
+        <img src="../assets/app-icon.png" alt="" width="28" height="28" aria-hidden="true">
+        <span class="nav-brand-wordmark">Strata</span>
+      </a>
+      <div class="nav-actions">
+        <a href="../prima-prova.html" class="nav-login-link" data-i18n="nav.guide">Guida</a>
+        <a href="./" class="nav-login-link" data-i18n="nav.blog">Blog</a>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Passa al tema chiaro"></button>
+        <a href="../scarica.html?from=blog" class="nav-login-link" data-download-follow-platform data-download-from="blog" data-i18n="nav.download">Download</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-main">
+    <article class="container prose">
+      <p class="page-kicker"><a href="./">Blog</a> · Raster e telerilevamento</p>
+      <h1>Calcolare la pendenza in QGIS da un DEM</h1>
+      <p>Vuoi evidenziare i tratti di un sentiero che attraversano versanti ripidi. Il DEM parte da un archivio in coordinate geografiche e le soglie del progetto sono espresse in percentuale.</p>
+
+      <h2>Procedura</h2>
+      <ol>
+          <li>Controlla unità orizzontali e verticali. Prepara un DEM in un CRS metrico adatto e verifica che le quote siano espresse in metri prima di derivare la pendenza.</li>
+          <li>Esegui l’algoritmo di pendenza e annota le unità in uscita. Se hai un valore in gradi, la pendenza percentuale si ricava con 100 × tan(angolo).</li>
+          <li>Preserva i NoData ai bordi e affianca la carta di pendenza a un ombreggiato per riconoscere artefatti dovuti alla griglia o al ricampionamento.</li>
+      </ol>
+
+      <h2>Come verificare il risultato</h2>
+      <p>Su un piano di prova che sale 10 m in 100 m orizzontali la pendenza è 10%, circa 5,7°. Questo controllo aiuta a individuare scambi fra gradi e percentuale.</p>
+      <p><a href="https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/index.html">Manuale degli algoritmi QGIS</a></p>
+
+      <aside class="guide-cta">
+        <h2>Da leggere anche</h2>
+        <p><a href="./qgis-allineare-raster.html">Allineare raster in QGIS prima di confrontare due mappe</a></p>
+      </aside>
+    </article>
+  </main>
+  <script src="../js/theme.js?v=20260915c"></script>
+  <script defer src="../js/analytics.js"></script>
+</body>
+</html>

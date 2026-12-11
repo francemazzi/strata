@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Casi QGIS da rifare dall'inizio alla fine: NDVI Landsat a Brescia, e lo stesso lavoro in Strata e in Claude Code.">
-  <meta property="og:title" content="Casi QGIS — Strata">
+  <meta name="description" content="Guide pratiche su QGIS, GIS e AI. Dati vettoriali, raster, cartografia e automazione con procedure e controlli ripetibili.">
+  <meta property="og:title" content="Guide QGIS, GIS e AI — Strata">
   <meta property="og:url" content="https://getstrata.org/blog/">
-  <title>Casi QGIS — Strata</title>
+  <link rel="canonical" href="https://getstrata.org/blog/">
+  <title>Guide QGIS, GIS e AI — Strata</title>
   <script>(function(){var t='dark';try{var m=document.cookie.match(/(?:^|; )strata-theme=([^;]*)/);if(m)t=decodeURIComponent(m[1]);else t=localStorage.getItem('strata-theme')||'dark';}catch(e){}t=t==='light'?'light':'dark';var r=document.documentElement;r.classList.remove('light','dark');r.classList.add(t);r.style.colorScheme=t;})();</script>
-  <link rel="stylesheet" href="../css/style.css?v=20261209a">
+  <link rel="stylesheet" href="../css/style.css?v=20261211b">
   <link rel="icon" href="../assets/app-icon.png" type="image/png">
   <link rel="stylesheet" href="../css/analytics.css">
 </head>
@@ -36,13 +37,13 @@
     <div class="container">
       <div data-lang-block="it">
         <p class="page-kicker">Blog</p>
-        <h1>Casi QGIS da rifare</h1>
-        <p class="prose">Ogni pezzo è un flusso da ripetere dall'inizio alla fine: dati, prompt, controlli. La homepage dice già cosa fa Strata.</p>
+        <h1>Guide QGIS, GIS e AI</h1>
+        <p class="prose">Casi pratici con dati di partenza, procedure ripetibili e controlli sul risultato.</p>
       </div>
       <div data-lang-block="en" hidden>
         <p class="page-kicker">Blog</p>
-        <h1>QGIS cases you can redo</h1>
-        <p class="prose">Each piece is a flow to repeat from start to finish: data, prompt, checks. The homepage already shows what Strata does.</p>
+        <h1>QGIS, GIS and AI guides</h1>
+        <p class="prose">Practical cases with inputs, repeatable steps and checks. The new guides below are in Italian.</p>
       </div>
       <div class="blog-list">
         <a class="blog-card" href="./ndvi-qgis-brescia.html">
@@ -58,6 +59,106 @@
           <p data-lang-block="en" hidden>The same NDVI. Where you look at intermediate outputs, and when an external script is the better path.</p>
         </a>
       </div>
+      <section class="prose" aria-labelledby="blog-topic-1">
+        <h2 id="blog-topic-1"><span data-lang-block="it">AI e automazione</span><span data-lang-block="en" hidden>AI and automation</span></h2>
+        <div class="blog-list">
+          <a class="blog-card" href="./qgis-ai-locale.html" lang="it">
+            <h3>QGIS e AI locale con Ollama: come verificare il flusso</h3>
+            <p>Usa un progetto sintetico per verificare modello, operazioni GIS e comportamento a rete disattivata.</p>
+          </a>
+          <a class="blog-card" href="./prompt-qgis-ai.html" lang="it">
+            <h3>Prompt per QGIS e AI: scrivere richieste GIS verificabili</h3>
+            <p>Un esempio di prompt con layer, unità, regola spaziale, output e verifiche ripetibili.</p>
+          </a>
+          <a class="blog-card" href="./controlli-output-ai-gis.html" lang="it">
+            <h3>Come verificare gli output di un assistente AI per GIS</h3>
+            <p>Controlli su geometrie, attributi e record scartati prima di usare un output GIS generato con AI.</p>
+          </a>
+          <a class="blog-card" href="./modellatore-qgis-ai.html" lang="it">
+            <h3>Modellatore QGIS: automatizzare un flusso GIS con l’aiuto dell’AI</h3>
+            <p>Trasforma una procedura ripetuta in un modello QGIS con parametri, output e un test di regressione.</p>
+          </a>
+          <a class="blog-card" href="./postgis-ricerca-prossimita.html" lang="it">
+            <h3>PostGIS e AI: verificare una ricerca di prossimità con ST_DWithin</h3>
+            <p>Definisci una query spaziale con unità chiare, controlla l’indice e prova i punti ai limiti della soglia.</p>
+          </a>
+        </div>
+      </section>
+      <section class="prose" aria-labelledby="blog-topic-2">
+        <h2 id="blog-topic-2"><span data-lang-block="it">Dati vettoriali</span><span data-lang-block="en" hidden>Vector data</span></h2>
+        <div class="blog-list">
+          <a class="blog-card" href="./qgis-csv-coordinate.html" lang="it">
+            <h3>Importare un CSV con coordinate in QGIS</h3>
+            <p>Importa longitudine e latitudine, conserva gli identificativi e trova gli errori nei record prima di esportarli.</p>
+          </a>
+          <a class="blog-card" href="./crs-qgis-riproiettare.html" lang="it">
+            <h3>CRS in QGIS: quando assegnare EPSG e quando riproiettare</h3>
+            <p>Riconosci un CRS mancante, trasformalo correttamente e controlla che coordinate e unità siano plausibili.</p>
+          </a>
+          <a class="blog-card" href="./buffer-qgis-metri.html" lang="it">
+            <h3>Buffer in QGIS: creare fasce di 100 o 500 metri</h3>
+            <p>Imposta le unità del buffer, gestisci le sovrapposizioni e controlla i risultati con punti campione.</p>
+          </a>
+          <a class="blog-card" href="./join-spaziale-qgis.html" lang="it">
+            <h3>Join spaziale in QGIS: assegnare punti ai poligoni</h3>
+            <p>Scegli il predicato spaziale, riconosci punti di confine e conserva i record privi di corrispondenza.</p>
+          </a>
+          <a class="blog-card" href="./qgis-geometrie-invalide.html" lang="it">
+            <h3>Geometrie non valide in QGIS: trovare e correggere gli errori</h3>
+            <p>Individua autointersezioni nei poligoni e verifica che le correzioni non cambino il significato dei dati.</p>
+          </a>
+          <a class="blog-card" href="./qgis-geopackage-shapefile.html" lang="it">
+            <h3>GeoPackage o Shapefile in QGIS: come migrare e controllare i dati</h3>
+            <p>Converti un dataset in GeoPackage e verifica tipi, campi, codifica e dipendenze del progetto.</p>
+          </a>
+        </div>
+      </section>
+      <section class="prose" aria-labelledby="blog-topic-3">
+        <h2 id="blog-topic-3"><span data-lang-block="it">Raster e telerilevamento</span><span data-lang-block="en" hidden>Raster and remote sensing</span></h2>
+        <div class="blog-list">
+          <a class="blog-card" href="./qgis-allineare-raster.html" lang="it">
+            <h3>Allineare raster in QGIS prima di confrontare due mappe</h3>
+            <p>Metti due raster sulla stessa griglia e scegli il ricampionamento secondo il tipo di dato.</p>
+          </a>
+          <a class="blog-card" href="./qgis-nodata-raster.html" lang="it">
+            <h3>NoData nei raster QGIS: distinguere assenza di dato e zero</h3>
+            <p>Controlla NoData, maschere e statistiche per evitare che i pixel mancanti alterino il risultato.</p>
+          </a>
+          <a class="blog-card" href="./statistiche-zonali-qgis.html" lang="it">
+            <h3>Statistiche zonali in QGIS: media raster per poligono</h3>
+            <p>Calcola statistiche per parcella e controlla copertura, risoluzione e trattamento dei pixel al confine.</p>
+          </a>
+          <a class="blog-card" href="./sentinel-2-qgis-maschera-nuvole.html" lang="it">
+            <h3>Sentinel-2 in QGIS: mascherare nuvole e ombre con SCL</h3>
+            <p>Usa la classificazione SCL di Sentinel-2 L2A e verifica come cambia la superficie di pixel utilizzabili.</p>
+          </a>
+          <a class="blog-card" href="./qgis-dem-pendenza.html" lang="it">
+            <h3>Calcolare la pendenza in QGIS da un DEM</h3>
+            <p>Ricava una mappa della pendenza e distingui gradi, percentuale e unità del modello altimetrico.</p>
+          </a>
+          <a class="blog-card" href="./qgis-change-detection-copertura-suolo.html" lang="it">
+            <h3>Change detection in QGIS: confrontare due mappe di copertura del suolo</h3>
+            <p>Crea una tabella di transizione fra classi e controlla quanto del cambiamento dipende dai dati di ingresso.</p>
+          </a>
+        </div>
+      </section>
+      <section class="prose" aria-labelledby="blog-topic-4">
+        <h2 id="blog-topic-4"><span data-lang-block="it">Cartografia e reti</span><span data-lang-block="en" hidden>Cartography and networks</span></h2>
+        <div class="blog-list">
+          <a class="blog-card" href="./qgis-georeferenziare-mappa.html" lang="it">
+            <h3>Georeferenziare una mappa storica in QGIS</h3>
+            <p>Scegli i punti di controllo, stima gli errori locali e salva un GeoTIFF riproducibile.</p>
+          </a>
+          <a class="blog-card" href="./qgis-isochrone-rete.html" lang="it">
+            <h3>Isocrone in QGIS: misurare l’accessibilità lungo la rete</h3>
+            <p>Costruisci un’area di servizio dalla rete stradale e controlla velocità, collegamenti e unità.</p>
+          </a>
+          <a class="blog-card" href="./qgis-atlante-pdf.html" lang="it">
+            <h3>Atlante QGIS: generare un PDF per ogni comune</h3>
+            <p>Configura copertura, scala e nomi dei file e verifica l’anteprima su comuni molto diversi.</p>
+          </a>
+        </div>
+      </section>
     </div>
   </main>
 

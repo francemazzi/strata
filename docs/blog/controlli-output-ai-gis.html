@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="it" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Controlli su geometrie, attributi e record scartati prima di usare un output GIS generato con AI.">
+  <meta property="og:title" content="Come verificare gli output di un assistente AI per GIS">
+  <meta property="og:url" content="https://getstrata.org/blog/controlli-output-ai-gis.html">
+  <link rel="canonical" href="https://getstrata.org/blog/controlli-output-ai-gis.html">
+  <title>Come verificare gli output di un assistente AI per GIS | Strata</title>
+  <script>(function(){var t='dark';try{var m=document.cookie.match(/(?:^|; )strata-theme=([^;]*)/);if(m)t=decodeURIComponent(m[1]);else t=localStorage.getItem('strata-theme')||'dark';}catch(e){}t=t==='light'?'light':'dark';var r=document.documentElement;r.classList.remove('light','dark');r.classList.add(t);r.style.colorScheme=t;})();</script>
+  <link rel="stylesheet" href="../css/style.css?v=20261209a">
+  <link rel="icon" href="../assets/app-icon.png" type="image/png">
+  <link rel="stylesheet" href="../css/analytics.css">
+</head>
+<body>
+  <nav class="navbar" aria-label="Navigazione principale">
+    <div class="container navbar-inner">
+      <a href="../" class="nav-brand" aria-label="Strata">
+        <img src="../assets/app-icon.png" alt="" width="28" height="28" aria-hidden="true">
+        <span class="nav-brand-wordmark">Strata</span>
+      </a>
+      <div class="nav-actions">
+        <a href="../prima-prova.html" class="nav-login-link" data-i18n="nav.guide">Guida</a>
+        <a href="./" class="nav-login-link" data-i18n="nav.blog">Blog</a>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Passa al tema chiaro"></button>
+        <a href="../scarica.html?from=blog" class="nav-login-link" data-download-follow-platform data-download-from="blog" data-i18n="nav.download">Download</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-main">
+    <article class="container prose">
+      <p class="page-kicker"><a href="./">Blog</a> · AI e automazione</p>
+      <h1>Come verificare gli output di un assistente AI per GIS</h1>
+      <p>Un assistente ha unito un inventario di aree verdi e un foglio di manutenzione. La mappa appare plausibile, ma alcuni codici ricorrono più volte nel foglio e possono moltiplicare righe senza cambiare la simbologia.</p>
+
+      <h2>Procedura</h2>
+      <ol>
+          <li>Salva conteggi, identificativi univoci, CRS e schema dei campi di partenza. Scrivi quale relazione ti aspetti, per esempio una riga per area e più interventi in una tabella separata.</li>
+          <li>Controlla un caso che deve riuscire, uno senza corrispondenza e uno ambiguo. Salva gli scarti con un motivo leggibile.</li>
+          <li>Confronta l’output con una verifica indipendente su cinque record e registra versione dei dati, modello, parametri e persona che ha rivisto il risultato.</li>
+      </ol>
+
+      <h2>Come verificare il risultato</h2>
+      <p>Riconcilia ogni identificativo di partenza con gli output o con la tabella degli scarti. Dieci righe in più sono una spiegazione da trovare anche se il layer si disegna bene.</p>
+      <p><a href="https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/index.html">Manuale degli algoritmi QGIS</a></p>
+
+      <aside class="guide-cta">
+        <h2>Da leggere anche</h2>
+        <p><a href="./join-spaziale-qgis.html">Join spaziale in QGIS: assegnare punti ai poligoni</a></p>
+      </aside>
+    </article>
+  </main>
+  <script src="../js/theme.js?v=20260915c"></script>
+  <script defer src="../js/analytics.js"></script>
+</body>
+</html>
