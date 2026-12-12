@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://getstrata.org/blog/qgis-ai-locale.html">
   <title>QGIS e AI locale con Ollama: come verificare il flusso | Strata</title>
   <script>(function(){var t='dark';try{var m=document.cookie.match(/(?:^|; )strata-theme=([^;]*)/);if(m)t=decodeURIComponent(m[1]);else t=localStorage.getItem('strata-theme')||'dark';}catch(e){}t=t==='light'?'light':'dark';var r=document.documentElement;r.classList.remove('light','dark');r.classList.add(t);r.style.colorScheme=t;})();</script>
-  <link rel="stylesheet" href="../css/style.css?v=20261209a">
+  <link rel="stylesheet" href="../css/style.css?v=20261212a">
   <link rel="icon" href="../assets/app-icon.png" type="image/png">
   <link rel="stylesheet" href="../css/analytics.css">
 </head>
@@ -33,18 +33,34 @@
     <article class="container prose">
       <p class="page-kicker"><a href="./">Blog</a> · AI e automazione</p>
       <h1>QGIS e AI locale con Ollama: come verificare il flusso</h1>
-      <p>Vuoi classificare 12 descrizioni di uso del suolo in tre categorie, mantenendo le descrizioni originali. Prepara un GeoPackage di prova con nomi inventati e quattro esempi per categoria, includendo due descrizioni ambigue.</p>
+      <p>Classifica 12 descrizioni sintetiche di uso del suolo e verifica che la prova si possa ripetere con la connessione internet disattivata.</p>
+      <p><a href="../assets/esempi/ollama-uso-suolo.gpkg" download>Scarica il layer di prova (GeoPackage)</a>. Contiene il layer <code>uso_suolo</code> con 12 poligoni, identificativo <code>id_uso</code> e campo <code>descrizione</code>.</p>
 
-      <h2>Procedura</h2>
+      <h2>Configura il modello locale</h2>
       <ol>
-          <li>Scarica il modello in Ollama prima della prova e annota il nome e la versione. Configura Strata per usare il provider locale e verifica che la richiesta raggiunga il servizio previsto.</li>
-          <li>Chiedi al modello di proporre il valore per un nuovo campo classe_proposta e di usare da_rivedere nei casi ambigui. Esamina le proposte prima di scrivere nel layer.</li>
-          <li>Ripeti lo stesso caso con la connessione esterna disattivata dopo avere caricato i dati sul disco. Controlla separatamente eventuali basemap, servizi remoti e sincronizzazione del progetto.</li>
+        <li>Avvia Ollama. Prima di disconnetterti scarica un modello locale che supporta le chiamate agli strumenti. Per ripetere l’esempio usa <a href="https://ollama.com/library/qwen3.5:4b"><code>qwen3.5:4b</code></a> con <code>ollama pull qwen3.5:4b</code>. Puoi controllare che sia disponibile con <code>ollama list</code>.</li>
+        <li>Apri il GeoPackage in Strata e scegli il modello sotto <strong>Ollama (local)</strong> nel menu di Strata Assistant. Verifica nelle impostazioni che il server sia su <code>http://127.0.0.1:11434</code>, se usi la porta predefinita.</li>
+        <li>Incolla il prompt, confronta le proposte con il risultato atteso e applicale a una copia del layer soltanto dopo averle riviste.</li>
       </ol>
 
-      <h2>Come verificare il risultato</h2>
-      <p>Il conteggio deve restare 12 e il campo originale deve essere identico. Se il progetto usa una basemap remota, verifica la sua assenza offline separatamente dalla risposta del modello.</p>
-      <p><a href="https://github.com/francemazzi/strata#readme">Configurazione e modalità locali di Strata</a></p>
+      <h2>Classifica i 12 record</h2>
+      <pre class="prompt" id="ollama-prompt">Leggi id_uso e descrizione di tutte le 12 righe del layer uso_suolo. Proponi un valore per il nuovo campo classe_proposta usando queste etichette:
+- agricolo per le colture;
+- urbano per edifici e superfici asfaltate;
+- naturale per boschi e vegetazione spontanea;
+- da_rivedere per uso misto senza prevalenza o descrizione insufficiente.
+
+Mostra prima una tabella con una proposta per ogni id_uso. Attendi la mia approvazione prima di scrivere il campo in una copia. Mantieni intatti geometrie, id_uso e descrizione.</pre>
+      <p><button type="button" class="btn btn-secondary" data-copy-prompt="ollama-prompt" data-copied-label="Copiato" data-copy-failed="Copia il testo a mano">Copia il prompt</button></p>
+
+      <h2>Ripeti la prova senza internet</h2>
+      <p>Tieni Ollama in esecuzione e il GeoPackage sul disco. Disattiva la connessione internet, apri una nuova chat con lo stesso modello locale e ripeti il prompt sul layer originale. Usa un progetto che contiene solo il GeoPackage. Basemap e servizi remoti richiedono un controllo separato.</p>
+      <ul>
+        <li><code>agricolo</code> per U01–U03 e <code>urbano</code> per U04–U06.</li>
+        <li><code>naturale</code> per U07–U10 e <code>da_rivedere</code> per U11–U12.</li>
+        <li>Controlla tutti gli ID. La copia deve avere ancora <strong>12 righe</strong>, le stesse geometrie e le stesse descrizioni. Se un’etichetta diverge, rivedila prima di applicare le proposte.</li>
+      </ul>
+      <p><a href="https://github.com/francemazzi/strata#readme">Impostazioni dei modelli locali di Strata</a></p>
 
       <aside class="guide-cta">
         <h2>Da leggere anche</h2>
@@ -53,6 +69,7 @@
     </article>
   </main>
   <script src="../js/theme.js?v=20260915c"></script>
+  <script src="../js/copy-prompt.js?v=20261209a"></script>
   <script defer src="../js/analytics.js"></script>
 </body>
 </html>

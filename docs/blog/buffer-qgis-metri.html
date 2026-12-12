@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://getstrata.org/blog/buffer-qgis-metri.html">
   <title>Buffer in QGIS: creare fasce di 100 o 500 metri | Strata</title>
   <script>(function(){var t='dark';try{var m=document.cookie.match(/(?:^|; )strata-theme=([^;]*)/);if(m)t=decodeURIComponent(m[1]);else t=localStorage.getItem('strata-theme')||'dark';}catch(e){}t=t==='light'?'light':'dark';var r=document.documentElement;r.classList.remove('light','dark');r.classList.add(t);r.style.colorScheme=t;})();</script>
-  <link rel="stylesheet" href="../css/style.css?v=20261209a">
+  <link rel="stylesheet" href="../css/style.css?v=20261212a">
   <link rel="icon" href="../assets/app-icon.png" type="image/png">
   <link rel="stylesheet" href="../css/analytics.css">
 </head>
@@ -33,18 +33,29 @@
     <article class="container prose">
       <p class="page-kicker"><a href="./">Blog</a> · Dati vettoriali</p>
       <h1>Buffer in QGIS: creare fasce di 100 o 500 metri</h1>
-      <p>Vuoi disegnare una fascia di 100 m attorno a punti di monitoraggio e calcolare l’area totale coperta. Due punti distano 150 m, quindi i relativi buffer si sovrappongono.</p>
+      <p>Due punti sintetici a 150 m di distanza bastano per vedere come cambia l’area coperta quando due buffer da 100 m si sovrappongono.</p>
+      <p><a href="../assets/esempi/buffer-punti.gpkg" download>Scarica i due punti (GeoPackage)</a>. Il layer <code>punti</code> è già in WGS 84 / UTM zona 32N (<code>EPSG:32632</code>), in metri.</p>
 
-      <h2>Procedura</h2>
+      <h2>Crea e misura i buffer in QGIS</h2>
       <ol>
-          <li>Riproietta una copia in un CRS metrico adatto all’area di interesse. Esegui lo strumento Buffer con distanza 100 e precisione della curva adeguata alla scala.</li>
-          <li>Salva una versione per punto con il suo id. Per misurare l’area coperta una sola volta, crea anche una versione con le geometrie dissolte.</li>
-          <li>Misura dal centro del buffer al bordo e verifica che la distanza sia vicina a 100 m. Confronta la superficie dissolta con la somma delle singole superfici.</li>
+        <li>Trascina il GeoPackage in QGIS o Strata. Apri <strong>Processing → Cassetta degli strumenti</strong> e cerca <strong>Buffer</strong>.</li>
+        <li>Scegli il layer <code>punti</code>, imposta <strong>Distanza</strong> a <code>100</code> e <strong>Segmenti</strong> a <code>32</code> per quadrante. Lascia <strong>Dissolvi risultato</strong> disattivato e salva l’output come <code>buffer_distinti.gpkg</code>.</li>
+        <li>Ripeti con gli stessi parametri e <strong>Dissolvi risultato</strong> attivo. Salva <code>buffer_dissolto.gpkg</code> per contare la sovrapposizione una sola volta.</li>
+        <li>Nel calcolatore di campi usa <code>area($geometry)</code> sui due output. L’area è planare, in m² per questo CRS. Per una fascia di 500 m cambia la distanza e ripeti il controllo.</li>
       </ol>
 
-      <h2>Come verificare il risultato</h2>
-      <p>La superficie dissolta deve risultare minore della somma nel caso dei punti a 150 m. Un buffer misura la prossimità in piano e non i tempi lungo una rete.</p>
-      <p><a href="https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/index.html">Manuale degli algoritmi QGIS</a></p>
+      <h2>Prova lo stesso flusso con Strata</h2>
+      <p>Apri il pannello Strata Assistant e scegli la modalità Piano. Incolla la richiesta e verifica distanza, unità e opzione di dissolvenza nel piano prima di eseguirlo.</p>
+      <pre class="prompt" id="buffer-prompt">Usa il layer punti (EPSG:32632) e crea due output con l’algoritmo Buffer, a 100 m con 32 segmenti per quadrante. In buffer_distinti mantieni una geometria per ogni punto e il suo id. In buffer_dissolto unisci le geometrie sovrapposte. Calcola l’area planare in m² di entrambi gli output e indica la differenza. Lascia il layer originale intatto.</pre>
+      <p><button type="button" class="btn btn-secondary" data-copy-prompt="buffer-prompt" data-copied-label="Copiato" data-copy-failed="Copia il testo a mano">Copia il prompt</button></p>
+
+      <h2>Risultato atteso</h2>
+      <p><code>buffer_distinti</code> contiene <strong>2 geometrie</strong> per circa <strong>62.806,62 m²</strong> totali. <code>buffer_dissolto</code> ne contiene <strong>1</strong> da circa <strong>58.279,34 m²</strong>. La differenza di circa <strong>4.527,28 m²</strong> è l’area contata due volte nel primo output. Verifica anche che il raggio sia circa 100 m.</p>
+      <figure class="guide-figure">
+        <img src="../assets/esempi/buffer-risultato.webp" alt="Due fasce circolari da 100 metri intorno a P1 e P2. La zona colorata al centro è la loro sovrapposizione." width="960" height="480" loading="lazy">
+        <figcaption>Risultato calcolato con QGIS sui punti scaricabili. Il contorno tratteggiato delimita la superficie dissolta.</figcaption>
+      </figure>
+      <p><a href="https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/vectorgeometry.html#buffer">Parametri di Buffer nel manuale QGIS</a></p>
 
       <aside class="guide-cta">
         <h2>Da leggere anche</h2>
@@ -53,6 +64,7 @@
     </article>
   </main>
   <script src="../js/theme.js?v=20260915c"></script>
+  <script src="../js/copy-prompt.js?v=20261209a"></script>
   <script defer src="../js/analytics.js"></script>
 </body>
 </html>

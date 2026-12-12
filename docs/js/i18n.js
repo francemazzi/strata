@@ -11,9 +11,9 @@
 
   const translations = {
     it: {
-      "meta.title": "Strata — GIS con AI nativa",
+      "meta.title": "Strata | GIS open source basato su QGIS",
       "meta.description":
-        "Strata è open source: usa il tuo modello. Scarica gratis per macOS, Windows e Linux e fai la prima prova.",
+        "Strata è un GIS desktop open source basato su QGIS, con un assistente AI integrato. Scaricalo per macOS, Windows o Linux e prova le guide con dati di esempio.",
 
       "nav.download": "Download",
       "nav.guide": "Guida",
@@ -24,9 +24,9 @@
       "nav.theme.light": "Passa al tema chiaro",
       "nav.theme.dark": "Passa al tema scuro",
 
-      "hero.title": "L'agente AI nativo per il GIS.",
+      "hero.title": "Il GIS con AI, basato su QGIS.",
       "hero.subtitle":
-        "Open source: usa il tuo modello, in locale o con una chiave tua. Poi apri il progetto e chiedi.",
+        "Apri un progetto QGIS e chiedi all’assistente di analizzare i layer o creare una mappa. Usa un modello locale, una tua chiave API o Strata Cloud.",
       "hero.ctaPrimary.macos": "Scarica per macOS",
       "hero.ctaPrimary.windows": "Scarica per Windows",
       "hero.ctaPrimary.linux": "Scarica per Linux",
@@ -144,6 +144,15 @@
       "team.massimo.role": "Co-founder, esperto GIS",
       "team.demo": "Prenota una demo",
 
+      "examples.title": "Prova Strata con dati di esempio",
+      "examples.subtitle": "Scarica i dati, segui la procedura e confronta il tuo risultato con quello della guida.",
+      "examples.buffer.title": "Crea un buffer di 100 metri",
+      "examples.buffer.body": "Parti da due punti e misura l’area coperta, contando una sola volta la sovrapposizione.",
+      "examples.ndvi.title": "Confronta l’NDVI di due date",
+      "examples.ndvi.body": "Usa due ritagli Landsat su Brescia e riproduci la mappa della differenza.",
+      "examples.ollama.title": "Prova l’AI locale con Ollama",
+      "examples.ollama.body": "Classifica 12 record di uso del suolo e verifica il risultato con la rete disattivata.",
+
       "guide.cta.title": "Installa Strata e fai la prima prova",
       "guide.cta.body": "Installazione, scelta del modello e la prima mappa NDVI su Brescia.",
       "guide.cta.action": "Apri la guida",
@@ -170,9 +179,9 @@
       "scrivici.website": "Sito web",
     },
     en: {
-      "meta.title": "Strata — The AI-native GIS",
+      "meta.title": "Strata | Open-source GIS based on QGIS",
       "meta.description":
-        "Strata is open source: use your own model. Download free for macOS, Windows, and Linux, then run the first trial.",
+        "Strata is an open-source desktop GIS based on QGIS with a built-in AI assistant. Download for macOS, Windows, or Linux and follow the guides with sample data.",
 
       "nav.download": "Download",
       "nav.guide": "Guide",
@@ -183,9 +192,9 @@
       "nav.theme.light": "Switch to light mode",
       "nav.theme.dark": "Switch to dark mode",
 
-      "hero.title": "The native AI agent for GIS.",
+      "hero.title": "A GIS based on QGIS, with built-in AI.",
       "hero.subtitle":
-        "Open source: use your own model, locally or with your own key. Then open the project and ask.",
+        "Open a QGIS project and ask the assistant to analyze layers or create a map. Use a local model, your own API key, or Strata Cloud.",
       "hero.ctaPrimary.macos": "Download for macOS",
       "hero.ctaPrimary.windows": "Download for Windows",
       "hero.ctaPrimary.linux": "Download for Linux",
@@ -302,6 +311,15 @@
       "team.valerio.role": "Co-founder, GeoAI specialist",
       "team.massimo.role": "Co-founder, GIS expert",
       "team.demo": "Book a demo",
+
+      "examples.title": "Try Strata with sample data",
+      "examples.subtitle": "Download the data, follow the steps, and compare your result with the guide.",
+      "examples.buffer.title": "Create a 100-meter buffer",
+      "examples.buffer.body": "Start with two points and measure coverage, counting the overlap once. Guide in Italian.",
+      "examples.ndvi.title": "Compare NDVI on two dates",
+      "examples.ndvi.body": "Reproduce an NDVI change map from two Landsat image subsets over Brescia.",
+      "examples.ollama.title": "Try local AI with Ollama",
+      "examples.ollama.body": "Classify 12 land-use records and check the result with your network turned off. Guide in Italian.",
 
       "guide.cta.title": "Install Strata and run the first trial",
       "guide.cta.body": "Installation, choosing a model, and the first NDVI map over Brescia.",
@@ -537,7 +555,7 @@
       titleEl.textContent = dict["meta.title"];
     }
 
-    const metaDesc = document.querySelector('meta[name="description"]');
+    const metaDesc = document.querySelector('meta[name="description"][data-i18n-content="meta.description"]');
     if (metaDesc && dict["meta.description"]) {
       metaDesc.setAttribute("content", dict["meta.description"]);
     }

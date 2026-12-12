@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Strata è open source: usa il tuo modello. Scarica gratis per macOS, Windows e Linux e fai la prima prova.">
+  <meta name="description" data-i18n-content="meta.description" content="Strata è un GIS desktop open source basato su QGIS, con un assistente AI integrato. Scaricalo per macOS, Windows o Linux e prova le guide con dati di esempio.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://getstrata.org/">
-  <meta property="og:title" content="Strata — GIS con AI nativa">
-  <meta property="og:description" content="Strata è open source: usa il tuo modello. Scarica gratis per macOS, Windows e Linux e fai la prima prova.">
+  <meta property="og:title" content="Strata | GIS open source basato su QGIS">
+  <meta property="og:description" content="Strata è un GIS desktop open source basato su QGIS, con un assistente AI integrato. Scaricalo per macOS, Windows o Linux e prova le guide con dati di esempio.">
   <meta property="og:image" content="https://getstrata.org/assets/og-share.jpg?v=20260713">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="it_IT">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Strata — GIS con AI nativa">
-  <meta name="twitter:description" content="Strata è open source: usa il tuo modello. Scarica gratis per macOS, Windows e Linux e fai la prima prova.">
+  <meta name="twitter:title" content="Strata | GIS open source basato su QGIS">
+  <meta name="twitter:description" content="Strata è un GIS desktop open source basato su QGIS, con un assistente AI integrato. Scaricalo per macOS, Windows o Linux e prova le guide con dati di esempio.">
   <meta name="twitter:image" content="https://getstrata.org/assets/og-share.jpg?v=20260713">
-  <title data-i18n="meta.title">Strata — GIS con AI nativa</title>
+  <title data-i18n="meta.title">Strata | GIS open source basato su QGIS</title>
   <script>(function(){var t='dark';try{var m=document.cookie.match(/(?:^|; )strata-theme=([^;]*)/);if(m)t=decodeURIComponent(m[1]);else t=localStorage.getItem('strata-theme')||'dark';}catch(e){}t=t==='light'?'light':'dark';var r=document.documentElement;r.classList.remove('light','dark');r.classList.add(t);r.style.colorScheme=t;})();</script>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.2.5/400.css">
@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.2.5/600.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.2.5/700.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-mono@5.2.5/400.css">
-  <link rel="stylesheet" href="./css/style.css?v=20261210a">
+  <link rel="stylesheet" href="./css/style.css?v=20261212a">
   <link rel="icon" href="./assets/app-icon.png" type="image/png">
   <link rel="preload" href="./assets/demo-hero-poster.webp?v=20260713b" as="image" type="image/webp">
   <link rel="stylesheet" href="./css/analytics.css">
@@ -55,9 +55,9 @@
   <section class="hero">
     <div class="container hero-inner">
       <div class="hero-content">
-        <h1 data-i18n="hero.title">L'agente AI nativo per il GIS.</h1>
+        <h1 data-i18n="hero.title">Il GIS con AI, basato su QGIS.</h1>
         <p class="hero-subtitle" data-i18n="hero.subtitle">
-          Open source: usa il tuo modello, in locale o con una chiave tua. Poi apri il progetto e chiedi.
+          Apri un progetto QGIS e chiedi all’assistente di analizzare i layer o creare una mappa. Usa un modello locale, una tua chiave API o Strata Cloud.
         </p>
         <div class="hero-cta">
           <a
@@ -160,6 +160,27 @@
           data-i18n-alt="demo.plan.alt"
         >
       </figure>
+    </div>
+  </section>
+
+  <section class="section" id="esempi" aria-labelledby="esempi-titolo">
+    <div class="container">
+      <h2 class="section-title" id="esempi-titolo" data-i18n="examples.title">Prova Strata con dati di esempio</h2>
+      <p class="section-subtitle" data-i18n="examples.subtitle">Scarica i dati, segui la procedura e confronta il tuo risultato con quello della guida.</p>
+      <div class="blog-list guide-grid">
+        <a class="blog-card" href="./blog/buffer-qgis-metri.html">
+          <h3 data-i18n="examples.buffer.title">Crea un buffer di 100 metri</h3>
+          <p data-i18n="examples.buffer.body">Parti da due punti e misura l’area coperta, contando una sola volta la sovrapposizione.</p>
+        </a>
+        <a class="blog-card" href="./blog/ndvi-qgis-brescia.html">
+          <h3 data-i18n="examples.ndvi.title">Confronta l’NDVI di due date</h3>
+          <p data-i18n="examples.ndvi.body">Usa due ritagli Landsat su Brescia e riproduci la mappa della differenza.</p>
+        </a>
+        <a class="blog-card" href="./blog/qgis-ai-locale.html">
+          <h3 data-i18n="examples.ollama.title">Prova l’AI locale con Ollama</h3>
+          <p data-i18n="examples.ollama.body">Classifica 12 record di uso del suolo e verifica il risultato con la rete disattivata.</p>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -381,7 +402,7 @@
   </footer>
 
   <script src="./js/theme.js?v=20260915c"></script>
-  <script src="./js/i18n.js?v=20261211a"></script>
+  <script src="./js/i18n.js?v=20261212a"></script>
   <script src="./js/hero-video.js?v=20260713b"></script>
   <script src="./js/agent-theater.js?v=20260915e"></script>
   <script src="./js/scrivici.js?v=20261209a"></script>

@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="NDVI con QGIS su due scene Landsat Collection 2 Level-2 a Brescia: dati USGS, prompt, e due controlli per capire se il risultato torna.">
+  <meta name="description" content="Confronta l’NDVI su Brescia con due ritagli Landsat scaricabili, le espressioni per il calcolatore raster e un GeoTIFF di riferimento.">
   <meta property="og:title" content="NDVI con QGIS: confrontare due immagini Landsat a Brescia">
   <meta property="og:url" content="https://getstrata.org/blog/ndvi-qgis-brescia.html">
+  <link rel="canonical" href="https://getstrata.org/blog/ndvi-qgis-brescia.html">
   <title>NDVI con QGIS: confrontare due immagini Landsat a Brescia</title>
   <script>(function(){var t='dark';try{var m=document.cookie.match(/(?:^|; )strata-theme=([^;]*)/);if(m)t=decodeURIComponent(m[1]);else t=localStorage.getItem('strata-theme')||'dark';}catch(e){}t=t==='light'?'light':'dark';var r=document.documentElement;r.classList.remove('light','dark');r.classList.add(t);r.style.colorScheme=t;})();</script>
-  <link rel="stylesheet" href="../css/style.css?v=20261209a">
+  <link rel="stylesheet" href="../css/style.css?v=20261212a">
   <link rel="icon" href="../assets/app-icon.png" type="image/png">
   <link rel="stylesheet" href="../css/analytics.css">
 </head>
@@ -34,21 +35,37 @@
 
   <main class="page-main">
     <div class="container">
-      <article class="prose" data-lang-block="it">
+      <article class="prose" lang="it" data-lang-block="it">
         <p class="page-kicker">QGIS · NDVI</p>
         <h1>NDVI con QGIS: confrontare due immagini Landsat a Brescia</h1>
         <p>La mappa che chiude il caso è la differenza di NDVI tra due date, sul comune di Brescia. Ogni data ha il suo NDVI, calcolato dopo la scala ufficiale Landsat. La differenza è data recente meno data precedente: il verde che aumenta sta sopra zero, quello che cala sta sotto.</p>
         <p><code>NDVI = (NIR − RED) / (NIR + RED)</code></p>
         <p>Per Landsat 8/9 Collection 2 Level-2, RED è <code>SR_B4</code> e NIR è <code>SR_B5</code>. Prima della formula la riflettanza va portata in valori fisici: <code>SR = DN × 0.0000275 − 0.2</code>. Sono i fattori USGS già usati nel metodo verificato del progetto.</p>
 
-        <h2>Dati pubblici</h2>
-        <p>Servono due scene Landsat Collection 2 Level-2 della stessa tile, due date diverse, che coprano Brescia. Si scaricano da <a href="https://earthexplorer.usgs.gov/" target="_blank" rel="noopener noreferrer">USGS EarthExplorer</a>. Il prodotto è la surface reflectance Level-2, con le bande <code>SR_B4</code>, <code>SR_B5</code> e la banda QA.</p>
-        <p>La scala e la QA sono quelle documentate da USGS: <a href="https://www.usgs.gov/faqs/how-do-i-use-a-scale-factor-landsat-level-2-science-products" target="_blank" rel="noopener noreferrer">fattori di scala Level-2</a> e <a href="https://www.usgs.gov/landsat-missions/landsat-collection-2-quality-assessment-bands" target="_blank" rel="noopener noreferrer">bande di quality assessment</a>. Questo pezzo non assegna un identificativo di scena: usi le due scene che scarichi tu, della stessa tile.</p>
+        <h2>Scarica i dati di Brescia</h2>
+        <p><a href="../assets/esempi/ndvi-brescia-landsat.zip" download>Scarica le bande, la qualità e il GeoTIFF di riferimento (ZIP)</a>. I due ritagli coprono la stessa area a Brescia con una griglia di 192 × 160 pixel da 30 m in <code>EPSG:32632</code>.</p>
+        <ul>
+          <li><strong>22 agosto 2023</strong> · <a href="https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LC08_L2SP_193028_20230822_02_T1"><code>LC08_L2SP_193028_20230822_20230826_02_T1</code></a></li>
+          <li><strong>7 settembre 2023</strong> · <a href="https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LC08_L2SP_193028_20230907_02_T1"><code>LC08_L2SP_193028_20230907_20230912_02_T1</code></a></li>
+        </ul>
+        <p>Fonte USGS Landsat 8 Collection 2 Level-2, path/row 193/028. Le bande <code>b4_*</code> e <code>b5_*</code> contengono i valori originali prima della scala, con i pixel esclusi già marcati NoData. Il file <code>LEGGIMI.txt</code> specifica le regole della maschera. Lo ZIP contiene anche i ritagli QA originali. <a href="https://www.usgs.gov/faqs/how-do-i-use-a-scale-factor-landsat-level-2-science-products">Fattori di scala USGS</a> · <a href="https://www.usgs.gov/landsat-missions/landsat-collection-2-quality-assessment-bands">Bande QA USGS</a></p>
 
-        <h2>Progetto</h2>
-        <p>Apri un progetto QGIS vuoto. Carica, per ciascuna data, il rosso, il vicino infrarosso e la QA. Tieni il nome scena nel layer, così si vede quale data è quale. Poi incolla il prompt nell'assistente.</p>
+        <h2>Ripeti il calcolo in QGIS</h2>
+        <ol>
+          <li>Estrai lo ZIP e carica le quattro bande <code>b4_*</code> e <code>b5_*</code>. In <strong>Raster → Calcolatore raster</strong> usa l’espressione qui sotto. Imposta estensione e risoluzione da una delle bande del ritaglio, con 192 colonne e 160 righe, e salva come <code>ndvi_20230822.tif</code>.</li>
+          <li>Ripeti sostituendo <code>20230822</code> con <code>20230907</code> nell’espressione. Salva <code>ndvi_20230907.tif</code>.</li>
+          <li>Aggiungi al progetto entrambi gli output e calcola <code>"ndvi_20230907@1" - "ndvi_20230822@1"</code> sulla stessa griglia.</li>
+        </ol>
+        <pre class="prompt"><code>(("b5_20230822@1" * 0.0000275 - 0.2) - ("b4_20230822@1" * 0.0000275 - 0.2))
+/ (("b5_20230822@1" * 0.0000275 - 0.2) + ("b4_20230822@1" * 0.0000275 - 0.2))</code></pre>
+        <p>Confronta il raster con <code>differenza_riferimento.tif</code>. Il riferimento contiene <strong>30.707 pixel validi</strong> con valori da circa <strong>−0,634 a +0,557</strong>. Con <strong>Identifica elementi</strong> confronta gli stessi pixel nei due raster.</p>
+        <figure class="guide-figure">
+          <img src="../assets/esempi/ndvi-brescia-risultato.webp" alt="Due mappe NDVI del ritaglio di Brescia e la loro differenza. Le aree in marrone sono diminuite e quelle in verde sono aumentate." width="1200" height="434" loading="lazy">
+          <figcaption>NDVI delle due date e differenza. Il marrone indica una diminuzione, il verde un aumento. Il grigio è NoData.</figcaption>
+        </figure>
 
-        <h2>Prompt</h2>
+        <h2>Prompt per due scene Landsat complete</h2>
+        <p>Per altre date, scarica due scene della stessa tile da <a href="https://earthexplorer.usgs.gov/">USGS EarthExplorer</a> e carica le bande originali con i metadati e le bande QA. Con Strata Assistant puoi usare questa richiesta.</p>
         <pre class="prompt" id="ndvi-prompt-it">Nel progetto ci sono due scene Landsat Collection 2 Level-2 della stessa tile, due date diverse, che coprono Brescia. Per Landsat 8/9 il rosso è SR_B4 e il vicino infrarosso è SR_B5.
 
 Prima dell'NDVI:
@@ -71,21 +88,37 @@ Lascia nel progetto i layer intermedi con un nome esplicito (riflettanza scalata
         <p>Lo stesso progetto, con lo stesso prompt, è il confronto tra Strata e uno script esterno: <a href="./strata-o-claude-code.html">Strata o Claude Code per QGIS?</a></p>
       </article>
 
-      <article class="prose" data-lang-block="en" hidden>
+      <article class="prose" lang="en" data-lang-block="en" hidden>
         <p class="page-kicker">QGIS · NDVI</p>
         <h1>NDVI with QGIS: compare two Landsat images over Brescia</h1>
         <p>The map that closes the case is the NDVI difference between two dates, over the municipality of Brescia. Each date has its own NDVI, computed after the official Landsat scale. The difference is the later date minus the earlier one: vegetation that increases sits above zero, vegetation that drops sits below.</p>
         <p><code>NDVI = (NIR − RED) / (NIR + RED)</code></p>
         <p>For Landsat 8/9 Collection 2 Level-2, RED is <code>SR_B4</code> and NIR is <code>SR_B5</code>. Before the formula, reflectance has to be converted to physical values: <code>SR = DN × 0.0000275 − 0.2</code>. Those are the USGS factors already used in the project's checked method.</p>
 
-        <h2>Public data</h2>
-        <p>You need two Landsat Collection 2 Level-2 scenes from the same tile, two different dates, covering Brescia. Download them from <a href="https://earthexplorer.usgs.gov/" target="_blank" rel="noopener noreferrer">USGS EarthExplorer</a>. The product is Level-2 surface reflectance, with bands <code>SR_B4</code>, <code>SR_B5</code>, and the QA band.</p>
-        <p>Scale and QA are the ones USGS documents: <a href="https://www.usgs.gov/faqs/how-do-i-use-a-scale-factor-landsat-level-2-science-products" target="_blank" rel="noopener noreferrer">Level-2 scale factors</a> and <a href="https://www.usgs.gov/landsat-missions/landsat-collection-2-quality-assessment-bands" target="_blank" rel="noopener noreferrer">quality assessment bands</a>. This piece does not assign a scene id: you use the two scenes you download, from the same tile.</p>
+        <h2>Download the Brescia sample</h2>
+        <p><a href="../assets/esempi/ndvi-brescia-landsat.zip" download>Download the bands, quality data and reference GeoTIFF (ZIP)</a>. Both crops cover the same area in Brescia on a 192 × 160 grid of 30 m pixels in <code>EPSG:32632</code>.</p>
+        <ul>
+          <li><strong>August 22, 2023</strong> · <a href="https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LC08_L2SP_193028_20230822_02_T1"><code>LC08_L2SP_193028_20230822_20230826_02_T1</code></a></li>
+          <li><strong>September 7, 2023</strong> · <a href="https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LC08_L2SP_193028_20230907_02_T1"><code>LC08_L2SP_193028_20230907_20230912_02_T1</code></a></li>
+        </ul>
+        <p>Source: USGS Landsat 8 Collection 2 Level-2, path/row 193/028. The <code>b4_*</code> and <code>b5_*</code> bands contain unscaled DN values, with excluded pixels already marked NoData. The ZIP includes the original QA subsets and mask rules in <code>LEGGIMI.txt</code>. <a href="https://www.usgs.gov/faqs/how-do-i-use-a-scale-factor-landsat-level-2-science-products">USGS scale factors</a> · <a href="https://www.usgs.gov/landsat-missions/landsat-collection-2-quality-assessment-bands">USGS QA bands</a></p>
 
-        <h2>Project</h2>
-        <p>Open an empty QGIS project. For each date, load red, near infrared, and QA. Keep the scene name on the layer, so you can see which date is which. Then paste the prompt into the assistant.</p>
+        <h2>Repeat the calculation in QGIS</h2>
+        <ol>
+          <li>Extract the ZIP and open the four <code>b4_*</code> and <code>b5_*</code> bands. In <strong>Raster → Raster Calculator</strong>, run the expression below. Set extent and resolution from one of the source bands, with 192 columns and 160 rows, and save <code>ndvi_20230822.tif</code>.</li>
+          <li>Replace <code>20230822</code> with <code>20230907</code> in the expression and save <code>ndvi_20230907.tif</code>.</li>
+          <li>Add both outputs to the project and calculate <code>"ndvi_20230907@1" - "ndvi_20230822@1"</code> on the same grid.</li>
+        </ol>
+        <pre class="prompt"><code>(("b5_20230822@1" * 0.0000275 - 0.2) - ("b4_20230822@1" * 0.0000275 - 0.2))
+/ (("b5_20230822@1" * 0.0000275 - 0.2) + ("b4_20230822@1" * 0.0000275 - 0.2))</code></pre>
+        <p>Compare your output with <code>differenza_riferimento.tif</code>. The reference has <strong>30,707 valid pixels</strong> and values from about <strong>−0.634 to +0.557</strong>. Use <strong>Identify Features</strong> to compare the same pixels in both rasters.</p>
+        <figure class="guide-figure">
+          <img src="../assets/esempi/ndvi-brescia-risultato.webp" alt="Two NDVI maps over Brescia and their difference, with decreases in brown and increases in green." width="1200" height="434" loading="lazy">
+          <figcaption>NDVI for both dates and the difference. Brown shows a decrease, green an increase, and gray NoData.</figcaption>
+        </figure>
 
-        <h2>Prompt</h2>
+        <h2>Prompt for two full Landsat scenes</h2>
+        <p>To use other dates, download two scenes from the same tile from <a href="https://earthexplorer.usgs.gov/">USGS EarthExplorer</a> and add the original bands, metadata and QA bands. You can use this prompt in Strata Assistant.</p>
         <pre class="prompt" id="ndvi-prompt-en">The project has two Landsat Collection 2 Level-2 scenes from the same tile, two different dates, covering Brescia. For Landsat 8/9, red is SR_B4 and near infrared is SR_B5.
 
 Before NDVI:
@@ -116,7 +149,7 @@ Keep the intermediate layers in the project under explicit names (scaled reflect
     </div>
   </main>
   <script src="../js/theme.js?v=20260915c"></script>
-  <script src="../js/i18n.js?v=20261209a"></script>
+  <script src="../js/i18n.js?v=20261212a"></script>
   <script src="../js/lang-blocks.js?v=20261209b"></script>
   <script src="../js/copy-prompt.js?v=20261209a"></script>
   <script defer src="../js/analytics.js"></script>

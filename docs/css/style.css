@@ -1323,6 +1323,10 @@ html.light .feature-cursor__tag {
   gap: 16px;
 }
 
+.prose[hidden] {
+  display: none;
+}
+
 .prose h2 {
   font-size: 1.25rem;
   font-weight: 600;
@@ -1353,6 +1357,7 @@ html.light .feature-cursor__tag {
 .prose code {
   font-family: "Geist Mono", ui-monospace, monospace;
   font-size: 0.9em;
+  overflow-wrap: anywhere;
 }
 
 .prompt {
@@ -1397,6 +1402,31 @@ html.light .feature-cursor__tag {
   flex-direction: column;
   gap: 16px;
   margin-top: 32px;
+}
+
+.guide-figure {
+  margin: 0;
+}
+
+.guide-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.guide-figure figcaption {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+@media (min-width: 760px) {
+  .guide-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .blog-card {
