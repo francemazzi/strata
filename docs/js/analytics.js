@@ -17,14 +17,15 @@
 
   window[disableKey] = preference !== "accepted";
   let loaded = false;
+  function gtag() {
+    window.dataLayer.push(arguments);
+  }
+
   function enableAnalytics() {
     window[disableKey] = false;
     if (loaded) return;
     loaded = true;
     window.dataLayer = window.dataLayer || [];
-    function gtag() {
-      window.dataLayer.push(arguments);
-    }
     gtag("js", new Date());
     gtag("config", measurementId, {
       allow_google_signals: false,
@@ -35,6 +36,46 @@
     script.async = true;
     script.src = "https://www.googletagmanager.com/gtag/js?id=" + measurementId;
     document.head.append(script);
+  }
+
+  const pagePath = location.pathname;
+  const isDownloadGuide = pagePath === "/prima-prova.html" ||
+    (/^\/blog\/[a-z0-9-]+\.html$/.test(pagePath) && pagePath !== "/blog/index.html");
+
+  function trackGuideDownload(event) {
+    if (preference !== "accepted" || event.defaultPrevented || event.button > 1) return;
+
+    const link = event.target.closest("a[data-download-from]");
+    if (!link || link.origin !== location.origin || link.pathname !== "/scarica.html") return;
+
+    const parameters = {
+      send_to: measurementId,
+      page_location: location.origin + pagePath
+    };
+    const sameTab = event.button === 0 && !event.metaKey && !event.ctrlKey &&
+      !event.shiftKey && !event.altKey && (!link.target || link.target === "_self");
+
+    if (sameTab) {
+      event.preventDefault();
+      const target = link.href;
+      const waitMs = 200;
+      let timer = window.setTimeout(continueDownload, waitMs);
+      function continueDownload() {
+        if (timer === null) return;
+        window.clearTimeout(timer);
+        timer = null;
+        location.assign(target);
+      }
+      parameters.event_callback = continueDownload;
+      parameters.event_timeout = waitMs;
+    }
+
+    gtag("event", "strata_download_click", parameters);
+  }
+
+  if (isDownloadGuide) {
+    document.addEventListener("click", trackGuideDownload);
+    document.addEventListener("auxclick", trackGuideDownload);
   }
 
   const footer = document.querySelector(".footer-links") || document.body;
@@ -61,8 +102,8 @@
     const english = document.documentElement.lang === "en";
     settings.textContent = english ? "Cookie settings" : "Preferenze cookie";
     description.textContent = english
-      ? "With your permission, we use Google Analytics cookies to measure visits to this site."
-      : "Con il tuo consenso usiamo i cookie di Google Analytics per misurare le visite a questo sito.";
+      ? "With your permission, we use Google Analytics cookies to measure site visits and clicks to download Strata."
+      : "Con il tuo consenso usiamo i cookie di Google Analytics per misurare le visite al sito e i clic per scaricare Strata.";
     details.textContent = english ? "How Google uses data" : "Come Google usa i dati";
     reject.textContent = english ? "Reject analytics" : "Rifiuta statistiche";
     accept.textContent = english ? "Accept analytics" : "Accetta statistiche";
