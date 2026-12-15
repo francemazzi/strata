@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Trasforma una procedura ripetuta in un modello QGIS con parametri, output e un test di regressione.">
+  <meta name="description" content="Automatizza un ritaglio vettoriale nel Modellatore QGIS. Prova con due punti, un buffer e un prompt per controllare quale punto resta nel layer.">
   <meta property="og:title" content="Modellatore QGIS: automatizzare un flusso GIS con l’aiuto dell’AI">
   <meta property="og:url" content="https://getstrata.org/blog/modellatore-qgis-ai.html">
   <link rel="canonical" href="https://getstrata.org/blog/modellatore-qgis-ai.html">
@@ -11,7 +11,7 @@
   <script>(function(){var t='dark';try{var m=document.cookie.match(/(?:^|; )strata-theme=([^;]*)/);if(m)t=decodeURIComponent(m[1]);else t=localStorage.getItem('strata-theme')||'dark';}catch(e){}t=t==='light'?'light':'dark';var r=document.documentElement;r.classList.remove('light','dark');r.classList.add(t);r.style.colorScheme=t;})();</script>
   <link rel="stylesheet" href="../css/style.css?v=20261209a">
   <link rel="icon" href="../assets/app-icon.png" type="image/png">
-  <link rel="stylesheet" href="../css/analytics.css">
+  <link rel="stylesheet" href="../css/analytics.css?v=20261215a">
 </head>
 <body>
   <nav class="navbar" aria-label="Navigazione principale">
@@ -42,17 +42,29 @@
           <li>Salva il file del modello e aggiungi nella guida il CRS atteso, il comportamento per i punti sul confine e il dataset minimo per provare una modifica.</li>
       </ol>
 
+      <h2>Test del modello con due punti</h2>
+      <p><a href="../assets/esempi/buffer-punti.gpkg" download>Scarica il GeoPackage di prova</a>. Nel layer <code>punti</code>, P1 e P2 sono a 150 m di distanza. Estrai P1 con l’espressione <code>"id" = 'P1'</code> e crea un <a href="./buffer-qgis-metri.html">buffer di 100 m</a> sul solo punto estratto. Usa il buffer come confine e il layer originale come input del ritaglio.</p>
+      <p>Per confrontare il modello con l’esecuzione assistita, carica lo stesso GeoPackage in Strata e incolla questa richiesta in modalità Piano.</p>
+      <pre class="prompt" id="clip-prompt">Usa il layer punti (EPSG:32632). Estrai P1 in un layer temporaneo e crea un buffer di 100 m solo su P1. Ritaglia il layer originale con questo buffer e riporta gli id ottenuti. Ripeti con raggio 200 m in un secondo output. Lascia intatti gli input.</pre>
+      <p><button type="button" class="btn btn-secondary" data-copy-prompt="clip-prompt" data-copied-label="Copiato" data-copy-failed="Seleziona e copia il testo">Copia il prompt</button></p>
+      <p>Con 100 m deve rimanere solo <strong>P1</strong>. Con 200 m devono rimanere <strong>P1 e P2</strong>. Se li trovi entrambi già al primo giro, controlla di aver creato il buffer sul solo P1.</p>
+
       <h2>Come verificare il risultato</h2>
       <p>Usa lo stesso confine con un punto interno e uno esterno. Dopo ogni modifica accertati che il primo compaia con il suo id e che il secondo sia escluso.</p>
       <p><a href="https://docs.qgis.org/latest/en/docs/user_manual/processing/modeler.html">Manuale del Modellatore QGIS</a></p>
 
       <aside class="guide-cta">
+        <h2>Ripeti il test in Strata</h2>
+        <p>Parti dal GeoPackage della prima prova e usa il prompt di questa pagina per controllare il ritaglio.</p>
+        <p><a href="../scarica.html?from=blog" data-download-follow-platform data-download-from="blog" data-placement="article_end">Scarica Strata</a> · <a href="../prima-prova.html#buffer">Apri la prova con i dati →</a></p>
         <h2>Da leggere anche</h2>
         <p><a href="./controlli-output-ai-gis.html">Come verificare gli output di un assistente AI per GIS</a></p>
       </aside>
     </article>
   </main>
+  <script src="../js/downloads.js?v=20261215a"></script>
   <script src="../js/theme.js?v=20260915c"></script>
-  <script defer src="../js/analytics.js"></script>
+  <script src="../js/copy-prompt.js?v=20261215a"></script>
+  <script defer src="../js/analytics.js?v=20261215a"></script>
 </body>
 </html>

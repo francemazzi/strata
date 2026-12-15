@@ -38,20 +38,48 @@
     document.head.append(script);
   }
 
-  const pagePath = location.pathname;
-  const isDownloadGuide = pagePath === "/prima-prova.html" ||
-    (/^\/blog\/[a-z0-9-]+\.html$/.test(pagePath) && pagePath !== "/blog/index.html");
+  const pageLocation = location.origin + location.pathname;
+  function measure(name, parameters = {}) {
+    if (preference !== "accepted") return;
+    gtag("event", name, { send_to: measurementId, page_location: pageLocation, ...parameters });
+  }
 
-  function trackGuideDownload(event) {
-    if (preference !== "accepted" || event.defaultPrevented || event.button > 1) return;
+  const materials = {
+    "/assets/esempi/buffer-punti.gpkg": "strata_buffer_example",
+    "/assets/esempi/ndvi-brescia-landsat.zip": "strata_ndvi_example",
+    "/assets/esempi/ollama-uso-suolo.gpkg": "strata_ollama_example"
+  };
 
-    const link = event.target.closest("a[data-download-from]");
-    if (!link || link.origin !== location.origin || link.pathname !== "/scarica.html") return;
-
+  function trackClick(event) {
+    if (preference !== "accepted" || event.defaultPrevented) return;
+    if (event.button !== (event.type === "auxclick" ? 1 : 0)) return;
+    const link = event.target.closest("a[href]");
+    if (!link) return;
+    if (link.matches("[data-download-target]")) {
+      measure("strata_download_retry");
+      return;
+    }
+    if (link.origin !== location.origin) return;
+    if (materials[link.pathname]) {
+      measure(materials[link.pathname]);
+      return;
+    }
+    if (!link.hasAttribute("data-download-from") || link.pathname !== "/scarica.html") return;
+    const { source, platform } = window.STRATA_DOWNLOADS.choice(link.href);
+    // Opening the platform selector isn't a choice of installer.
+    if (!platform) return;
     const parameters = {
-      send_to: measurementId,
-      page_location: location.origin + pagePath
+      download_os: platform,
+      download_placement: link.dataset.placement || (link.closest("nav") ? "navigation" : "article")
     };
+    void fetch("https://api.getstrata.org/v1/site-events", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ source, platform }),
+      credentials: "omit",
+      referrerPolicy: "no-referrer",
+      keepalive: true
+    }).catch(() => { /* Measurement must not block downloads. */ });
     const sameTab = event.button === 0 && !event.metaKey && !event.ctrlKey &&
       !event.shiftKey && !event.altKey && (!link.target || link.target === "_self");
 
@@ -70,13 +98,13 @@
       parameters.event_timeout = waitMs;
     }
 
-    gtag("event", "strata_download_click", parameters);
+    measure("strata_download_click", parameters);
   }
 
-  if (isDownloadGuide) {
-    document.addEventListener("click", trackGuideDownload);
-    document.addEventListener("auxclick", trackGuideDownload);
-  }
+  document.addEventListener("click", trackClick);
+  document.addEventListener("auxclick", trackClick);
+  document.addEventListener("strata:prompt-copied", () => measure("strata_prompt_copy"));
+  document.addEventListener("strata:trial-sent", () => measure("strata_trial_feedback"));
 
   const footer = document.querySelector(".footer-links") || document.body;
   const settings = document.createElement("button");
@@ -102,8 +130,8 @@
     const english = document.documentElement.lang === "en";
     settings.textContent = english ? "Cookie settings" : "Preferenze cookie";
     description.textContent = english
-      ? "With your permission, we use Google Analytics cookies to measure site visits and clicks to download Strata."
-      : "Con il tuo consenso usiamo i cookie di Google Analytics per misurare le visite al sito e i clic per scaricare Strata.";
+      ? "Allow Google Analytics cookies and anonymous counts for visits, download clicks and guide activity?"
+      : "Accetti i cookie di Google Analytics e i conteggi anonimi per visite, clic sui download e uso della guida?";
     details.textContent = english ? "How Google uses data" : "Come Google usa i dati";
     reject.textContent = english ? "Reject analytics" : "Rifiuta statistiche";
     accept.textContent = english ? "Accept analytics" : "Accetta statistiche";

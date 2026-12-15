@@ -9,6 +9,7 @@
         const idle = button.textContent;
         try {
           await navigator.clipboard.writeText(text);
+          document.dispatchEvent(new Event("strata:prompt-copied"));
           button.textContent = button.getAttribute("data-copied-label") || idle;
         } catch (_error) {
           button.textContent = button.getAttribute("data-copy-failed") || idle;

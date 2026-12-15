@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://getstrata.org/blog/buffer-qgis-metri.html</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://getstrata.org/blog/controlli-output-ai-gis.html</loc>
@@ -11,15 +12,18 @@
   </url>
   <url>
     <loc>https://getstrata.org/blog/</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://getstrata.org/blog/join-spaziale-qgis.html</loc>
   </url>
   <url>
     <loc>https://getstrata.org/blog/modellatore-qgis-ai.html</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://getstrata.org/blog/ndvi-qgis-brescia.html</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://getstrata.org/blog/postgis-ricerca-prossimita.html</loc>
@@ -29,6 +33,7 @@
   </url>
   <url>
     <loc>https://getstrata.org/blog/qgis-ai-locale.html</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://getstrata.org/blog/qgis-allineare-raster.html</loc>
@@ -68,12 +73,15 @@
   </url>
   <url>
     <loc>https://getstrata.org/blog/strata-o-claude-code.html</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://getstrata.org/</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://getstrata.org/prima-prova.html</loc>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://getstrata.org/skills.html</loc>

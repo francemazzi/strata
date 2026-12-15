@@ -4,24 +4,64 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Scarica Strata per macOS, Windows o Linux.">
+  <meta name="robots" content="noindex,follow">
   <title>Scarica Strata</title>
   <script>(function(){var t='dark';try{var m=document.cookie.match(/(?:^|; )strata-theme=([^;]*)/);if(m)t=decodeURIComponent(m[1]);else t=localStorage.getItem('strata-theme')||'dark';}catch(e){}t=t==='light'?'light':'dark';var r=document.documentElement;r.classList.remove('light','dark');r.classList.add(t);r.style.colorScheme=t;})();</script>
-  <link rel="stylesheet" href="./css/style.css?v=20261209a">
+  <link rel="stylesheet" href="./css/style.css?v=20261215a">
   <link rel="icon" href="./assets/app-icon.png" type="image/png">
-  <link rel="stylesheet" href="./css/analytics.css">
+  <link rel="stylesheet" href="./css/analytics.css?v=20261215a">
 </head>
 <body>
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="container navbar-inner">
+      <a href="./" class="nav-brand" aria-label="Strata">
+        <img src="./assets/app-icon.png" alt="" width="28" height="28" aria-hidden="true">
+        <span class="nav-brand-wordmark">Strata</span>
+      </a>
+      <div class="nav-actions">
+        <a href="./prima-prova.html" class="nav-login-link" data-i18n="nav.guide" aria-current="page">Guida</a>
+        <a href="./blog/" class="nav-login-link" data-i18n="nav.blog">Blog</a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" data-lang="it" aria-pressed="true">IT</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Passa al tema chiaro"></button>
+      </div>
+    </div>
+  </nav>
   <main class="page-main">
-    <div class="container prose">
+    <div class="container prose trial">
       <h1 data-i18n="download.title">Scarica Strata</h1>
-      <p data-lang-block="it">Si apre il file della release. Se il browser resta qui, usa il link.</p>
-      <p data-lang-block="en" hidden>The release file is opening. If the browser stays here, use the link.</p>
-      <p><a data-download-target href="https://github.com/francemazzi/strata/releases">GitHub Releases</a></p>
+      <p role="status" data-download-status></p>
+      <a data-download-target hidden></a>
+      <div class="package-links">
+          <a href="./scarica.html?from=home&amp;os=macos" data-download-asset="macos" data-download-from="home" data-placement="selector">macOS · .dmg</a>
+          <a href="./scarica.html?from=home&amp;os=windows" data-download-asset="windows" data-download-from="home" data-placement="selector">Windows · .exe</a>
+          <a href="./scarica.html?from=home&amp;os=linux" data-download-asset="linux" data-download-from="home" data-placement="selector">Linux · .AppImage</a>
+        </div>
+      <p><a href="https://github.com/francemazzi/strata/releases">GitHub Releases ↗</a></p>
+      <section class="next-trial">
+        <div>
+          <div data-lang-block="it">
+            <h2>Dopo l’installazione</h2>
+            <p>Apri due punti in Strata, crea i buffer di 100 m e verifica l’area in comune.</p>
+            <a class="btn btn-primary" href="./prima-prova.html">Inizia la prima prova →</a>
+          </div>
+          <div data-lang-block="en" hidden>
+            <h2>After installation</h2>
+            <p>Open two points in Strata, create 100 m buffers and check the area they share.</p>
+            <a class="btn btn-primary" href="./prima-prova.html">Start the example →</a>
+          </div>
+        </div>
+        <img src="./assets/esempi/buffer-risultato.webp" width="960" height="480" alt="">
+      </section>
     </div>
   </main>
-  <script src="./js/i18n.js?v=20261209a"></script>
+  <script src="./js/theme.js?v=20260915c"></script>
+  <script src="./js/downloads.js?v=20261215a"></script>
+  <script src="./js/i18n.js?v=20261215a"></script>
   <script src="./js/lang-blocks.js?v=20261209b"></script>
-  <script src="./js/scarica.js?v=20261209a"></script>
-  <script defer src="./js/analytics.js"></script>
+  <script src="./js/scarica.js?v=20261215a"></script>
+  <script defer src="./js/analytics.js?v=20261215a"></script>
 </body>
 </html>

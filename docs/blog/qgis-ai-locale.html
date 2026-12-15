@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Usa un progetto sintetico per verificare modello, operazioni GIS e comportamento a rete disattivata.">
+  <meta name="description" content="Configura Ollama in Strata, il GIS basato su QGIS. Classifica 12 poligoni di uso del suolo e verifica il risultato offline con il GeoPackage incluso.">
   <meta property="og:title" content="QGIS e AI locale con Ollama: come verificare il flusso">
   <meta property="og:url" content="https://getstrata.org/blog/qgis-ai-locale.html">
   <link rel="canonical" href="https://getstrata.org/blog/qgis-ai-locale.html">
@@ -11,7 +11,7 @@
   <script>(function(){var t='dark';try{var m=document.cookie.match(/(?:^|; )strata-theme=([^;]*)/);if(m)t=decodeURIComponent(m[1]);else t=localStorage.getItem('strata-theme')||'dark';}catch(e){}t=t==='light'?'light':'dark';var r=document.documentElement;r.classList.remove('light','dark');r.classList.add(t);r.style.colorScheme=t;})();</script>
   <link rel="stylesheet" href="../css/style.css?v=20261212a">
   <link rel="icon" href="../assets/app-icon.png" type="image/png">
-  <link rel="stylesheet" href="../css/analytics.css">
+  <link rel="stylesheet" href="../css/analytics.css?v=20261215a">
 </head>
 <body>
   <nav class="navbar" aria-label="Navigazione principale">
@@ -63,13 +63,17 @@ Mostra prima una tabella con una proposta per ogni id_uso. Attendi la mia approv
       <p><a href="https://github.com/francemazzi/strata#readme">Impostazioni dei modelli locali di Strata</a></p>
 
       <aside class="guide-cta">
+        <h2>Prova il modello locale su un buffer</h2>
+        <p>Con lo stesso modello puoi misurare la sovrapposizione di due cerchi. Confronta il risultato con le aree calcolate in QGIS.</p>
+        <p><a href="../scarica.html?from=blog" data-download-follow-platform data-download-from="blog" data-placement="article_end">Scarica Strata</a> · <a href="../prima-prova.html#buffer">Apri la prova con i dati →</a></p>
         <h2>Da leggere anche</h2>
         <p><a href="./strata-o-claude-code.html">Strata o Claude Code per QGIS?</a></p>
       </aside>
     </article>
   </main>
+  <script src="../js/downloads.js?v=20261215a"></script>
   <script src="../js/theme.js?v=20260915c"></script>
-  <script src="../js/copy-prompt.js?v=20261209a"></script>
-  <script defer src="../js/analytics.js"></script>
+  <script src="../js/copy-prompt.js?v=20261215a"></script>
+  <script defer src="../js/analytics.js?v=20261215a"></script>
 </body>
 </html>

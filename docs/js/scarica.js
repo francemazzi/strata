@@ -1,52 +1,51 @@
-(function () {
-  const EVENTS_URL = "https://api.getstrata.org/v1/site-events";
-  const SOURCES = new Set(["home", "guide", "blog"]);
-  const PLATFORMS = new Set(["macos", "windows", "linux"]);
+(() => {
+  const { platform, source } = window.STRATA_DOWNLOADS.choice(location.href);
+  const names = { macos: "macOS", windows: "Windows", linux: "Linux" };
+  const status = document.querySelector("[data-download-status]");
+  const retry = document.querySelector("[data-download-target]");
+  let state = platform ? "loading" : "select";
 
-  function readQuery() {
-    const params = new URLSearchParams(window.location.search);
-    const source = params.get("from");
-    const platform = params.get("os");
-    return {
-      source: SOURCES.has(source) ? source : "home",
-      platform: PLATFORMS.has(platform) ? platform : "unknown",
+  function render() {
+    const english = document.documentElement.lang === "en";
+    const name = names[platform];
+    const messages = english ? {
+      select: "Choose the computer you’ll use for Strata.",
+      loading: "Finding the installer for " + name + "…",
+      ready: "Check your browser’s downloads for " + name + ". If nothing happens, use the file link below.",
+      failed: "We couldn’t find the installer automatically. Choose the file for " + name + " on GitHub Releases."
+    } : {
+      select: "Scegli il sistema del computer su cui userai Strata.",
+      loading: "Cerco il pacchetto per " + name + "…",
+      ready: "Controlla i download del browser per " + name + ". Se il download non parte, usa il link al file qui sotto.",
+      failed: "Non ho trovato automaticamente il pacchetto. Scegli il file per " + name + " su GitHub Releases."
     };
+    status.textContent = messages[state];
   }
 
-  function record(event) {
-    void fetch(EVENTS_URL, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify(event),
-      keepalive: true,
-      mode: "cors",
-    }).catch(() => {});
-  }
-
-  async function resolveAsset(platform) {
-    const api = window.STRATA_I18N;
-    const fallback = api?.RELEASES_URL || "https://github.com/francemazzi/strata/releases";
-    if (!api || platform === "unknown") return fallback;
-    const response = await fetch(api.RELEASES_API_URL, {
-      headers: { Accept: "application/vnd.github+json" },
-    });
-    if (!response.ok) throw new Error(String(response.status));
-    const release = api.findLatestCompleteRelease(await response.json());
-    return release?.requiredAssets?.[platform]?.browser_download_url || release?.html_url || fallback;
-  }
-
+  document.addEventListener("strata:langchange", render);
   document.addEventListener("DOMContentLoaded", async () => {
-    const event = readQuery();
-    record(event);
-    const fallback = window.STRATA_I18N?.RELEASES_URL || "https://github.com/francemazzi/strata/releases";
-    let target = fallback;
-    try {
-      target = await resolveAsset(event.platform);
-    } catch (_error) {
-      target = fallback;
+    document.querySelectorAll("[data-download-asset]").forEach((link) => {
+      link.dataset.downloadFrom = source;
+      const url = new URL(link.href);
+      url.searchParams.set("from", source);
+      link.href = url.href;
+    });
+    render();
+    if (!platform) return;
+    const release = await window.STRATA_I18N.fetchRelease();
+    const asset = release?.requiredAssets[platform];
+    if (!asset) {
+      state = "failed";
+      render();
+      return;
     }
-    const link = document.querySelector("[data-download-target]");
-    if (link) link.setAttribute("href", target);
-    window.location.assign(target);
+    retry.href = asset.browser_download_url;
+    retry.textContent = asset.name;
+    retry.hidden = false;
+    state = "ready";
+    render();
+    // Returning to this page or refreshing it should not start a second transfer.
+    const navigation = performance.getEntriesByType("navigation")[0];
+    if (!navigation || navigation.type === "navigate") location.assign(retry.href);
   });
 })();

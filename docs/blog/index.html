@@ -11,7 +11,7 @@
   <script>(function(){var t='dark';try{var m=document.cookie.match(/(?:^|; )strata-theme=([^;]*)/);if(m)t=decodeURIComponent(m[1]);else t=localStorage.getItem('strata-theme')||'dark';}catch(e){}t=t==='light'?'light':'dark';var r=document.documentElement;r.classList.remove('light','dark');r.classList.add(t);r.style.colorScheme=t;})();</script>
   <link rel="stylesheet" href="../css/style.css?v=20261211b">
   <link rel="icon" href="../assets/app-icon.png" type="image/png">
-  <link rel="stylesheet" href="../css/analytics.css">
+  <link rel="stylesheet" href="../css/analytics.css?v=20261215a">
 </head>
 <body>
   <nav class="navbar" aria-label="Main navigation">
@@ -46,6 +46,12 @@
         <p class="prose">Practical cases with inputs, repeatable steps and checks. The new guides below are in Italian.</p>
       </div>
       <div class="blog-list">
+        <a class="blog-card" href="../prima-prova.html">
+          <h2 data-lang-block="it">Inizia qui · Due punti e un buffer di 100 m</h2>
+          <h2 data-lang-block="en" hidden>Start here · Two points and a 100 m buffer</h2>
+          <p data-lang-block="it">Installa Strata, apri il GeoPackage e confronta il risultato con la mappa di riferimento.</p>
+          <p data-lang-block="en" hidden>Install Strata, open the GeoPackage and compare your result with the reference map.</p>
+        </a>
         <a class="blog-card" href="./ndvi-qgis-brescia.html">
           <h2 data-lang-block="it">NDVI con QGIS: confrontare due immagini Landsat a Brescia</h2>
           <h2 data-lang-block="en" hidden>NDVI with QGIS: compare two Landsat images over Brescia</h2>
@@ -64,7 +70,7 @@
         <div class="blog-list">
           <a class="blog-card" href="./qgis-ai-locale.html" lang="it">
             <h3>QGIS e AI locale con Ollama: come verificare il flusso</h3>
-            <p>Usa un progetto sintetico per verificare modello, operazioni GIS e comportamento a rete disattivata.</p>
+            <p>Configura Ollama in Strata, il GIS basato su QGIS. Classifica 12 poligoni di uso del suolo e verifica il risultato offline con il GeoPackage incluso.</p>
           </a>
           <a class="blog-card" href="./prompt-qgis-ai.html" lang="it">
             <h3>Prompt per QGIS e AI: scrivere richieste GIS verificabili</h3>
@@ -76,7 +82,7 @@
           </a>
           <a class="blog-card" href="./modellatore-qgis-ai.html" lang="it">
             <h3>Modellatore QGIS: automatizzare un flusso GIS con l’aiuto dell’AI</h3>
-            <p>Trasforma una procedura ripetuta in un modello QGIS con parametri, output e un test di regressione.</p>
+            <p>Automatizza un ritaglio vettoriale nel Modellatore QGIS. Prova con due punti, un buffer e un prompt per controllare quale punto resta nel layer.</p>
           </a>
           <a class="blog-card" href="./postgis-ricerca-prossimita.html" lang="it">
             <h3>PostGIS e AI: verificare una ricerca di prossimità con ST_DWithin</h3>
@@ -97,7 +103,7 @@
           </a>
           <a class="blog-card" href="./buffer-qgis-metri.html" lang="it">
             <h3>Buffer in QGIS: creare fasce di 100 o 500 metri</h3>
-            <p>Imposta le unità del buffer, gestisci le sovrapposizioni e controlla i risultati con punti campione.</p>
+            <p>Crea buffer di 100 m in QGIS partendo da due punti. Scarica il GeoPackage e verifica le aree prima e dopo la dissolvenza.</p>
           </a>
           <a class="blog-card" href="./join-spaziale-qgis.html" lang="it">
             <h3>Join spaziale in QGIS: assegnare punti ai poligoni</h3>
@@ -170,9 +176,10 @@
       </nav>
     </div>
   </footer>
+  <script src="../js/downloads.js?v=20261215a"></script>
   <script src="../js/theme.js?v=20260915c"></script>
-  <script src="../js/i18n.js?v=20261209a"></script>
+  <script src="../js/i18n.js?v=20261215a"></script>
   <script src="../js/lang-blocks.js?v=20261209b"></script>
-  <script defer src="../js/analytics.js"></script>
+  <script defer src="../js/analytics.js?v=20261215a"></script>
 </body>
 </html>

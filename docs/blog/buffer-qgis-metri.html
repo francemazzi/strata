@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Imposta le unità del buffer, gestisci le sovrapposizioni e controlla i risultati con punti campione.">
+  <meta name="description" content="Crea buffer di 100 m in QGIS partendo da due punti. Scarica il GeoPackage e verifica le aree prima e dopo la dissolvenza.">
   <meta property="og:title" content="Buffer in QGIS: creare fasce di 100 o 500 metri">
   <meta property="og:url" content="https://getstrata.org/blog/buffer-qgis-metri.html">
   <link rel="canonical" href="https://getstrata.org/blog/buffer-qgis-metri.html">
@@ -11,7 +11,7 @@
   <script>(function(){var t='dark';try{var m=document.cookie.match(/(?:^|; )strata-theme=([^;]*)/);if(m)t=decodeURIComponent(m[1]);else t=localStorage.getItem('strata-theme')||'dark';}catch(e){}t=t==='light'?'light':'dark';var r=document.documentElement;r.classList.remove('light','dark');r.classList.add(t);r.style.colorScheme=t;})();</script>
   <link rel="stylesheet" href="../css/style.css?v=20261212a">
   <link rel="icon" href="../assets/app-icon.png" type="image/png">
-  <link rel="stylesheet" href="../css/analytics.css">
+  <link rel="stylesheet" href="../css/analytics.css?v=20261215a">
 </head>
 <body>
   <nav class="navbar" aria-label="Navigazione principale">
@@ -58,13 +58,17 @@
       <p><a href="https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/vectorgeometry.html#buffer">Parametri di Buffer nel manuale QGIS</a></p>
 
       <aside class="guide-cta">
+        <h2>Verifica i buffer in Strata</h2>
+        <p>Apri i due punti, copia il prompt e confronta le superfici.</p>
+        <p><a href="../scarica.html?from=blog" data-download-follow-platform data-download-from="blog" data-placement="article_end">Scarica Strata</a> · <a href="../prima-prova.html#buffer">Apri la prova con i dati →</a></p>
         <h2>Da leggere anche</h2>
         <p><a href="./qgis-isochrone-rete.html">Isocrone in QGIS: misurare l’accessibilità lungo la rete</a></p>
       </aside>
     </article>
   </main>
+  <script src="../js/downloads.js?v=20261215a"></script>
   <script src="../js/theme.js?v=20260915c"></script>
-  <script src="../js/copy-prompt.js?v=20261209a"></script>
-  <script defer src="../js/analytics.js"></script>
+  <script src="../js/copy-prompt.js?v=20261215a"></script>
+  <script defer src="../js/analytics.js?v=20261215a"></script>
 </body>
 </html>

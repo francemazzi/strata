@@ -52,3 +52,17 @@
   font: inherit;
   cursor: pointer;
 }
+
+@media (max-width: 480px) {
+  .analytics-consent {
+    font-size: .875rem;
+    padding: .875rem;
+    max-height: 65vh;
+    overflow-y: auto;
+  }
+  .analytics-consent button {
+    flex: 1;
+    line-height: 1.25;
+    padding: .625rem .375rem;
+  }
+}

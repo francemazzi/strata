@@ -11,7 +11,7 @@
   <script>(function(){var t='dark';try{var m=document.cookie.match(/(?:^|; )strata-theme=([^;]*)/);if(m)t=decodeURIComponent(m[1]);else t=localStorage.getItem('strata-theme')||'dark';}catch(e){}t=t==='light'?'light':'dark';var r=document.documentElement;r.classList.remove('light','dark');r.classList.add(t);r.style.colorScheme=t;})();</script>
   <link rel="stylesheet" href="../css/style.css?v=20261212a">
   <link rel="icon" href="../assets/app-icon.png" type="image/png">
-  <link rel="stylesheet" href="../css/analytics.css">
+  <link rel="stylesheet" href="../css/analytics.css?v=20261215a">
 </head>
 <body>
   <nav class="navbar" aria-label="Main navigation">
@@ -64,6 +64,7 @@
           <figcaption>NDVI delle due date e differenza. Il marrone indica una diminuzione, il verde un aumento. Il grigio è NoData.</figcaption>
         </figure>
 
+        <p><a href="../prima-prova.html#ndvi">Copia il prompt per i quattro raster dello ZIP e verifica la differenza in Strata →</a></p>
         <h2>Prompt per due scene Landsat complete</h2>
         <p>Per altre date, scarica due scene della stessa tile da <a href="https://earthexplorer.usgs.gov/">USGS EarthExplorer</a> e carica le bande originali con i metadati e le bande QA. Con Strata Assistant puoi usare questa richiesta.</p>
         <pre class="prompt" id="ndvi-prompt-it">Nel progetto ci sono due scene Landsat Collection 2 Level-2 della stessa tile, due date diverse, che coprono Brescia. Per Landsat 8/9 il rosso è SR_B4 e il vicino infrarosso è SR_B5.
@@ -116,6 +117,7 @@ Lascia nel progetto i layer intermedi con un nome esplicito (riflettanza scalata
           <img src="../assets/esempi/ndvi-brescia-risultato.webp" alt="Two NDVI maps over Brescia and their difference, with decreases in brown and increases in green." width="1200" height="434" loading="lazy">
           <figcaption>NDVI for both dates and the difference. Brown shows a decrease, green an increase, and gray NoData.</figcaption>
         </figure>
+        <p><a href="../prima-prova.html#ndvi">Copy the prompt for the four rasters in the ZIP and check the difference in Strata →</a></p>
 
         <h2>Prompt for two full Landsat scenes</h2>
         <p>To use other dates, download two scenes from the same tile from <a href="https://earthexplorer.usgs.gov/">USGS EarthExplorer</a> and add the original bands, metadata and QA bands. You can use this prompt in Strata Assistant.</p>
@@ -143,15 +145,16 @@ Keep the intermediate layers in the project under explicit names (scaled reflect
 
       <aside class="guide-cta">
         <h2 data-i18n="guide.cta.title">Installa Strata e fai la prima prova</h2>
-        <p data-i18n="guide.cta.body">Installazione, scelta del modello e la prima mappa NDVI su Brescia.</p>
+        <p data-i18n="guide.cta.body">Crea due buffer da 100 m, poi confronta due immagini Landsat su Brescia.</p>
         <a class="btn btn-primary" href="../prima-prova.html" data-i18n="guide.cta.action">Apri la guida</a>
       </aside>
     </div>
   </main>
+  <script src="../js/downloads.js?v=20261215a"></script>
   <script src="../js/theme.js?v=20260915c"></script>
-  <script src="../js/i18n.js?v=20261212a"></script>
+  <script src="../js/i18n.js?v=20261215a"></script>
   <script src="../js/lang-blocks.js?v=20261209b"></script>
-  <script src="../js/copy-prompt.js?v=20261209a"></script>
-  <script defer src="../js/analytics.js"></script>
+  <script src="../js/copy-prompt.js?v=20261215a"></script>
+  <script defer src="../js/analytics.js?v=20261215a"></script>
 </body>
 </html>

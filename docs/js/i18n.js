@@ -11,7 +11,7 @@
 
   const translations = {
     it: {
-      "meta.title": "Strata | GIS open source basato su QGIS",
+      "meta.title": "Strata | GIS desktop open source con AI basato su QGIS",
       "meta.description":
         "Strata è un GIS desktop open source basato su QGIS, con un assistente AI integrato. Scaricalo per macOS, Windows o Linux e prova le guide con dati di esempio.",
 
@@ -24,22 +24,25 @@
       "nav.theme.light": "Passa al tema chiaro",
       "nav.theme.dark": "Passa al tema scuro",
 
-      "hero.title": "Il GIS con AI, basato su QGIS.",
-      "hero.subtitle":
-        "Apri un progetto QGIS e chiedi all’assistente di analizzare i layer o creare una mappa. Usa un modello locale, una tua chiave API o Strata Cloud.",
+      "hero.title": "Il GIS basato su QGIS con AI integrata",
+      "hero.subtitle": "Analizza i tuoi layer con una richiesta in italiano. Prova con due punti e misura l’area in comune tra due buffer di 100 metri.",
       "hero.ctaPrimary.macos": "Scarica per macOS",
       "hero.ctaPrimary.windows": "Scarica per Windows",
       "hero.ctaPrimary.linux": "Scarica per Linux",
-      "hero.ctaPrimary.fallback": "Scarica Strata",
-      "hero.ctaStar": "Metti una stella su GitHub",
-      "hero.ctaTrial": "Fai la prima prova",
-      "hero.linkEnterprise": "Enterprise",
-      "hero.linkDemo": "Vedi demo",
-      "hero.linkCloud": "Strata Cloud",
+      "hero.ctaPrimary.fallback": "Scegli il sistema",
+      "hero.kicker": "Strata Desktop · Open source",
+      "hero.ctaTrial": "Apri l’esempio →",
+      "hero.systems": "macOS, Windows e Linux",
+      "preview.title": "Anteprima · Buffer di 100 m",
+      "preview.alt": "Due cerchi di raggio 100 m con i centri distanti 150 m",
+      "preview.separate": "Separati",
+      "preview.merged": "Uniti",
+      "preview.sum": "62.806,62 m²",
+      "preview.union": "58.279,34 m²",
       "hero.demo.alt": "Demo Strata: agente AI per analisi GIS",
 
       "download.title": "Scarica Strata",
-      "download.subtitle": "macOS, Windows e Linux. Binari da GitHub Releases.",
+      "download.subtitle": "Scegli il pacchetto per il tuo computer. Poi apri la guida con i dati pronti.",
       "download.action": "Scarica",
       "download.allReleases": "Tutte le release su GitHub →",
       "download.status.fallback": "Releases GitHub",
@@ -53,8 +56,7 @@
 
       "demo.label": "Demo",
       "demo.title": "Vedilo in azione",
-      "demo.desc":
-        "Chiedi in linguaggio naturale, ispeziona layer, esegue e mostra il risultato accanto alla mappa.",
+      "demo.desc": "Guarda come l’assistente cerca dati geografici e li aggiunge al progetto.",
       "demo.plan.alt": "Strata in Plan mode con piano approvabile prima delle modifiche",
 
       "why.label": "Perché Strata",
@@ -76,8 +78,7 @@
       "theater.subtitle":
         "Crea un agente, dagli un compito, aggiungine un altro quando il lavoro cresce. Restano nel progetto e continuano 24/7.",
       "theater.1.title": "L’agente lavora dove lavori tu",
-      "theater.1.body":
-        "Apri il progetto in Strata. L’agente usa layer, strumenti e cloud come faresti tu, anche sulle parti più noiose.",
+      "theater.1.body": "L’agente legge i layer del progetto e usa gli strumenti di elaborazione di QGIS.",
       "theater.2.title": "Mostragli come si fa",
       "theater.2.body":
         "Fagli seguire un flusso una volta. Lo salva come routine e lo ripete al giro successivo.",
@@ -111,31 +112,14 @@
       "theater.cursor.contesto": "Contesto",
       "theater.cursor.team": "Team",
 
-      "privacy.label": "Sicurezza e privacy",
-      "privacy.title": "I tuoi dati, le tue regole",
-      "privacy.1.title": "Il modello è tuo",
-      "privacy.1.desc": "Open source: un modello locale oppure una chiave che hai già. Il cloud resta un'alternativa.",
-      "privacy.2.title": "Isolamento dei dati",
-      "privacy.2.desc": "Layer e documenti indicizzati su database cifrati interni.",
-      "privacy.3.title": "Enterprise on-premise",
-      "privacy.3.desc": "Zero egress, audit completo, pieno controllo per dati sensibili.",
-      "privacy.enterprise": "Contatta le vendite Enterprise →",
-
-      "plans.label": "Piani",
-      "plans.title": "Scegli come adottare Strata",
-      "plans.open.badge": "OS",
-      "plans.open.title": "Open source, il tuo modello",
-      "plans.open.desc": "Scarichi Strata e usi un modello locale o una chiave tua. L'account cloud non serve per la prima prova.",
-      "plans.credits.title": "Crediti Strata Cloud",
-      "plans.credits.desc": "Strata Desktop è gratuito. Prova l’AI Cloud con 1.000 crediti alla registrazione. Ricarica 20.000 crediti per 20 €, con pagamento una tantum e senza rinnovo automatico.",
-      "plans.credits.cta": "Ricarica crediti →",
-      "plans.team.badge": "Team",
-      "plans.team.title": "Cloud Team",
-      "plans.team.desc": "Contesto condiviso del team, indicizzato in Strata Cloud.",
-      "plans.team.cta": "Accedi alla Strata Cloud →",
-      "plans.enterprise.badge": "Ent.",
-      "plans.enterprise.title": "Enterprise",
-      "plans.enterprise.desc": "On-premise con LLM locali. Zero egress, pieno controllo.",
+      "privacy.label": "Installazione",
+      "privacy.title": "Come usare Strata",
+      "privacy.open": "Sul tuo computer",
+      "privacy.local": "Strata Desktop è gratuito e open source. Per l’assistente puoi scegliere un modello locale con Ollama o usare la tua chiave API.",
+      "privacy.setup": "Configura l’assistente →",
+      "privacy.partner": "Con un partner",
+      "privacy.managed": "Per il tuo ufficio puoi valutare con un partner l’installazione sulla tua infrastruttura, la scelta dei modelli e la gestione degli aggiornamenti.",
+      "privacy.contact": "Parliamo della tua installazione →",
 
       "team.label": "Team",
       "team.title": "Chi c'è dietro Strata",
@@ -144,6 +128,9 @@
       "team.massimo.role": "Co-founder, esperto GIS",
       "team.demo": "Prenota una demo",
 
+      "examples.vector": "Buffer in QGIS",
+      "examples.raster": "NDVI con Landsat",
+      "examples.model": "Automazione con il Modellatore QGIS",
       "examples.title": "Prova Strata con dati di esempio",
       "examples.subtitle": "Scarica i dati, segui la procedura e confronta il tuo risultato con quello della guida.",
       "examples.buffer.title": "Crea un buffer di 100 metri",
@@ -154,10 +141,10 @@
       "examples.ollama.body": "Classifica 12 record di uso del suolo e verifica il risultato con la rete disattivata.",
 
       "guide.cta.title": "Installa Strata e fai la prima prova",
-      "guide.cta.body": "Installazione, scelta del modello e la prima mappa NDVI su Brescia.",
+      "guide.cta.body": "Crea due buffer da 100 m, poi confronta due immagini Landsat su Brescia.",
       "guide.cta.action": "Apri la guida",
       "trial.feedback.title": "Prima prova",
-      "trial.feedback.placeholder": "Com'è andata la prima mappa?",
+      "trial.feedback.placeholder": "Hai ottenuto il risultato atteso? Indica il sistema e il passaggio in cui ti sei fermato.",
 
       "closing.title": "Prova Strata oggi.",
       "closing.demo": "Prenota una demo",
@@ -179,7 +166,7 @@
       "scrivici.website": "Sito web",
     },
     en: {
-      "meta.title": "Strata | Open-source GIS based on QGIS",
+      "meta.title": "Strata | Open-source desktop GIS with AI, built on QGIS",
       "meta.description":
         "Strata is an open-source desktop GIS based on QGIS with a built-in AI assistant. Download for macOS, Windows, or Linux and follow the guides with sample data.",
 
@@ -192,22 +179,25 @@
       "nav.theme.light": "Switch to light mode",
       "nav.theme.dark": "Switch to dark mode",
 
-      "hero.title": "A GIS based on QGIS, with built-in AI.",
-      "hero.subtitle":
-        "Open a QGIS project and ask the assistant to analyze layers or create a map. Use a local model, your own API key, or Strata Cloud.",
+      "hero.title": "Open-source GIS with AI, built on QGIS",
+      "hero.subtitle": "Ask Strata to analyze your layers in plain language. Try two points and measure the overlap between two 100 m buffers.",
       "hero.ctaPrimary.macos": "Download for macOS",
       "hero.ctaPrimary.windows": "Download for Windows",
       "hero.ctaPrimary.linux": "Download for Linux",
-      "hero.ctaPrimary.fallback": "Download Strata",
-      "hero.ctaStar": "Star on GitHub",
-      "hero.ctaTrial": "Run the first trial",
-      "hero.linkEnterprise": "Enterprise",
-      "hero.linkDemo": "See demo",
-      "hero.linkCloud": "Strata Cloud",
+      "hero.ctaPrimary.fallback": "Choose a desktop OS",
+      "hero.kicker": "Strata Desktop · Open source",
+      "hero.ctaTrial": "Try the example →",
+      "hero.systems": "macOS, Windows and Linux",
+      "preview.title": "Preview · 100 m buffers",
+      "preview.alt": "Two circles with a 100 m radius and centers 150 m apart",
+      "preview.separate": "Separate",
+      "preview.merged": "Merged",
+      "preview.sum": "62,806.62 m²",
+      "preview.union": "58,279.34 m²",
       "hero.demo.alt": "Strata demo: AI agent for GIS analysis",
 
       "download.title": "Download Strata",
-      "download.subtitle": "macOS, Windows, and Linux. Binaries from GitHub Releases.",
+      "download.subtitle": "Choose the package for your computer. Then open the guide with the sample data.",
       "download.action": "Download",
       "download.allReleases": "All releases on GitHub →",
       "download.status.fallback": "GitHub Releases",
@@ -221,8 +211,7 @@
 
       "demo.label": "Demo",
       "demo.title": "See it in action",
-      "demo.desc":
-        "Ask in plain language, inspect layers, run, and show results beside the map.",
+      "demo.desc": "Watch the assistant find geographic data and add it to the project.",
       "demo.plan.alt": "Strata in Plan mode with an approvable plan before changes",
 
       "why.label": "Why Strata",
@@ -244,8 +233,7 @@
       "theater.subtitle":
         "Create an agent, give it a task, add another when the work grows. They stay in the project and keep going 24/7.",
       "theater.1.title": "The agent works where you work",
-      "theater.1.body":
-        "Open the project in Strata. The agent uses layers, tools and cloud the way you would — including the boring parts.",
+      "theater.1.body": "The agent reads the layers in your project and uses QGIS processing tools.",
       "theater.2.title": "Show it how it’s done",
       "theater.2.body":
         "Walk it through a flow once. It saves the routine and repeats it next time.",
@@ -279,31 +267,14 @@
       "theater.cursor.contesto": "Context",
       "theater.cursor.team": "Team",
 
-      "privacy.label": "Security & privacy",
-      "privacy.title": "Your data, your rules",
-      "privacy.1.title": "The model is yours",
-      "privacy.1.desc": "Open source: a local model, or a key you already have. Cloud stays an alternative.",
-      "privacy.2.title": "Data isolation",
-      "privacy.2.desc": "Layers and documents indexed on encrypted internal databases.",
-      "privacy.3.title": "Enterprise on-premise",
-      "privacy.3.desc": "Zero egress, full audit, total control for sensitive data.",
-      "privacy.enterprise": "Contact Enterprise sales →",
-
-      "plans.label": "Plans",
-      "plans.title": "Choose how to adopt Strata",
-      "plans.open.badge": "OS",
-      "plans.open.title": "Open source, your model",
-      "plans.open.desc": "Download Strata and use a local model or your own key. A cloud account is not required for the first trial.",
-      "plans.credits.title": "Strata Cloud credits",
-      "plans.credits.desc": "Strata Desktop is free. Try Cloud AI with 1,000 credits when you sign up. Top up 20,000 credits for €20 as a one-time payment with no automatic renewal.",
-      "plans.credits.cta": "Top up credits →",
-      "plans.team.badge": "Team",
-      "plans.team.title": "Cloud Team",
-      "plans.team.desc": "Shared team context, indexed in Strata Cloud.",
-      "plans.team.cta": "Log in to Strata Cloud →",
-      "plans.enterprise.badge": "Ent.",
-      "plans.enterprise.title": "Enterprise",
-      "plans.enterprise.desc": "On-premise with local LLMs. Zero egress, full control.",
+      "privacy.label": "Installation",
+      "privacy.title": "How to run Strata",
+      "privacy.open": "On your computer",
+      "privacy.local": "Strata Desktop is free and open source. Connect the assistant to a local model with Ollama or use your own API key.",
+      "privacy.setup": "Set up the assistant →",
+      "privacy.partner": "With a partner",
+      "privacy.managed": "Talk to a partner about installing Strata on your infrastructure, selecting models and managing updates for your team.",
+      "privacy.contact": "Discuss your installation →",
 
       "team.label": "Team",
       "team.title": "The people behind Strata",
@@ -312,20 +283,23 @@
       "team.massimo.role": "Co-founder, GIS expert",
       "team.demo": "Book a demo",
 
+      "examples.vector": "QGIS buffers (IT)",
+      "examples.raster": "Landsat NDVI",
+      "examples.model": "QGIS model automation (IT)",
       "examples.title": "Try Strata with sample data",
       "examples.subtitle": "Download the data, follow the steps, and compare your result with the guide.",
       "examples.buffer.title": "Create a 100-meter buffer",
-      "examples.buffer.body": "Start with two points and measure coverage, counting the overlap once. Guide in Italian.",
+      "examples.buffer.body": "Start with two points and measure coverage, counting the overlap once.",
       "examples.ndvi.title": "Compare NDVI on two dates",
       "examples.ndvi.body": "Reproduce an NDVI change map from two Landsat image subsets over Brescia.",
       "examples.ollama.title": "Try local AI with Ollama",
       "examples.ollama.body": "Classify 12 land-use records and check the result with your network turned off. Guide in Italian.",
 
       "guide.cta.title": "Install Strata and run the first trial",
-      "guide.cta.body": "Installation, choosing a model, and the first NDVI map over Brescia.",
+      "guide.cta.body": "Create two 100 m buffers, then compare two Landsat images over Brescia.",
       "guide.cta.action": "Open the guide",
       "trial.feedback.title": "First trial",
-      "trial.feedback.placeholder": "How did the first map go?",
+      "trial.feedback.placeholder": "Did you get the expected result? Include your operating system and where you got stuck.",
 
       "closing.title": "Try Strata today.",
       "closing.demo": "Book a demo",
@@ -349,24 +323,15 @@
   };
 
   function detectLanguage() {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored && translations[stored]) return stored;
-    const browser = (navigator.language || "it").slice(0, 2).toLowerCase();
-    return translations[browser] ? browser : "it";
-  }
-
-  function detectPlatform() {
-    const ua = navigator.userAgent.toLowerCase();
-    const platform = (navigator.platform || "").toLowerCase();
-
-    if (/mac|darwin|iphone|ipad/.test(`${platform} ${ua}`)) return "macos";
-    if (/win/.test(`${platform} ${ua}`)) return "windows";
-    if (/linux/.test(`${platform} ${ua}`) && !/android/.test(ua)) return "linux";
-    return null;
+    try {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      if (stored === "en" || stored === "it") return stored;
+    } catch { /* Storage is optional. */ }
+    return navigator.language?.toLowerCase().startsWith("it") ? "it" : "en";
   }
 
   let currentLang = detectLanguage();
-  let currentPlatform = detectPlatform();
+  const currentPlatform = window.STRATA_DOWNLOADS?.detected;
   let latestCompleteRelease = null;
 
   function translate(key, replacements = {}) {
@@ -443,35 +408,10 @@
 
     document.querySelectorAll("[data-hero-download]").forEach((link) => {
       link.textContent = label;
-      if (platform) link.setAttribute("data-download-asset", platform);
-      else link.removeAttribute("data-download-asset");
-    });
-
-    document.querySelectorAll("[data-download-follow-platform]").forEach((link) => {
-      if (platform) link.setAttribute("data-download-asset", platform);
-      else link.removeAttribute("data-download-asset");
-    });
-  }
-
-  function pointDownloadLinksAtGate() {
-    document.querySelectorAll("a[data-download-asset]").forEach((link) => {
-      const platform = link.getAttribute("data-download-asset");
-      const from = link.getAttribute("data-download-from") || "home";
-      const url = new URL(link.getAttribute("href") || "./scarica.html", window.location.href);
-      url.searchParams.set("from", from);
-      if (platform) url.searchParams.set("os", platform);
-      else url.searchParams.delete("os");
-      link.href = url.href;
     });
   }
 
   function updateDownloadReleaseUi() {
-    const releaseUrl = latestCompleteRelease?.html_url || RELEASES_URL;
-
-    document.querySelectorAll("[data-release-link]").forEach((link) => {
-      link.setAttribute("href", releaseUrl);
-    });
-
     document.querySelectorAll("[data-download-file]").forEach((el) => {
       const platform = el.getAttribute("data-download-file");
       const asset = latestCompleteRelease?.requiredAssets?.[platform];
@@ -487,12 +427,12 @@
     });
 
     updateHeroDownloadButtons();
-    pointDownloadLinksAtGate();
   }
 
-  async function initDownloadReleaseLinks() {
+  async function fetchRelease() {
     try {
       const response = await fetch(RELEASES_API_URL, {
+        signal: AbortSignal.timeout(6000),
         headers: { Accept: "application/vnd.github+json" },
       });
 
@@ -500,11 +440,14 @@
         throw new Error(`GitHub releases request failed: ${response.status}`);
       }
 
-      latestCompleteRelease = findLatestCompleteRelease(await response.json());
+      return findLatestCompleteRelease(await response.json());
     } catch (_error) {
-      latestCompleteRelease = null;
+      return null;
     }
+  }
 
+  async function initDownloadReleaseLinks() {
+    latestCompleteRelease = await fetchRelease();
     updateDownloadReleaseUi();
     if (window.STRATA_THEME) window.STRATA_THEME.syncButtons();
   }
@@ -572,14 +515,14 @@
   function setLanguage(lang) {
     if (!translations[lang]) return;
     currentLang = lang;
-    localStorage.setItem(STORAGE_KEY, lang);
+    try { localStorage.setItem(STORAGE_KEY, lang); } catch { /* Session only. */ }
     applyTranslations(lang);
     document.dispatchEvent(new CustomEvent("strata:langchange", { detail: { lang } }));
   }
 
   document.addEventListener("DOMContentLoaded", () => {
     applyTranslations(currentLang);
-    initDownloadReleaseLinks();
+    if (document.querySelector("[data-release-status], [data-download-file]")) initDownloadReleaseLinks();
 
     document.querySelectorAll("[data-lang]").forEach((btn) => {
       btn.addEventListener("click", () => setLanguage(btn.getAttribute("data-lang")));
@@ -604,6 +547,6 @@
     });
   });
 
-  window.STRATA_I18N = { setLanguage, RELEASES_URL, RELEASES_API_URL, findLatestCompleteRelease, detectPlatform };
+  window.STRATA_I18N = { setLanguage, RELEASES_URL, RELEASES_API_URL, findLatestCompleteRelease, fetchRelease };
   window.STRATA_TRANSLATIONS = translations;
 })();

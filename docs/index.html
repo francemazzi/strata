@@ -6,17 +6,17 @@
   <meta name="description" data-i18n-content="meta.description" content="Strata è un GIS desktop open source basato su QGIS, con un assistente AI integrato. Scaricalo per macOS, Windows o Linux e prova le guide con dati di esempio.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://getstrata.org/">
-  <meta property="og:title" content="Strata | GIS open source basato su QGIS">
+  <meta property="og:title" content="Strata | GIS desktop open source con AI basato su QGIS">
   <meta property="og:description" content="Strata è un GIS desktop open source basato su QGIS, con un assistente AI integrato. Scaricalo per macOS, Windows o Linux e prova le guide con dati di esempio.">
   <meta property="og:image" content="https://getstrata.org/assets/og-share.jpg?v=20260713">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="it_IT">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Strata | GIS open source basato su QGIS">
+  <meta name="twitter:title" content="Strata | GIS desktop open source con AI basato su QGIS">
   <meta name="twitter:description" content="Strata è un GIS desktop open source basato su QGIS, con un assistente AI integrato. Scaricalo per macOS, Windows o Linux e prova le guide con dati di esempio.">
   <meta name="twitter:image" content="https://getstrata.org/assets/og-share.jpg?v=20260713">
-  <title data-i18n="meta.title">Strata | GIS open source basato su QGIS</title>
+  <title data-i18n="meta.title">Strata | GIS desktop open source con AI basato su QGIS</title>
   <script>(function(){var t='dark';try{var m=document.cookie.match(/(?:^|; )strata-theme=([^;]*)/);if(m)t=decodeURIComponent(m[1]);else t=localStorage.getItem('strata-theme')||'dark';}catch(e){}t=t==='light'?'light':'dark';var r=document.documentElement;r.classList.remove('light','dark');r.classList.add(t);r.style.colorScheme=t;})();</script>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.2.5/400.css">
@@ -24,10 +24,10 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.2.5/600.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-sans@5.2.5/700.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/geist-mono@5.2.5/400.css">
-  <link rel="stylesheet" href="./css/style.css?v=20261212a">
+  <link rel="stylesheet" href="./css/style.css?v=20261215a">
   <link rel="icon" href="./assets/app-icon.png" type="image/png">
-  <link rel="preload" href="./assets/demo-hero-poster.webp?v=20260713b" as="image" type="image/webp">
-  <link rel="stylesheet" href="./css/analytics.css">
+  <link rel="canonical" href="https://getstrata.org/">
+  <link rel="stylesheet" href="./css/analytics.css?v=20261215a">
 </head>
 <body>
 
@@ -52,51 +52,67 @@
     </div>
   </nav>
 
+  <main>
   <section class="hero">
     <div class="container hero-inner">
       <div class="hero-content">
-        <h1 data-i18n="hero.title">Il GIS con AI, basato su QGIS.</h1>
-        <p class="hero-subtitle" data-i18n="hero.subtitle">
-          Apri un progetto QGIS e chiedi all’assistente di analizzare i layer o creare una mappa. Usa un modello locale, una tua chiave API o Strata Cloud.
-        </p>
+        <p class="map-label" data-i18n="hero.kicker">Strata Desktop · Open source</p>
+        <h1 data-i18n="hero.title">Il GIS basato su QGIS con AI integrata</h1>
+        <p class="hero-subtitle" data-i18n="hero.subtitle">Analizza i tuoi layer con una richiesta in italiano. Prova con due punti e misura l’area in comune tra due buffer di 100 metri.</p>
         <div class="hero-cta">
-          <a
-            href="./scarica.html?from=home"
-            class="btn btn-primary btn-lg"
-            data-hero-download
-            data-download-from="home"
-            data-i18n="hero.ctaPrimary"
-          >Scarica per macOS</a>
-          <a href="https://github.com/francemazzi/strata" class="btn btn-secondary btn-lg">
-            <span aria-hidden="true">☆</span>
-            <span data-i18n="hero.ctaStar">Metti una stella su GitHub</span>
-          </a>
+          <a href="./scarica.html?from=home" class="btn btn-primary btn-lg" data-hero-download data-download-from="home" data-placement="hero" data-i18n="hero.ctaPrimary">Scarica Strata</a>
+          <a href="./prima-prova.html" class="btn btn-secondary btn-lg" data-i18n="hero.ctaTrial">Apri l’esempio →</a>
         </div>
-        <p class="download-status hero-release-status" data-release-status data-i18n="download.status.fallback">Releases GitHub</p>
         <div class="hero-links">
-          <a href="mailto:francemazzi@gmail.com?subject=Strata%20Enterprise" class="text-link" data-i18n="hero.linkEnterprise">Enterprise</a>
+          <a href="#download" class="text-link" data-i18n="hero.systems">macOS, Windows e Linux</a>
           <span class="hero-links-sep" aria-hidden="true">·</span>
-          <a href="#demo" class="text-link" data-i18n="hero.linkDemo">Vedi demo</a>
-          <span class="hero-links-sep" aria-hidden="true">·</span>
-          <a href="https://app.getstrata.org/registrati" class="text-link" data-i18n="hero.linkCloud">Strata Cloud</a>
+          <span class="download-status" data-release-status data-i18n="download.status.fallback">Release GitHub</span>
         </div>
       </div>
 
-      <figure class="hero-visual">
-        <video
-          id="hero-demo-video"
-          class="hero-visual-media"
-          data-webm-src="./assets/demo-hero.webm?v=20260713b"
-          poster="./assets/demo-hero-poster.webp?v=20260713b"
-          width="1280"
-          height="720"
-          muted
-          loop
-          playsinline
-          preload="none"
-          data-i18n-aria-label="hero.demo.alt"
-          aria-label="Demo Strata: agente AI per analisi GIS"
-        ></video>
+      <figure class="buffer-preview" data-mode="separate">
+        <figcaption class="map-label" data-i18n="preview.title">Anteprima · Buffer di 100 m</figcaption>
+        <svg viewBox="0 0 480 292" role="img" aria-labelledby="preview-title">
+          <title id="preview-title" data-i18n="preview.alt">Due cerchi di raggio 100 m con i centri distanti 150 m</title>
+          <defs>
+            <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+              <path d="M32 0H0V32" fill="none" stroke="currentColor" opacity=".16"/>
+            </pattern>
+            <path id="contour" d="M-42 146C112 160 45 38 181 49S259 -34 310 -45"/>
+            <g id="relief" fill="none" stroke="currentColor" opacity=".17">
+              <use href="#contour"/><use href="#contour" x="-13" y="-13"/>
+              <use href="#contour" x="-26" y="-26"/><use href="#contour" x="-39" y="-39"/>
+              <use href="#contour" x="-52" y="-52"/><use href="#contour" x="13" y="13"/>
+              <use href="#contour" x="26" y="26"/>
+            </g>
+          </defs>
+          <path fill="url(#grid)" d="M0 0H480V292H0Z"/>
+          <use href="#relief"/><use href="#relief" transform="rotate(180 240 146)"/>
+          <g class="separate-areas" fill-opacity=".29" stroke-width="1.8">
+            <circle cx="165" cy="134" r="100" fill="#58c5b6" stroke="#64d8ca"/>
+            <circle cx="315" cy="134" r="100" fill="#ffaa5e" stroke="#ffaa5e"/>
+          </g>
+          <path class="merged-area" d="M240 67.856A100 100 0 1 0 240 200.144A100 100 0 1 0 240 67.856Z" fill="#58c5b6" fill-opacity=".29" stroke="#64d8ca" stroke-width="1.8"/>
+          <g stroke="currentColor" fill="none">
+            <path d="M65 134H165M65 129V139M165 249V259M315 249V259M165 254H315"/>
+            <path d="M165 134V246M315 134V246" stroke-dasharray="3 5" opacity=".6"/>
+          </g>
+          <g fill="currentColor" text-anchor="middle" font-size="15">
+            <circle cx="165" cy="134" r="4"/><circle cx="315" cy="134" r="4"/>
+            <text x="165" y="116">P1</text><text x="315" y="116">P2</text>
+            <text x="108" y="124" font-size="13">100 m</text><text x="240" y="275">150 m</text>
+          </g>
+        </svg>
+        <div class="map-result">
+          <div class="map-switch">
+            <button type="button" data-map-mode="separate" aria-pressed="true" data-i18n="preview.separate">Separati</button>
+            <button type="button" data-map-mode="merged" aria-pressed="false" data-i18n="preview.merged">Uniti</button>
+          </div>
+          <output aria-live="polite">
+            <span data-i18n="preview.sum">62.806,62 m²</span>
+            <span data-i18n="preview.union" hidden>58.279,34 m²</span>
+          </output>
+        </div>
       </figure>
     </div>
   </section>
@@ -105,11 +121,11 @@
     <div class="container">
       <h2 class="section-title section-title-center" data-i18n="download.title">Scarica Strata</h2>
       <p class="section-subtitle section-subtitle-center" data-i18n="download.subtitle">
-        macOS, Windows e Linux. Binari da GitHub Releases.
+        Scegli il pacchetto per il tuo computer. Poi apri la guida con i dati pronti.
       </p>
 
       <div class="download-grid download-grid-compact">
-        <a class="download-card download-card-compact" href="./scarica.html?from=home&os=macos" data-download-asset="macos" data-download-from="home">
+        <a class="download-card download-card-compact" href="./scarica.html?from=home&amp;os=macos" data-download-asset="macos" data-download-from="home" data-placement="os_list">
           <svg class="os-mark" viewBox="0 0 24 24" aria-hidden="true">
             <path fill="currentColor" d="M16.37 12.65c.03 2.86 2.5 3.81 2.53 3.83-.02.07-.4 1.36-1.31 2.69-.79 1.15-1.61 2.3-2.9 2.32-1.27.03-1.68-.75-3.13-.75s-1.91.73-3.11.78c-1.25.05-2.2-1.24-3-2.38-1.63-2.35-2.88-6.64-1.2-9.54.83-1.44 2.32-2.35 3.93-2.38 1.23-.02 2.39.83 3.13.83.74 0 2.12-1.02 3.57-.87.61.03 2.32.25 3.42 1.85-.09.05-2.04 1.19-2.02 3.62zM14.7 6.4c.66-.8 1.1-1.91.98-3.02-1 .04-2.2.66-2.91 1.5-.64.74-1.2 1.92-1.05 3.05 1.11.09 2.25-.56 2.98-1.53z"/>
           </svg>
@@ -117,7 +133,7 @@
           <p class="download-file" data-download-file="macos" data-i18n="download.macos.file">File .dmg</p>
         </a>
 
-        <a class="download-card download-card-compact" href="./scarica.html?from=home&os=windows" data-download-asset="windows" data-download-from="home">
+        <a class="download-card download-card-compact" href="./scarica.html?from=home&amp;os=windows" data-download-asset="windows" data-download-from="home" data-placement="os_list">
           <svg class="os-mark" viewBox="0 0 24 24" aria-hidden="true">
             <path fill="currentColor" d="M3 5.1 10.2 4.1v7.2H3V5.1zm8-.1L21 3.4v7.9h-10V5zm-8 7.6h7.2v7.4L3 18.8v-6.2zm8 .1H21V21l-10-1.5v-6.8z"/>
           </svg>
@@ -125,7 +141,7 @@
           <p class="download-file" data-download-file="windows" data-i18n="download.windows.file">File -win64.exe</p>
         </a>
 
-        <a class="download-card download-card-compact" href="./scarica.html?from=home&os=linux" data-download-asset="linux" data-download-from="home">
+        <a class="download-card download-card-compact" href="./scarica.html?from=home&amp;os=linux" data-download-asset="linux" data-download-from="home" data-placement="os_list">
           <svg class="os-mark" viewBox="0 0 48 48" aria-hidden="true">
             <path fill="currentColor" d="M24 4.5c-6.8 4.8-11 12.4-11 20.2 0 2.1.3 4.1 1 6C9.8 32.8 7.5 36.2 7.5 40c0 4.6 4.3 7.5 9.6 7.5h13.8c5.3 0 9.6-2.9 9.6-7.5 0-3.8-2.3-7.2-6.5-9.3.7-1.9 1-3.9 1-6 0-7.8-4.2-15.4-11-20.2z"/>
             <path fill="var(--bg-card)" d="M24 23.5c-4 3-6 6.2-6 9.8 0 3 2.4 5 6 5s6-2 6-5c0-3.6-2-6.8-6-9.8z"/>
@@ -138,7 +154,35 @@
         </a>
       </div>
       <p class="download-all">
-        <a href="https://github.com/francemazzi/strata/releases" class="text-link" data-release-link data-i18n="download.allReleases">Tutte le release su GitHub →</a>
+        <a href="./prima-prova.html" class="text-link text-link-accent" data-i18n="guide.cta.action">Apri la guida</a>
+        <span aria-hidden="true"> · </span>
+        <a href="https://github.com/francemazzi/strata/releases" class="text-link" data-i18n="download.allReleases">Tutte le release su GitHub →</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="esempi" aria-labelledby="esempi-titolo">
+    <div class="container">
+      <h2 class="section-title" id="esempi-titolo" data-i18n="examples.title">Prova Strata con dati di esempio</h2>
+      <p class="section-subtitle" data-i18n="examples.subtitle">Scarica i dati, segui la procedura e confronta il tuo risultato con quello della guida.</p>
+      <div class="blog-list guide-grid">
+        <a class="blog-card" href="./prima-prova.html#buffer">
+          <h3 data-i18n="examples.buffer.title">Crea un buffer di 100 metri</h3>
+          <p data-i18n="examples.buffer.body">Parti da due punti e misura l’area coperta, contando una sola volta la sovrapposizione.</p>
+        </a>
+        <a class="blog-card" href="./prima-prova.html#ndvi">
+          <h3 data-i18n="examples.ndvi.title">Confronta l’NDVI di due date</h3>
+          <p data-i18n="examples.ndvi.body">Usa due ritagli Landsat su Brescia e riproduci la mappa della differenza.</p>
+        </a>
+        <a class="blog-card" href="./blog/qgis-ai-locale.html">
+          <h3 data-i18n="examples.ollama.title">Prova l’AI locale con Ollama</h3>
+          <p data-i18n="examples.ollama.body">Classifica 12 record di uso del suolo e verifica il risultato con la rete disattivata.</p>
+        </a>
+      </div>
+      <p class="download-all">
+        <a href="./blog/buffer-qgis-metri.html" class="text-link" data-i18n="examples.vector">Buffer in QGIS</a> ·
+        <a href="./blog/ndvi-qgis-brescia.html" class="text-link" data-i18n="examples.raster">NDVI con Landsat</a> ·
+        <a href="./blog/modellatore-qgis-ai.html" class="text-link" data-i18n="examples.model">Automazione con il Modellatore QGIS</a>
       </p>
     </div>
   </section>
@@ -148,39 +192,11 @@
       <span class="section-label" data-i18n="demo.label">Demo</span>
       <h2 class="section-title" data-i18n="demo.title">Vedilo in azione</h2>
       <p class="section-subtitle" data-i18n="demo.desc">
-        Chiedi in linguaggio naturale, ispeziona layer, esegue e mostra il risultato accanto alla mappa.
+        Guarda come l’assistente cerca dati geografici e li aggiunge al progetto.
       </p>
-      <figure class="demo-single">
-        <img
-          loading="lazy"
-          src="./assets/strata-plan-mode.png"
-          alt="Strata Plan mode"
-          width="1024"
-          height="775"
-          data-i18n-alt="demo.plan.alt"
-        >
-      </figure>
-    </div>
-  </section>
-
-  <section class="section" id="esempi" aria-labelledby="esempi-titolo">
-    <div class="container">
-      <h2 class="section-title" id="esempi-titolo" data-i18n="examples.title">Prova Strata con dati di esempio</h2>
-      <p class="section-subtitle" data-i18n="examples.subtitle">Scarica i dati, segui la procedura e confronta il tuo risultato con quello della guida.</p>
-      <div class="blog-list guide-grid">
-        <a class="blog-card" href="./blog/buffer-qgis-metri.html">
-          <h3 data-i18n="examples.buffer.title">Crea un buffer di 100 metri</h3>
-          <p data-i18n="examples.buffer.body">Parti da due punti e misura l’area coperta, contando una sola volta la sovrapposizione.</p>
-        </a>
-        <a class="blog-card" href="./blog/ndvi-qgis-brescia.html">
-          <h3 data-i18n="examples.ndvi.title">Confronta l’NDVI di due date</h3>
-          <p data-i18n="examples.ndvi.body">Usa due ritagli Landsat su Brescia e riproduci la mappa della differenza.</p>
-        </a>
-        <a class="blog-card" href="./blog/qgis-ai-locale.html">
-          <h3 data-i18n="examples.ollama.title">Prova l’AI locale con Ollama</h3>
-          <p data-i18n="examples.ollama.body">Classifica 12 record di uso del suolo e verifica il risultato con la rete disattivata.</p>
-        </a>
-      </div>
+      <video class="demo-single" controls muted playsinline preload="none" width="1280" height="720"
+        poster="./assets/demo-hero-poster.webp?v=20260713b" src="./assets/demo-hero.webm?v=20260713b"
+        data-i18n-aria-label="hero.demo.alt" aria-label="Demo Strata"></video>
     </div>
   </section>
 
@@ -193,7 +209,7 @@
       <div class="theater-grid">
         <article class="theater-card">
           <h3 data-i18n="theater.1.title">L’agente lavora dove lavori tu</h3>
-          <p data-i18n="theater.1.body">Apri il progetto in Strata. L’agente usa layer, strumenti e cloud come faresti tu, anche sulle parti più noiose.</p>
+          <p data-i18n="theater.1.body">L’agente legge i layer del progetto e usa gli strumenti di elaborazione di QGIS.</p>
           <div class="feature-card-stage" data-theater-stage="map">
             <div class="mini-map">
               <div class="mini-map-fill">
@@ -267,25 +283,20 @@
 
   <section class="vibe-section" id="privacy">
     <div class="container">
-      <span class="section-label" data-i18n="privacy.label">Sicurezza e privacy</span>
-      <h2 class="vibe-section-title" data-i18n="privacy.title">I tuoi dati, le tue regole</h2>
-      <div class="vibe-steps">
-        <article class="vibe-step">
-          <h3 data-i18n="privacy.1.title">Il modello è tuo</h3>
-          <p data-i18n="privacy.1.desc">Open source: un modello locale oppure una chiave che hai già. Il cloud resta un'alternativa.</p>
+      <span class="section-label" id="plans" data-i18n="privacy.label">Installazione</span>
+      <h2 class="vibe-section-title" data-i18n="privacy.title">Come usare Strata</h2>
+      <div class="features-grid">
+        <article class="feature-card">
+          <h3 data-i18n="privacy.open">Sul tuo computer</h3>
+          <p data-i18n="privacy.local">Strata Desktop è gratuito e open source. Per l’assistente puoi scegliere un modello locale con Ollama o usare la tua chiave API.</p>
+          <a href="./prima-prova.html" class="text-link text-link-accent" data-i18n="privacy.setup">Configura l’assistente →</a>
         </article>
-        <article class="vibe-step">
-          <h3 data-i18n="privacy.2.title">Isolamento dei dati</h3>
-          <p data-i18n="privacy.2.desc">Layer e documenti indicizzati su database cifrati interni.</p>
-        </article>
-        <article class="vibe-step">
-          <h3 data-i18n="privacy.3.title">Enterprise on-premise</h3>
-          <p data-i18n="privacy.3.desc">Zero egress, audit completo, pieno controllo per dati sensibili.</p>
+        <article class="feature-card">
+          <h3 data-i18n="privacy.partner">Con un partner</h3>
+          <p data-i18n="privacy.managed">Per il tuo ufficio puoi valutare con un partner l’installazione sulla tua infrastruttura, la scelta dei modelli e la gestione degli aggiornamenti.</p>
+          <button type="button" class="partner-contact" data-open-scrivici data-i18n="privacy.contact">Parliamo della tua installazione →</button>
         </article>
       </div>
-      <p class="privacy-enterprise">
-        <a href="mailto:francemazzi@gmail.com?subject=Strata%20Enterprise" class="text-link" data-i18n="privacy.enterprise">Contatta le vendite Enterprise →</a>
-      </p>
     </div>
   </section>
 
@@ -332,40 +343,6 @@
     </div>
   </section>
 
-  <section class="section section-muted" id="plans">
-    <div class="container">
-      <span class="section-label" data-i18n="plans.label">Piani</span>
-      <h2 class="section-title" data-i18n="plans.title">Scegli come adottare Strata</h2>
-
-      <div class="features-grid plans-grid">
-        <article class="feature-card">
-          <div class="feature-number" data-i18n="plans.open.badge">OS</div>
-          <h3 data-i18n="plans.open.title">Open source, il tuo modello</h3>
-          <p data-i18n="plans.open.desc">Scarichi Strata e usi un modello locale o una chiave tua. L'account cloud non serve per la prima prova.</p>
-        </article>
-
-        <article class="feature-card">
-          <h3 data-i18n="plans.credits.title">Crediti Strata Cloud</h3>
-          <p data-i18n="plans.credits.desc">Strata Desktop è gratuito. Prova l’AI Cloud con 1.000 crediti alla registrazione. Ricarica 20.000 crediti per 20 €, con pagamento una tantum e senza rinnovo automatico.</p>
-          <a href="https://app.getstrata.org/account/crediti?checkout=1" class="text-link text-link-accent" data-i18n="plans.credits.cta">Ricarica crediti →</a>
-        </article>
-
-        <article class="feature-card">
-          <div class="feature-number" data-i18n="plans.team.badge">Team</div>
-          <h3 data-i18n="plans.team.title">Cloud Team</h3>
-          <p data-i18n="plans.team.desc">Contesto condiviso del team, indicizzato in Strata Cloud.</p>
-          <a href="https://app.getstrata.org" class="text-link text-link-accent" data-i18n="plans.team.cta">Accedi alla Strata Cloud →</a>
-        </article>
-
-        <article class="feature-card">
-          <div class="feature-number" data-i18n="plans.enterprise.badge">Ent.</div>
-          <h3 data-i18n="plans.enterprise.title">Enterprise</h3>
-          <p data-i18n="plans.enterprise.desc">On-premise con LLM locali. Zero egress, pieno controllo.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
   <section class="section section-closing">
     <div class="container closing-inner">
       <h2 class="section-title section-title-center" data-i18n="closing.title">Prova Strata oggi.</h2>
@@ -374,9 +351,9 @@
           href="./scarica.html?from=home"
           class="btn btn-primary btn-lg"
           data-hero-download
-          data-download-from="home"
-            data-i18n="hero.ctaPrimary"
-        >Scarica per macOS</a>
+          data-download-from="home" data-placement="closing"
+          data-i18n="hero.ctaPrimary"
+        >Scarica Strata</a>
       </div>
       <p class="closing-links">
         <a href="https://app.getstrata.org" class="text-link" data-i18n="nav.login">Accedi</a>
@@ -386,6 +363,7 @@
     </div>
   </section>
 
+  </main>
   <footer class="footer">
     <div class="container footer-minimal">
       <nav class="footer-links" aria-label="Footer">
@@ -393,7 +371,7 @@
         <a href="./blog/" data-i18n="nav.blog">Blog</a>
         <a href="./skills.html" data-i18n="nav.gallery">Skill gallery</a>
         <a href="https://github.com/francemazzi/strata" data-i18n="footer.github">GitHub</a>
-        <a href="./scarica.html?from=home" data-download-follow-platform data-download-from="home" data-i18n="nav.download">Download</a>
+        <a href="./scarica.html?from=home" data-download-follow-platform data-download-from="home" data-placement="footer" data-i18n="nav.download">Download</a>
         <button type="button" data-open-scrivici data-i18n="nav.scrivici">Scrivici</button>
         <a href="https://app.getstrata.org" data-i18n="nav.login">Accedi</a>
       </nav>
@@ -401,11 +379,12 @@
     </div>
   </footer>
 
+  <script src="./js/downloads.js?v=20261215a"></script>
   <script src="./js/theme.js?v=20260915c"></script>
-  <script src="./js/i18n.js?v=20261212a"></script>
-  <script src="./js/hero-video.js?v=20260713b"></script>
+  <script src="./js/i18n.js?v=20261215a"></script>
+  <script src="./js/buffer-preview.js?v=20261215a"></script>
   <script src="./js/agent-theater.js?v=20260915e"></script>
-  <script src="./js/scrivici.js?v=20261209a"></script>
-  <script defer src="./js/analytics.js"></script>
+  <script src="./js/scrivici.js?v=20261215a"></script>
+  <script defer src="./js/analytics.js?v=20261215a"></script>
 </body>
 </html>

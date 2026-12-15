@@ -220,6 +220,9 @@
           });
           if (!response.ok && response.status !== 204) throw new Error(String(response.status));
           form.hidden = true;
+          if (form.dataset.feedbackSource === "first-trial" && response.status !== 204) {
+            document.dispatchEvent(new Event("strata:trial-sent"));
+          }
           const success = form.parentElement?.querySelector("[data-feedback-success]");
           if (success) success.hidden = false;
         } catch (_caught) {

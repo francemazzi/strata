@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Installa Strata, scegli il tuo modello e ottieni la prima mappa NDVI su due scene Landsat a Brescia.">
+  <meta name="description" content="Scarica Strata, apri due punti in un GeoPackage e crea buffer di 100 m. Confronta il risultato e prova l’NDVI con le immagini Landsat incluse.">
+  <link rel="canonical" href="https://getstrata.org/prima-prova.html">
   <meta property="og:title" content="Installa Strata e fai la prima prova">
   <meta property="og:url" content="https://getstrata.org/prima-prova.html">
   <title>Installa Strata e fai la prima prova</title>
   <script>(function(){var t='dark';try{var m=document.cookie.match(/(?:^|; )strata-theme=([^;]*)/);if(m)t=decodeURIComponent(m[1]);else t=localStorage.getItem('strata-theme')||'dark';}catch(e){}t=t==='light'?'light':'dark';var r=document.documentElement;r.classList.remove('light','dark');r.classList.add(t);r.style.colorScheme=t;})();</script>
-  <link rel="stylesheet" href="./css/style.css?v=20261209a">
+  <link rel="stylesheet" href="./css/style.css?v=20261215a">
   <link rel="icon" href="./assets/app-icon.png" type="image/png">
-  <link rel="stylesheet" href="./css/analytics.css">
+  <link rel="stylesheet" href="./css/analytics.css?v=20261215a">
 </head>
 <body>
   <nav class="navbar" aria-label="Main navigation">
@@ -33,109 +34,92 @@
   </nav>
 
   <main class="page-main">
-    <div class="container">
+    <div class="container trial">
       <div class="prose" data-lang-block="it">
-        <p class="page-kicker">Guida</p>
-        <h1>Installa Strata e fai la prima prova</h1>
-        <p>Open source: usi il tuo modello. Questa guida arriva a una mappa NDVI su Brescia, con due scene Landsat Collection 2 Level-2. Il caso del bacino, che in live chiedeva GRASS, resta fuori: qui il calcolo è l'NDVI nel calcolatore raster.</p>
-
-        <h2>1. Installa</h2>
-        <ul>
-          <li><strong>macOS.</strong> Apri il <code>.dmg</code>, firma e notarizzazione già sulla build universale, e trascina Strata in Applicazioni.</li>
-          <li><strong>Windows.</strong> Lancia l'installer <code>-win64.exe</code>, firmato Authenticode. Su Windows 11, SmartScreen può ancora mostrare un avviso di reputazione.</li>
-          <li><strong>Linux.</strong> <code>chmod +x Strata-*.AppImage</code> e avvia il file. Serve glibc 2.35 o successivo, e FUSE. Va su Ubuntu 22.04+, Fedora 38+, Debian 12+ e Arch.</li>
-        </ul>
-
-        <h2>2. Scegli il tuo modello</h2>
-        <ol>
-          <li>Apri Strata. Menu <strong>View → Panels → Strata Assistant</strong>, poi l'ingranaggio in alto a destra nel pannello.</li>
-          <li>Per un modello locale, avvia tu Ollama. Strata non lo installa, non lo avvia e non scarica modelli. Con il server acceso, il menu del modello mostra <strong>Ollama (local)</strong> e i modelli che supportano il tool calling. Scegli il più capace che la macchina regge. I modelli locali sono più lenti e meno affidabili, nel tool calling, di quelli remoti.</li>
-          <li>Se hai già una chiave, configurala lì: OpenAI, OpenRouter, Anthropic, oppure l'accesso Codex/ChatGPT.</li>
-          <li>Strata Cloud, con account e crediti, è l'alternativa quando non vuoi gestire una chiave.</li>
-        </ol>
-
-        <h2>3. La prima mappa: NDVI a Brescia</h2>
-        <p>La mappa è la differenza di NDVI tra due date. <code>NDVI = (NIR − RED) / (NIR + RED)</code>. Per Landsat 8/9, RED è <code>SR_B4</code> e NIR è <code>SR_B5</code>, dopo <code>SR = DN × 0.0000275 − 0.2</code>.</p>
-        <p>Scarica due scene Collection 2 Level-2 della stessa tile, due date, area di Brescia, da <a href="https://earthexplorer.usgs.gov/" target="_blank" rel="noopener noreferrer">USGS EarthExplorer</a>. Tieni <code>SR_B4</code>, <code>SR_B5</code> e la QA. Scala e maschera sono quelle USGS: <a href="https://www.usgs.gov/faqs/how-do-i-use-a-scale-factor-landsat-level-2-science-products" target="_blank" rel="noopener noreferrer">fattori Level-2</a>, <a href="https://www.usgs.gov/landsat-missions/landsat-collection-2-quality-assessment-bands" target="_blank" rel="noopener noreferrer">bande QA</a>. Apri un progetto vuoto, carica le bande, incolla il prompt.</p>
-        <pre class="prompt" id="ndvi-prompt-it">Nel progetto ci sono due scene Landsat Collection 2 Level-2 della stessa tile, due date diverse, che coprono Brescia. Per Landsat 8/9 il rosso è SR_B4 e il vicino infrarosso è SR_B5.
-
-Prima dell'NDVI:
-1. Leggi il nome della scena e, se c'è, il file MTL. Conferma sensore, Collection 2 e Level-2. Non dedurlo solo dalla presenza di una banda.
-2. Porta la riflettanza superficiale ai valori fisici con i fattori USGS: SR = DN × 0.0000275 − 0.2.
-3. Escludi riempimento, nube, ombra di nube e pixel saturi con la banda QA. Il DN 0 non è un'osservazione valida.
-
-Calcola NDVI = (NIR − RED) / (NIR + RED) per ciascuna data, poi un raster differenza (data più recente meno data precedente).
-
-Fermati e non consegnare se l'NDVI valido di una delle due date esce da [-1, 1]. Non mascherare l'errore con un clamp: di solito sono scala, banda o NoData sbagliati.
-
-Lascia nel progetto i layer intermedi con un nome esplicito (riflettanza scalata, maschera QA, NDVI di ciascuna data, differenza) e scrivi minimo, massimo e media dell'NDVI valido di ciascuna data.</pre>
-        <p><button type="button" class="btn btn-secondary" data-copy-prompt="ndvi-prompt-it" data-copied-label="Copiato" data-copy-failed="Copia il testo a mano">Copia il prompt</button></p>
-        <p>Il caso per intero, con i due controlli spiegati, è nell'articolo <a href="./blog/ndvi-qgis-brescia.html">NDVI con QGIS a Brescia</a>.</p>
-        <ol>
-          <li>L'NDVI valido di ciascuna data sta in [-1, 1]. Se esce, fermati. La differenza può stare in [-2, 2].</li>
-          <li>Confronta qualche pixel alto e qualche pixel basso con un'ortofoto dello stesso posto.</li>
-        </ol>
+        <p class="page-kicker">Prima prova · Strata Desktop</p>
+        <h1>Due punti e un buffer di 100 m</h1>
+        <p>Quanta superficie coprono due cerchi che si sovrappongono? Parti dai dati pronti e chiedi a Strata di misurare l’area comune.</p>
+        <p><a href="#buffer">Vai ai due punti</a> · <a href="#ndvi">Seconda prova con NDVI</a></p>
       </div>
-
       <div class="prose" data-lang-block="en" hidden>
-        <p class="page-kicker">Guide</p>
-        <h1>Install Strata and run the first trial</h1>
-        <p>Open source: you use your own model. This guide ends on an NDVI map over Brescia, from two Landsat Collection 2 Level-2 scenes. The watershed case from the live session needed GRASS, so it stays out: here the calculation is NDVI in the raster calculator.</p>
-
-        <h2>1. Install</h2>
-        <ul>
-          <li><strong>macOS.</strong> Open the <code>.dmg</code>. The universal build is signed and notarized. Drag Strata to Applications.</li>
-          <li><strong>Windows.</strong> Run the <code>-win64.exe</code> installer. It is Authenticode-signed. On Windows 11, SmartScreen can still show a reputation warning.</li>
-          <li><strong>Linux.</strong> <code>chmod +x Strata-*.AppImage</code>, then start the file. You need glibc 2.35 or newer, and FUSE. It runs on Ubuntu 22.04+, Fedora 38+, Debian 12+, and Arch.</li>
-        </ul>
-
-        <h2>2. Choose your model</h2>
-        <ol>
-          <li>Open Strata. Menu <strong>View → Panels → Strata Assistant</strong>, then the gear at the top right of the panel.</li>
-          <li>For a local model, start Ollama yourself. Strata does not install it, start it, or download models. While the server is running, the model menu shows <strong>Ollama (local)</strong> and the models that support tool calling. Pick the most capable one the machine can run. Local models are slower and less reliable at tool calling than remote ones.</li>
-          <li>If you already have a key, set it there: OpenAI, OpenRouter, Anthropic, or Codex/ChatGPT sign-in.</li>
-          <li>Strata Cloud, with an account and credits, is the alternative when you do not want to handle a key.</li>
-        </ol>
-
-        <h2>3. The first map: NDVI over Brescia</h2>
-        <p>The map is the NDVI difference between two dates. <code>NDVI = (NIR − RED) / (NIR + RED)</code>. For Landsat 8/9, RED is <code>SR_B4</code> and NIR is <code>SR_B5</code>, after <code>SR = DN × 0.0000275 − 0.2</code>.</p>
-        <p>Download two Collection 2 Level-2 scenes from the same tile, two dates, covering Brescia, from <a href="https://earthexplorer.usgs.gov/" target="_blank" rel="noopener noreferrer">USGS EarthExplorer</a>. Keep <code>SR_B4</code>, <code>SR_B5</code>, and the QA band. Scale and mask are the USGS ones: <a href="https://www.usgs.gov/faqs/how-do-i-use-a-scale-factor-landsat-level-2-science-products" target="_blank" rel="noopener noreferrer">Level-2 factors</a>, <a href="https://www.usgs.gov/landsat-missions/landsat-collection-2-quality-assessment-bands" target="_blank" rel="noopener noreferrer">QA bands</a>. Open an empty project, load the bands, paste the prompt.</p>
-        <pre class="prompt" id="ndvi-prompt-en">The project has two Landsat Collection 2 Level-2 scenes from the same tile, two different dates, covering Brescia. For Landsat 8/9, red is SR_B4 and near infrared is SR_B5.
-
-Before NDVI:
-1. Read the scene name and, if it is there, the MTL file. Confirm the sensor, Collection 2, and Level-2. Do not infer that from a band name alone.
-2. Convert surface reflectance to physical values with the USGS factors: SR = DN × 0.0000275 − 0.2.
-3. Exclude fill, cloud, cloud shadow, and saturated pixels with the QA band. DN 0 is not a valid observation.
-
-Compute NDVI = (NIR − RED) / (NIR + RED) for each date, then a difference raster (later date minus earlier date).
-
-Stop and do not deliver a result if the valid NDVI of either date leaves [-1, 1]. Do not hide that with a clamp: it usually means the scale, the band, or NoData is wrong.
-
-Keep the intermediate layers in the project under explicit names (scaled reflectance, QA mask, NDVI for each date, difference) and report the minimum, maximum, and mean of the valid NDVI for each date.</pre>
-        <p><button type="button" class="btn btn-secondary" data-copy-prompt="ndvi-prompt-en" data-copied-label="Copied" data-copy-failed="Copy the text by hand">Copy the prompt</button></p>
-        <p>The full case, with the two checks written out, is in <a href="./blog/ndvi-qgis-brescia.html">NDVI with QGIS over Brescia</a>.</p>
-        <ol>
-          <li>Valid NDVI for each date stays inside [-1, 1]. If it leaves that interval, stop. The difference may sit in [-2, 2].</li>
-          <li>Compare a few high pixels and a few low pixels with an orthophoto of the same place.</li>
-        </ol>
+        <p class="page-kicker">Getting started · Strata Desktop</p>
+        <h1>Two points and a 100 m buffer</h1>
+        <p>How much ground do two overlapping circles cover? Use the sample points and ask Strata to measure the area they share.</p>
+        <p><a href="#buffer">Skip to the points</a> · <a href="#ndvi">Try NDVI next</a></p>
       </div>
 
-      <section class="prose" aria-labelledby="guide-download">
-        <h2 id="guide-download" data-i18n="download.title">Scarica Strata</h2>
-        <div class="hero-cta">
-          <a href="./scarica.html?from=guide" class="btn btn-primary btn-lg" data-hero-download data-download-from="guide" data-i18n="hero.ctaPrimary">Scarica per macOS</a>
+      <section class="prose" id="guide-download">
+        <h2 data-lang-block="it">1. Scarica e installa Strata</h2>
+        <h2 data-lang-block="en" hidden>1. Download and install Strata</h2>
+        <div class="package-links">
+          <a href="./scarica.html?from=guide&amp;os=macos" data-download-asset="macos" data-download-from="guide" data-placement="guide_install">macOS · .dmg</a>
+          <a href="./scarica.html?from=guide&amp;os=windows" data-download-asset="windows" data-download-from="guide" data-placement="guide_install">Windows · .exe</a>
+          <a href="./scarica.html?from=guide&amp;os=linux" data-download-asset="linux" data-download-from="guide" data-placement="guide_install">Linux · .AppImage</a>
         </div>
-        <ul>
-          <li><a href="./scarica.html?from=guide&amp;os=macos" data-download-asset="macos" data-download-from="guide">macOS</a></li>
-          <li><a href="./scarica.html?from=guide&amp;os=windows" data-download-asset="windows" data-download-from="guide">Windows</a></li>
-          <li><a href="./scarica.html?from=guide&amp;os=linux" data-download-asset="linux" data-download-from="guide">Linux</a></li>
-        </ul>
+        <div data-lang-block="it">
+          <ul>
+            <li><strong>macOS</strong> · Apri il DMG e trascina Strata in Applicazioni.</li>
+            <li><strong>Windows</strong> · Esegui il programma di installazione <code>-win64.exe</code>.</li>
+            <li><strong>Linux</strong> · Nella cartella del file esegui <code>chmod +x Strata-*.AppImage</code> e avvia l’AppImage. Servono FUSE e glibc 2.35 o successiva.</li>
+          </ul>
+          <h2>2. Collega un modello AI</h2>
+          <p>Apri un progetto vuoto e vai su <strong>View → Panels → Strata Assistant</strong>. Apri le impostazioni con l’ingranaggio. Inserisci una tua chiave API oppure avvia Ollama sul computer e seleziona un modello che supporti le chiamate agli strumenti in <strong>Ollama (local)</strong>. <a href="./blog/qgis-ai-locale.html">Guida a Ollama con dati GIS</a>.</p>
+        </div>
+        <div data-lang-block="en" hidden>
+          <ul>
+            <li><strong>macOS</strong> · Open the DMG and drag Strata to Applications.</li>
+            <li><strong>Windows</strong> · Run the <code>-win64.exe</code> installer.</li>
+            <li><strong>Linux</strong> · Run <code>chmod +x Strata-*.AppImage</code> in the download folder, then open the AppImage. You’ll need FUSE and glibc 2.35 or later.</li>
+          </ul>
+          <h2>2. Connect an AI model</h2>
+          <p>Start an empty project and open <strong>View → Panels → Strata Assistant</strong>. Select the gear icon to add your own API key. To work locally, start Ollama on your computer, download a model that supports tool calling and select it under <strong>Ollama (local)</strong>.</p>
+        </div>
+      </section>
+
+      <section class="prose" id="buffer">
+        <div data-lang-block="it">
+          <h2>3. Apri i punti e copia il prompt</h2>
+          <p><a href="./assets/esempi/buffer-punti.gpkg" download>Scarica i due punti · GeoPackage</a>. Trascina il file in Strata e carica il layer <code>punti</code>. I punti distano 150 m. Incolla il prompt in modalità Piano e verifica i parametri prima di approvare.</p>
+          <pre class="prompt" id="buffer-prompt-it">Sul layer punti (EPSG:32632) crea buffer di 100 m con 32 segmenti per quadrante. Salva i due poligoni separati in buffer_distinti e la loro unione in buffer_dissolto. Calcola le aree planari totali in m² e la differenza tra i due totali. Lascia intatto il layer originale.</pre>
+          <button type="button" class="btn btn-secondary" data-copy-prompt="buffer-prompt-it" data-copied-label="Copiato" data-copy-failed="Seleziona e copia il testo">Copia il prompt</button>
+          <h2>4. Confronta le aree</h2>
+          <p>I due poligoni separati sommano circa 62.806,62 m². Uniti coprono 58.279,34 m². La differenza di <strong>4.527,28 m²</strong> è la parte contata due volte. Se i numeri cambiano, controlla il sistema di riferimento e i segmenti nel <a href="./blog/buffer-qgis-metri.html">procedimento QGIS</a>.</p>
+        </div>
+        <div data-lang-block="en" hidden>
+          <h2>3. Open the points and copy the prompt</h2>
+          <p><a href="./assets/esempi/buffer-punti.gpkg" download>Download the two points · GeoPackage</a>. Drag the file into Strata and load the <code>punti</code> layer. The points are 150 m apart. Paste the prompt in Plan mode and check the parameters before approving.</p>
+          <pre class="prompt" id="buffer-prompt-en">Use the punti layer (EPSG:32632) to create 100 m buffers with 32 segments per quadrant. Save the two separate polygons as buffer_distinti and their union as buffer_dissolto. Calculate the total planar area of each output in m² and the difference between the totals. Keep the original layer unchanged.</pre>
+          <button type="button" class="btn btn-secondary" data-copy-prompt="buffer-prompt-en" data-copied-label="Copied" data-copy-failed="Select and copy the text">Copy the prompt</button>
+          <h2>4. Compare the areas</h2>
+          <p>The separate polygons add up to about 62,806.62 m². Their union covers 58,279.34 m². The difference of <strong>4,527.28 m²</strong> is the area counted twice. If the numbers differ, check the layer CRS, distance units and segments per quadrant.</p>
+        </div>
+        <img src="./assets/esempi/buffer-risultato.webp" width="960" height="480" alt="P1 ∩ P2" loading="lazy">
+        <a href="#feedback" data-lang-block="it">Dicci come è andata →</a>
+        <a href="#feedback" data-lang-block="en" hidden>Tell us how it went →</a>
+      </section>
+
+      <section class="prose" id="ndvi">
+        <div data-lang-block="it">
+          <h2>Seconda prova · Come cambia l’NDVI a Brescia?</h2>
+          <p><a href="./assets/esempi/ndvi-brescia-landsat.zip" download>Scarica lo ZIP Landsat con il risultato di riferimento</a>. Estrailo e carica solo i quattro raster <code>b4_*</code> e <code>b5_*</code>. I pixel esclusi sono già marcati NoData.</p>
+          <pre class="prompt" id="ndvi-prompt-it">Per le date 20230822 e 20230907 converti b4 (rosso) e b5 (vicino infrarosso) in riflettanza con DN × 0.0000275 − 0.2. Rispetta NoData ed escludi i denominatori nulli. Calcola NDVI = (b5 − b4) / (b5 + b4) sulle bande convertite. Sottrai agosto da settembre sulla griglia originale. Riporta pixel validi, minimo e massimo della differenza.</pre>
+          <button type="button" class="btn btn-secondary" data-copy-prompt="ndvi-prompt-it" data-copied-label="Copiato" data-copy-failed="Seleziona e copia il testo">Copia il prompt NDVI</button>
+          <p>Apri ora <code>differenza_riferimento.tif</code>. Cerca 30.707 pixel validi e valori da circa −0,634 a +0,557. <a href="./blog/ndvi-qgis-brescia.html">Controlla i passaggi in QGIS</a>.</p>
+        </div>
+        <div data-lang-block="en" hidden>
+          <h2>Next example · How did NDVI change in Brescia?</h2>
+          <p><a href="./assets/esempi/ndvi-brescia-landsat.zip" download>Download the Landsat ZIP with the reference result</a>. Extract it and load only the four <code>b4_*</code> and <code>b5_*</code> rasters. Excluded pixels are already marked as NoData.</p>
+          <pre class="prompt" id="ndvi-prompt-en">For 20230822 and 20230907, convert b4 (red) and b5 (near infrared) to reflectance with DN × 0.0000275 − 0.2. Preserve NoData and exclude zero denominators. Calculate NDVI = (b5 − b4) / (b5 + b4) on the converted bands. Subtract August from September on the original grid. Report the valid pixel count, minimum and maximum of the difference.</pre>
+          <button type="button" class="btn btn-secondary" data-copy-prompt="ndvi-prompt-en" data-copied-label="Copied" data-copy-failed="Select and copy the text">Copy NDVI prompt</button>
+          <p>Now open <code>differenza_riferimento.tif</code>. Expect 30,707 valid pixels ranging from about −0.634 to +0.557. <a href="./blog/ndvi-qgis-brescia.html">Check each step in QGIS</a>.</p>
+        </div>
+        <img src="./assets/esempi/ndvi-brescia-risultato.webp" width="1200" height="434" alt="NDVI · 22/08/2023 → 07/09/2023" loading="lazy">
       </section>
 
       <section class="trial-feedback" id="feedback">
         <h2 data-i18n="trial.feedback.title">Prima prova</h2>
-        <p class="scrivici-lead" data-lang-block="it">Scrivi com'è andata la prima mappa. Il messaggio arriva a chi costruisce Strata. L'app desktop non invia telemetria.</p>
-        <p class="scrivici-lead" data-lang-block="en" hidden>Write how the first map went. The message goes to the people building Strata. The desktop app does not send telemetry.</p>
+        <p class="scrivici-lead" data-lang-block="it">Hai ottenuto le stesse aree o la stessa mappa? Il messaggio arriva a chi costruisce Strata. L'app desktop non invia telemetria.</p>
+        <p class="scrivici-lead" data-lang-block="en" hidden>Did you get the same areas or the same map? The message goes to the people building Strata. The desktop app does not send telemetry.</p>
         <p class="scrivici-success" data-feedback-success hidden data-i18n="scrivici.success">Messaggio inviato. Grazie.</p>
         <form class="scrivici-form" data-feedback-form data-feedback-source="first-trial" novalidate>
           <label>
@@ -174,11 +158,12 @@ Keep the intermediate layers in the project under explicit names (scaled reflect
       <p class="footer-disclaimer" data-i18n="footer.disclaimer">Strata is an independent commercial service based on QGIS. It is not endorsed by or affiliated with QGIS.ORG or the QGIS project.</p>
     </div>
   </footer>
+  <script src="./js/downloads.js?v=20261215a"></script>
   <script src="./js/theme.js?v=20260915c"></script>
-  <script src="./js/i18n.js?v=20261209a"></script>
+  <script src="./js/i18n.js?v=20261215a"></script>
   <script src="./js/lang-blocks.js?v=20261209b"></script>
-  <script src="./js/copy-prompt.js?v=20261209a"></script>
-  <script src="./js/scrivici.js?v=20261209a"></script>
-  <script defer src="./js/analytics.js"></script>
+  <script src="./js/copy-prompt.js?v=20261215a"></script>
+  <script src="./js/scrivici.js?v=20261215a"></script>
+  <script defer src="./js/analytics.js?v=20261215a"></script>
 </body>
 </html>
