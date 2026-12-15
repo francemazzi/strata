@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex,follow">
   <title>Scarica Strata</title>
   <script>(function(){var t='dark';try{var m=document.cookie.match(/(?:^|; )strata-theme=([^;]*)/);if(m)t=decodeURIComponent(m[1]);else t=localStorage.getItem('strata-theme')||'dark';}catch(e){}t=t==='light'?'light':'dark';var r=document.documentElement;r.classList.remove('light','dark');r.classList.add(t);r.style.colorScheme=t;})();</script>
-  <link rel="stylesheet" href="./css/style.css?v=20261215a">
+  <link rel="stylesheet" href="./css/style.css?v=20261215b">
   <link rel="icon" href="./assets/app-icon.png" type="image/png">
   <link rel="stylesheet" href="./css/analytics.css?v=20261215a">
 </head>
@@ -19,7 +19,7 @@
         <span class="nav-brand-wordmark">Strata</span>
       </a>
       <div class="nav-actions">
-        <a href="./prima-prova.html" class="nav-login-link" data-i18n="nav.guide" aria-current="page">Guida</a>
+        <a href="./prima-prova.html" class="nav-login-link" data-i18n="nav.guide">Guida</a>
         <a href="./blog/" class="nav-login-link" data-i18n="nav.blog">Blog</a>
         <div class="lang-toggle" role="group" aria-label="Language">
           <button type="button" data-lang="it" aria-pressed="true">IT</button>
@@ -55,6 +55,24 @@
         </div>
         <img src="./assets/esempi/buffer-risultato.webp" width="960" height="480" alt="">
       </section>
+      <section class="trial-feedback" id="feedback">
+        <div data-lang-block="it">
+          <h2>Hai già provato Strata?</h2>
+          <p>In un minuto puoi dirci come è andata, anche se non sei riuscito a installarlo. Il questionario è facoltativo e senza email.</p>
+          <a href="./questionario.html" class="btn btn-secondary">Rispondi al questionario →</a>
+        </div>
+        <div data-lang-block="en" hidden>
+          <h2>Already tried Strata?</h2>
+          <p>Tell us how it went in a minute, even if installation failed. The survey is optional and needs no email.</p>
+          <a href="./questionario.html" class="btn btn-secondary">Take the survey →</a>
+        </div>
+        <details id="reminders" hidden>
+          <summary><span data-lang-block="it">Preferisci rispondere più avanti?</span><span data-lang-block="en" hidden>Prefer to answer later?</span></summary>
+          <p data-lang-block="it">Scarica un promemoria per il tuo calendario (.ics). Scegli quando, a partire da oggi. Il file viene creato qui sul dispositivo.</p>
+          <p data-lang-block="en" hidden>Download a reminder for your calendar (.ics). Pick a time from today. The file is created on this device.</p>
+          <div class="package-links"></div>
+        </details>
+      </section>
     </div>
   </main>
   <script src="./js/theme.js?v=20260915c"></script>
@@ -62,6 +80,7 @@
   <script src="./js/i18n.js?v=20261215a"></script>
   <script src="./js/lang-blocks.js?v=20261209b"></script>
   <script src="./js/scarica.js?v=20261215a"></script>
-  <script defer src="./js/analytics.js?v=20261215a"></script>
+  <script src="./js/reminders.js?v=20261215b"></script>
+  <script defer src="./js/analytics.js?v=20261215b"></script>
 </body>
 </html>

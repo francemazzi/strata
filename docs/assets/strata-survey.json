@@ -1,0 +1,51 @@
+[
+  {
+    "key": "period",
+    "it": "Quando hai scaricato Strata per la prima volta?",
+    "en": "When did you first download Strata?",
+    "options": [
+      {"id":"under7", "it":"Meno di 7 giorni fa", "en":"Less than 7 days ago"},
+      {"id":"7to29", "it":"Da 7 a 29 giorni fa", "en":"7 to 29 days ago"},
+      {"id":"30to89", "it":"Da 30 a 89 giorni fa", "en":"30 to 89 days ago"},
+      {"id":"90plus", "it":"90 giorni fa o più", "en":"90 days ago or more"},
+      {"id":"unknown", "it":"Non ricordo", "en":"I don’t remember"}
+    ]
+  },
+  {
+    "key": "stage",
+    "it": "Fin dove sei arrivato con Strata?",
+    "en": "How far did you get with Strata?",
+    "options": [
+      {"id":"downloaded", "it":"Non l’ho installato", "en":"I didn’t install it"},
+      {"id":"installed", "it":"Installato, ma mai aperto", "en":"Installed but never opened"},
+      {"id":"tried", "it":"Ho esplorato le funzioni", "en":"I explored the tools"},
+      {"id":"completed", "it":"Ho completato una mappa o un’analisi", "en":"I finished a map or an analysis"}
+    ]
+  },
+  {
+    "key": "usage",
+    "it": "In quanti degli ultimi 7 giorni hai usato Strata?",
+    "en": "On how many of the last 7 days did you use Strata?",
+    "options": [
+      {"id":"none", "it":"Nessun giorno", "en":"None"},
+      {"id":"one", "it":"1 giorno", "en":"1 day"},
+      {"id":"2to4", "it":"Da 2 a 4 giorni", "en":"2 to 4 days"},
+      {"id":"5plus", "it":"Da 5 a 7 giorni", "en":"5 to 7 days"}
+    ]
+  },
+  {
+    "key": "barrier",
+    "it": "Qual è stato l’ostacolo principale? (facoltativo)",
+    "en": "What was the main obstacle? (optional)",
+    "options": [
+      {"id":"skip", "it":"Preferisco non rispondere", "en":"Prefer not to say"},
+      {"id":"none", "it":"Nessun ostacolo", "en":"No obstacle"},
+      {"id":"installation", "it":"Download o installazione", "en":"Download or installation"},
+      {"id":"setup", "it":"Configurazione dell’IA", "en":"AI setup"},
+      {"id":"workflow", "it":"Capire come svolgere il mio lavoro", "en":"Figuring out how to do my work"},
+      {"id":"speed", "it":"Lentezza", "en":"Slow performance"},
+      {"id":"errors", "it":"Errori o blocchi", "en":"Errors or crashes"},
+      {"id":"other", "it":"Altro", "en":"Something else"}
+    ]
+  }
+]

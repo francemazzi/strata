@@ -104,7 +104,6 @@
   document.addEventListener("click", trackClick);
   document.addEventListener("auxclick", trackClick);
   document.addEventListener("strata:prompt-copied", () => measure("strata_prompt_copy"));
-  document.addEventListener("strata:trial-sent", () => measure("strata_trial_feedback"));
 
   const footer = document.querySelector(".footer-links") || document.body;
   const settings = document.createElement("button");

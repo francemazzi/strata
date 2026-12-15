@@ -117,34 +117,18 @@
       </section>
 
       <section class="trial-feedback" id="feedback">
-        <h2 data-i18n="trial.feedback.title">Prima prova</h2>
-        <p class="scrivici-lead" data-lang-block="it">Hai ottenuto le stesse aree o la stessa mappa? Il messaggio arriva a chi costruisce Strata. L'app desktop non invia telemetria.</p>
-        <p class="scrivici-lead" data-lang-block="en" hidden>Did you get the same areas or the same map? The message goes to the people building Strata. The desktop app does not send telemetry.</p>
-        <p class="scrivici-success" data-feedback-success hidden data-i18n="scrivici.success">Messaggio inviato. Grazie.</p>
-        <form class="scrivici-form" data-feedback-form data-feedback-source="first-trial" novalidate>
-          <label>
-            <span data-i18n="scrivici.email">Email</span>
-            <input type="email" name="email" required autocomplete="email">
-          </label>
-          <label>
-            <span data-i18n="scrivici.title">Titolo</span>
-            <input type="text" name="title" required minlength="3" maxlength="120" data-i18n-value="trial.feedback.title" value="Prima prova">
-          </label>
-          <label>
-            <span data-i18n="scrivici.message">Messaggio</span>
-            <textarea name="description" required minlength="10" maxlength="4000" rows="5" data-i18n-placeholder="trial.feedback.placeholder" placeholder="Com'è andata la prima mappa?"></textarea>
-          </label>
-          <div class="scrivici-honeypot" aria-hidden="true">
-            <label>
-              <span data-i18n="scrivici.website">Sito web</span>
-              <input type="text" name="website" tabindex="-1" autocomplete="off">
-            </label>
-          </div>
-          <p class="scrivici-error" data-feedback-error hidden></p>
-          <div class="scrivici-actions">
-            <button type="submit" class="scrivici-submit" data-i18n="scrivici.send">Invia</button>
-          </div>
-        </form>
+        <div data-lang-block="it">
+          <h2>Come è andata la prima prova?</h2>
+          <p>Una mappa completata o un ostacolo all’avvio? Raccontacelo in un minuto. Il questionario è facoltativo, senza account o email.</p>
+          <a href="./questionario.html" class="btn btn-primary">Rispondi al questionario →</a>
+          <p>Per ricevere assistenza <button type="button" class="partner-contact" data-open-scrivici data-feedback-source="first-trial">scrivici con la tua email →</button></p>
+        </div>
+        <div data-lang-block="en" hidden>
+          <h2>How did your first try go?</h2>
+          <p>Finished a map or got stuck at launch? Tell us in a minute. The survey is optional, with no email or account needed.</p>
+          <a href="./questionario.html" class="btn btn-primary">Take the survey →</a>
+          <p>For help, <button type="button" class="partner-contact" data-open-scrivici data-feedback-source="first-trial">contact us with your email →</button></p>
+        </div>
       </section>
     </div>
   </main>
@@ -163,7 +147,7 @@
   <script src="./js/i18n.js?v=20261215a"></script>
   <script src="./js/lang-blocks.js?v=20261209b"></script>
   <script src="./js/copy-prompt.js?v=20261215a"></script>
-  <script src="./js/scrivici.js?v=20261215a"></script>
-  <script defer src="./js/analytics.js?v=20261215a"></script>
+  <script src="./js/scrivici.js?v=20261215b"></script>
+  <script defer src="./js/analytics.js?v=20261215b"></script>
 </body>
 </html>

@@ -1553,6 +1553,10 @@ html.light .feature-cursor__tag {
 .trial div[data-lang-block]:not(.prose) > * + * { margin-top: 16px; }
 .trial [data-lang-block] > h2:not(:first-child) { margin-top: 32px; }
 .trial .trial-feedback { max-width: none; }
+#reminders summary { cursor: pointer; font-weight: 500; }
+#reminders[open] > * + * { margin-top: 12px; }
+#reminders .btn { flex: 1 1 8rem; }
+.trial .trial-feedback .btn-secondary { text-decoration: none; }
 .trial .scrivici-form { width: 100%; }
 .trial img { border-radius: 10px; }
 .trial .prompt { font-size: .9rem; }

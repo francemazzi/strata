@@ -1,0 +1,5 @@
+<RCC>
+  <qresource prefix="/strata">
+    <file alias="survey.json">../../docs/assets/strata-survey.json</file>
+  </qresource>
+</RCC>

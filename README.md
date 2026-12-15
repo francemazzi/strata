@@ -81,6 +81,23 @@ For multi-step work, switch to **Plan**: Strata outlines layers, fields, and sym
 
 ---
 
+## Voluntary feedback
+
+You can [download Strata](https://getstrata.org/scarica.html) without registering.
+The [optional survey](https://getstrata.org/questionario.html) also works without
+an account or email. You can save a local calendar reminder on the download page.
+
+Desktop builds with **Help → Give feedback on Strata** include the same questions
+offline. A single dismissible invitation is scheduled locally for the first
+launch at least seven days later. The app keeps only the due date and then
+replaces it with an off switch. Opening or dismissing the survey sends nothing.
+
+Only **Send answers** submits the choices you reviewed and the channel (web
+or desktop) to the Strata survey API, even when using a self-hosted AI backend.
+The survey sends no project content, account token, device ID or activity log.
+The server counts answers by week. Responses cannot establish unique users
+or retention across downloads.
+
 ## Strata Cloud login and registration
 
 Strata Cloud is the recommended setup when you want managed AI models, credit accounting, and account-level model preferences without handling provider API keys.

@@ -83,6 +83,8 @@ set(QGIS_APP_SRCS
   updates/qgsupdateservice.cpp
   updates/qgsupdateinstall.cpp
   updates/qgsupdatewidget.cpp
+  stratasurvey.cpp
+  stratasurvey.qrc
   qgsrecentprojectsitemsmodel.cpp
   qgsrecentprojectsmenueventfilter.cpp
   qgsvectorlayerdigitizingproperties.cpp

@@ -517,6 +517,7 @@ using namespace Qt::StringLiterals;
 #include "qgsmessagelogviewer.h"
 #include "qgsmaplayeractionregistry.h"
 #include "qgswelcomescreen.h"
+#include "stratasurvey.h"
 #include "qgsrecentprojectsmenueventfilter.h"
 #include "qgsversioninfo.h"
 #include "updates/qgsupdatewidget.h"
@@ -3662,6 +3663,40 @@ void QgisApp::createActions()
   connect( mActionHelpAPI, &QAction::triggered, this, &QgisApp::apiDocumentation );
   connect( mActionHelpPyQgisAPI, &QAction::triggered, this, &QgisApp::pyQgisApiDocumentation );
   connect( mActionReportaBug, &QAction::triggered, this, &QgisApp::reportaBug );
+  const bool surveyItalian = QgsApplication::locale().startsWith( "it"_L1, Qt::CaseInsensitive );
+  QAction *survey = new QAction( surveyItalian ? u"Feedback su Strata…"_s : u"Give feedback on Strata…"_s, this );
+  survey->setObjectName( u"mActionStrataSurvey"_s );
+  mHelpMenu->insertAction( mActionReportaBug, survey );
+  connect( survey, &QAction::triggered, this, [this, surveyItalian] {
+    QgsSettings().setValue( StrataSurvey::settingKey(), u"off"_s );
+    auto *dialog = StrataSurvey::createDialog( this, surveyItalian );
+    dialog->setAttribute( Qt::WA_DeleteOnClose );
+    dialog->open();
+  } );
+  connect( this, &QgisApp::initializationCompleted, this, [this, survey, surveyItalian] {
+    if ( qEnvironmentVariableIsSet( "QGIS_CONTINUOUS_INTEGRATION_RUN" ) )
+      return;
+
+    QgsSettings settings;
+    const QString key = StrataSurvey::settingKey();
+    const QString previous = settings.value( key ).toString();
+    const auto invitation = StrataSurvey::invitation( previous, QDate::currentDate() );
+    if ( previous != invitation.state )
+      settings.setValue( key, invitation.state );
+    if ( !invitation.show )
+      return;
+
+    auto *item = QgsMessageBar::createMessage( u"Strata"_s, surveyItalian ? u"Come va con Strata? Questionario facoltativo, senza account."_s
+                                                                         : u"How is Strata going? Optional survey, no account needed."_s );
+    auto *answer = new QPushButton( surveyItalian ? u"Rispondi"_s : u"Give feedback"_s );
+    auto *dismiss = new QPushButton( surveyItalian ? u"Non chiedermelo più"_s : u"Don’t ask again"_s );
+    item->layout()->addWidget( answer );
+    item->layout()->addWidget( dismiss );
+    connect( answer, &QPushButton::clicked, survey, &QAction::trigger );
+    connect( survey, &QAction::triggered, item, [this, item] { messageBar()->popWidget( item ); } );
+    connect( dismiss, &QPushButton::clicked, item, [this, item] { messageBar()->popWidget( item ); } );
+    messageBar()->pushWidget( item, Qgis::MessageLevel::Info, 0 );
+  } );
   connect( mActionDonate, &QAction::triggered, this, &QgisApp::donate );
   connect( mActionGetInvolved, &QAction::triggered, this, &QgisApp::getInvolved );
   connect( mActionNeedSupport, &QAction::triggered, this, &QgisApp::supportProviders );

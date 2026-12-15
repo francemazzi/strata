@@ -28,6 +28,13 @@
     document.documentElement.style.colorScheme = next;
   }
 
+  if (document.currentScript?.hasAttribute("data-restore-theme")) {
+    try {
+      const match = document.cookie.match(/(?:^|; )strata-theme=([^;]*)/);
+      apply(match ? decodeURIComponent(match[1]) : localStorage.getItem(COOKIE));
+    } catch { /* Keep the default in private browsing. */ }
+  }
+
   function syncButtons() {
     const toLight = current() === "dark";
     const label = toLight

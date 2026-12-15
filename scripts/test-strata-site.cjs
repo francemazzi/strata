@@ -23,7 +23,9 @@ async function test(browser, platform, locale, consent) {
     permissions: ["clipboard-read", "clipboard-write"]
   });
   const errors = [], events = [], posts = [], downloads = [], feedback = [];
-  let releaseError = false;
+  let releaseError = false, surveyError = false;
+  const surveyRequests = [];
+  const thirdParties = [];
   await context.exposeFunction("recordEvent", (name, data) => events.push({ name, data }));
   await context.addInitScript(({ platform, mobile }) => {
     Object.defineProperty(navigator, "userAgentData", { value: undefined });
@@ -42,6 +44,12 @@ async function test(browser, platform, locale, consent) {
       const file = path.join(root, url.pathname, url.pathname.endsWith("/") ? "index.html" : "");
       return route.fulfill({ path: file });
     }
+    if (url.pathname === "/v1/survey" && url.origin === "https://api.getstrata.org") {
+      surveyRequests.push({ body: req.postDataJSON(), headers: req.headers() });
+      return route.fulfill({ status: surveyError ? 503 : 200, json: { ok: !surveyError },
+        headers: { "access-control-allow-origin": site } });
+    }
+    if (req.frame().url().endsWith("/questionario.html")) thirdParties.push(url.hostname);
     if (url.hostname === "api.github.com") {
       return releaseError ? route.abort() : route.fulfill({ json: releases });
     }
@@ -109,14 +117,53 @@ async function test(browser, platform, locale, consent) {
   await page.click("#buffer [data-copy-prompt]:visible");
   await page.getByText(lang === "it" ? "Copiato" : "Copied", { exact: true }).waitFor();
   await page.click("#ndvi a[download]:visible");
-  await page.fill('[name="email"]', "test@example.org");
-  await page.fill("textarea", "Synthetic feedback");
-  await page.click("[data-feedback-form] button");
-  await page.locator("[data-feedback-success]").waitFor();
-  assert.equal(feedback[0].source, "first-trial");
-  assert.doesNotMatch(JSON.stringify(events), /test@example|Synthetic|EPSG/);
+  await page.click('#feedback a[href="./questionario.html"]:visible');
+  await page.waitForURL("**/questionario.html");
+  await page.locator("#period").waitFor();
+  assert.equal(await page.locator('input, textarea, script[src*="analytics"]').count(), 0);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  await page.click("#preview");
+  assert.equal(await page.isVisible("#review"), false);
+  await page.selectOption("#period", "30to89");
+  await page.selectOption("#stage", "installed");
+  assert.equal(await page.isDisabled("#usage"), true);
+  assert.equal(await page.inputValue("#usage"), "none");
+  await page.click("#preview");
+  await page.click("#edit");
+  await page.selectOption("#stage", "completed");
+  assert.equal(await page.inputValue("#usage"), "");
+  await page.selectOption("#usage", "2to4");
+  await page.click("#preview");
+  await page.click(lang === "it" ? '[data-lang="en"]' : '[data-lang="it"]');
+  assert.match(await page.locator("#review").innerText(), /30.*89/);
+  assert.deepEqual(surveyRequests, []);
+  surveyError = !consent;
+  if (surveyError) {
+    await page.click("#send");
+    await page.locator("#send:enabled").waitFor();
+    assert.equal(surveyRequests.length, 1);
+    surveyError = false;
+  }
+  await page.click("#send");
+  await page.locator("form").waitFor({ state: "hidden" });
+  assert.equal(surveyRequests.length, consent ? 1 : 2);
+  assert.deepEqual(surveyRequests.at(-1).body, { channel: "web", period: "30to89",
+    stage: "completed", usage: "2to4", barrier: "skip" });
+  assert.equal(surveyRequests[0].headers.referer, undefined);
+  assert.equal(surveyRequests[0].headers.cookie, undefined);
+  assert.deepEqual(thirdParties, []);
+  assert.deepEqual(feedback, []);
   assert.deepEqual(events.filter(e => e.name !== "strata_download_click").map(e => e.name),
-    consent ? ["strata_buffer_example", "strata_prompt_copy", "strata_ndvi_example", "strata_trial_feedback"] : []);
+    consent ? ["strata_buffer_example", "strata_prompt_copy", "strata_ndvi_example"] : []);
+  await open("/scarica.html");
+  await page.click("#reminders summary");
+  const calendar = page.waitForEvent("download");
+  await page.click("#reminders button:nth-child(2)");
+  const file = await calendar;
+  const text = require("node:fs").readFileSync(await file.path(), "utf8");
+  assert.match(text, /URL:https:\/\/getstrata.org\/questionario.html\r\n/);
+  assert.doesNotMatch(text, /mailto|ATTENDEE|ORGANIZER|questionario.html\?/i);
+  assert.equal(surveyRequests.length, consent ? 1 : 2);
   releaseError = true;
   await open("/scarica.html?os=linux&from=blog");
   await page.locator("[data-download-status]").filter({ hasText: "GitHub Releases" }).waitFor();

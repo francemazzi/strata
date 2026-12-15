@@ -1,0 +1,35 @@
+.survey { max-width: 650px; padding-bottom: 48px; }
+.survey [hidden], .survey #status:empty { display: none; }
+.survey h1 { margin: 4px 0 12px; line-height: 1.15; text-wrap: balance; }
+.survey .page-kicker { color: var(--text-subtle); letter-spacing: .06em; }
+.survey p { color: var(--text-muted); }
+.survey form, .survey #status {
+  margin: 24px 0;
+  padding: clamp(16px, 4vw, 28px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+}
+.survey label, .survey dt { display: block; font-size: .96rem; font-weight: 550; line-height: 1.35; }
+.survey label:not(:first-child), .survey dt { margin-top: 20px; }
+.survey dd { color: var(--foreground); margin-top: 4px; }
+.survey select {
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  width: 100%;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 8px 10px;
+  border: 1px solid color-mix(in srgb, var(--text) 20%, var(--bg));
+  border-radius: var(--radius);
+  text-overflow: ellipsis;
+}
+.survey select:disabled { opacity: .7; }
+.survey :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.survey :is(section,p):focus { outline: none; scroll-margin-top: 90px; }
+.survey .survey-note { margin: 22px 0 16px; font-size: .875rem; }
+.survey-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.survey .btn { min-height: 44px; }
+.survey .btn:disabled { opacity: .55; cursor: wait; }
+.survey .exit { font-size: .94rem; text-decoration: underline; text-underline-offset: .25em; }
