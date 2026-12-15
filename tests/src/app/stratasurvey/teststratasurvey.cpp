@@ -2,6 +2,7 @@
 #include <QComboBox>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QLabel>
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
 #include <QPushButton>
@@ -94,13 +95,18 @@ class TestStrataSurvey : public QObject
       QVERIFY( !usage->isEnabled() );
       QCOMPARE( usage->currentData().toString(), u"none"_s );
       button( u"review"_s )->click();
+      auto *summary = dialog->findChild<QLabel *>( u"stageSummary"_s );
+      QVERIFY( summary && summary->isVisible() && stage->isHidden() );
+      QCOMPARE( summary->text(), stage->currentText() );
       button( u"edit"_s )->click();
+      QVERIFY( summary->isHidden() && stage->isVisible() );
       stage->setCurrentIndex( stage->findData( u"completed"_s ) );
       QVERIFY( usage->isEnabled() );
       QVERIFY( !button( u"review"_s )->isEnabled() );
       usage->setCurrentIndex( usage->findData( u"2to4"_s ) );
       button( u"review"_s )->click();
       QVERIFY( !period->isEnabled() );
+      QCOMPARE( summary->text(), stage->currentText() );
       QCOMPARE( transport.requests, 0 );
       auto *send = button( u"send"_s );
       QVERIFY( send->isVisible() );

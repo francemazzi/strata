@@ -78,6 +78,7 @@ QDialog *StrataSurvey::createDialog( QWidget *parent, bool italian, QNetworkAcce
   const QJsonArray questions = resource.open( QIODevice::ReadOnly ) ? QJsonDocument::fromJson( resource.readAll() ).array() : QJsonArray();
   const QStringList keys = { u"period"_s, u"stage"_s, u"usage"_s, u"barrier"_s };
   QMap<QString, QComboBox *> choices;
+  QMap<QString, QLabel *> summaries;
   for ( const QJsonValue &entry : questions )
   {
     const QJsonObject question = entry.toObject();
@@ -95,6 +96,13 @@ QDialog *StrataSurvey::createDialog( QWidget *parent, bool italian, QNetworkAcce
       combo->addItem( option[language].toString(), option[u"id"_s].toString() );
     layout->addWidget( combo );
     choices.insert( key, combo );
+    auto *summary = addText( QString() );
+    summary->setObjectName( key + u"Summary"_s );
+    QFont font = summary->font();
+    font.setBold( true );
+    summary->setFont( font );
+    summary->hide();
+    summaries.insert( key, summary );
   }
 
   if ( choices.size() != keys.size() )
@@ -150,8 +158,14 @@ QDialog *StrataSurvey::createDialog( QWidget *parent, bool italian, QNetworkAcce
   update();
 
   QObject::connect( review, &QPushButton::clicked, dialog, [=] {
-    for ( auto *combo : choices )
+    for ( const QString &key : keys )
+    {
+      auto *combo = choices[key];
       combo->setEnabled( false );
+      combo->hide();
+      summaries[key]->setText( combo->currentText() );
+      summaries[key]->show();
+    }
     review->hide();
     edit->show();
     send->show();
@@ -159,8 +173,12 @@ QDialog *StrataSurvey::createDialog( QWidget *parent, bool italian, QNetworkAcce
     status->setText( italian ? u"Controlla le scelte prima di inviarle."_s : u"Check your choices before sending."_s );
   } );
   QObject::connect( edit, &QPushButton::clicked, dialog, [=] {
-    for ( auto *combo : choices )
-      combo->setEnabled( true );
+    for ( const QString &key : keys )
+    {
+      summaries[key]->hide();
+      choices[key]->setEnabled( true );
+      choices[key]->show();
+    }
     status->clear();
     edit->hide();
     send->hide();
